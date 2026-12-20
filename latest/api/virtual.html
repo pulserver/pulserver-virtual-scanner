@@ -671,7 +671,8 @@ is the virtual magnet’s field.</p></li>
 imports is stored for a new scan.</p></li>
 <li><p><strong>recon</strong> (<em>tuple</em><em>[</em><em>str</em><em>, </em><em>int</em><em>]</em><em>, </em><em>default=None</em>) – <code class="docutils literal notranslate"><span class="pre">(host,</span> <span class="pre">port)</span></code> of the reconstruction proxy.</p></li>
 <li><p><strong>recon_plugins</strong> (<code class="docutils literal notranslate"><span class="pre">PluginPath</span></code>, default=None) – Directories of reconstruction plugin files <code class="docutils literal notranslate"><span class="pre">&lt;plugin&gt;.py</span></code>, in search
-order, run in this process (<code class="xref py py-class docutils literal notranslate"><span class="pre">LocalReconstruction</span></code>).</p></li>
+order, run in this process (<code class="xref py py-class docutils literal notranslate"><span class="pre">LocalReconstruction</span></code>).
+Requires Linux or WSL.</p></li>
 <li><p><strong>push</strong> (<em>str</em><em>, </em><em>default=None</em>) – Recon-side intake each design is pushed to.</p></li>
 <li><p><strong>spacing</strong> (<em>float</em><em>, </em><em>default=0.001</em>) – Spacing at which the exam’s phantom is sampled as tissue, in metres.</p></li>
 <li><p><strong>coil</strong> (<em>str</em><em>, </em><em>default='body'</em>) – Name of the coil an exam is started with unless it names another.</p></li>
@@ -688,8 +689,11 @@ units of the readouts; None: noiseless readouts.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>ValueError</strong> – If both <code class="docutils literal notranslate"><span class="pre">recon</span></code> and <code class="docutils literal notranslate"><span class="pre">recon_plugins</span></code> are given, or <code class="docutils literal notranslate"><span class="pre">coil</span></code> is
-    not one of the coils.</p>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ValueError</strong> – If both <code class="docutils literal notranslate"><span class="pre">recon</span></code> and <code class="docutils literal notranslate"><span class="pre">recon_plugins</span></code> are given, or <code class="docutils literal notranslate"><span class="pre">coil</span></code> is
+    not one of the coils.</p></li>
+<li><p><strong>RuntimeError</strong> – If local reconstruction is requested on Windows.</p></li>
+</ul>
 </dd>
 </dl>
 <p class="rubric">Notes</p>

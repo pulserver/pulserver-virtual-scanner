@@ -373,8 +373,12 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">ismrmrd.xsd</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">pulserver.proxy._designs</span><span class="w"> </span><span class="kn">import</span> <span class="n">DESIGN_PARAMETER</span><span class="p">,</span> <span class="n">SCAN_PARAMETER</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pulserver.recon._runtime.connection</span><span class="w"> </span><span class="kn">import</span> <span class="n">Connection</span>
+
+<span class="c1"># MRD wire identifiers defined in Pulserver's reconstruction-client protocol.</span>
+<span class="c1"># A client does not require the POSIX reconstruction proxy to produce them.</span>
+<span class="n">DESIGN_PARAMETER</span> <span class="o">=</span> <span class="s2">"pulserver_design"</span>
+<span class="n">SCAN_PARAMETER</span> <span class="o">=</span> <span class="s2">"pulserver_scan"</span>
 
 <span class="c1"># Placeholders for the schema's required encoding space, which the proxy</span>
 <span class="c1"># replaces with the sequence's.</span>

@@ -450,6 +450,10 @@ This workflow allows a sequence plugin and a reconstruction plugin to be
 tested together without scanner hardware. The
 <a class="reference internal" href="../examples/first-scan.html"><span class="doc">first virtual acquisition</span></a> uses the Python interface.
 A browser-based console is available at <a class="reference external" href="https://pulserver.github.io/MaRGE/">https://pulserver.github.io/MaRGE/</a>.</p>
+<p>The Python simulation and MRD client can be installed on Windows. Pulserver’s
+local reconstruction runtime and warm design server require Linux (including
+WSL). For the integrated console with local reconstruction, use Linux, WSL or
+the Linux Docker image; a remote reconstruction proxy can be specified instead.</p>
 <section id="command-line-scans">
 <h2>Command-line scans<a class="headerlink" href="#command-line-scans" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">pulserver-virtual-scanner</span> <span class="pre">scan</span></code> imports a sequence file or generates a design and uses it

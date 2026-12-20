@@ -475,6 +475,7 @@
 <span class="sd">    recon_plugins : ``PluginPath``, default=None</span>
 <span class="sd">        Directories of reconstruction plugin files ``&lt;plugin&gt;.py``, in search</span>
 <span class="sd">        order, run in this process (:class:`~pulserver.proxy.LocalReconstruction`).</span>
+<span class="sd">        Requires Linux or WSL.</span>
 <span class="sd">    push : str, default=None</span>
 <span class="sd">        Recon-side intake each design is pushed to.</span>
 <span class="sd">    spacing : float, default=0.001</span>
@@ -503,6 +504,8 @@
 <span class="sd">    ValueError</span>
 <span class="sd">        If both ``recon`` and ``recon_plugins`` are given, or ``coil`` is</span>
 <span class="sd">        not one of the coils.</span>
+<span class="sd">    RuntimeError</span>
+<span class="sd">        If local reconstruction is requested on Windows.</span>
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
@@ -549,7 +552,6 @@
         <span class="n">noise</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">pulserver.host._blocks</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_limits</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">pulserver.proxy</span><span class="w"> </span><span class="kn">import</span> <span class="n">LocalReconstruction</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">._coils</span><span class="w"> </span><span class="kn">import</span> <span class="n">coils</span>
 
         <span class="k">if</span> <span class="n">recon</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">recon_plugins</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -560,11 +562,16 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">limits</span> <span class="o">=</span> <span class="n">limits</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">store</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">store</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">recon</span> <span class="o">=</span> <span class="n">recon</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">local</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="kc">None</span>
-            <span class="k">if</span> <span class="n">recon_plugins</span> <span class="ow">is</span> <span class="kc">None</span>
-            <span class="k">else</span> <span class="n">LocalReconstruction</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">store</span><span class="p">,</span> <span class="n">recon_plugins</span><span class="p">)</span>
-        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">local</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">recon_plugins</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">"nt"</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                    <span class="s2">"Local Pulserver reconstruction requires Linux or WSL; "</span>
+                    <span class="s2">"use a reconstruction proxy with --recon on Windows."</span>
+                <span class="p">)</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">pulserver.proxy</span><span class="w"> </span><span class="kn">import</span> <span class="n">LocalReconstruction</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">local</span> <span class="o">=</span> <span class="n">LocalReconstruction</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">store</span><span class="p">,</span> <span class="n">recon_plugins</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">push</span> <span class="o">=</span> <span class="n">push</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">spacing</span> <span class="o">=</span> <span class="n">spacing</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">speed</span> <span class="o">=</span> <span class="n">speed</span>
