@@ -13,8 +13,12 @@ import ismrmrd
 import ismrmrd.xsd
 import numpy as np
 
-from pulserver.proxy._designs import DESIGN_PARAMETER, SCAN_PARAMETER
 from pulserver.recon._runtime.connection import Connection
+
+# MRD wire identifiers defined in Pulserver's reconstruction-client protocol.
+# A client does not require the POSIX reconstruction proxy to produce them.
+DESIGN_PARAMETER = "pulserver_design"
+SCAN_PARAMETER = "pulserver_scan"
 
 # Placeholders for the schema's required encoding space, which the proxy
 # replaces with the sequence's.

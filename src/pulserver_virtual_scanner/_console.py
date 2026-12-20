@@ -113,6 +113,7 @@ class Console:
     recon_plugins : ``PluginPath``, default=None
         Directories of reconstruction plugin files ``<plugin>.py``, in search
         order, run in this process (:class:`~pulserver.proxy.LocalReconstruction`).
+        Requires Linux or WSL.
     push : str, default=None
         Recon-side intake each design is pushed to.
     spacing : float, default=0.001
@@ -141,6 +142,8 @@ class Console:
     ValueError
         If both ``recon`` and ``recon_plugins`` are given, or ``coil`` is
         not one of the coils.
+    RuntimeError
+        If local reconstruction is requested on Windows.
 
     Notes
     -----
@@ -187,7 +190,6 @@ class Console:
         noise: float | None = None,
     ) -> None:
         from pulserver.host._blocks import parse_limits
-        from pulserver.proxy import LocalReconstruction
         from ._coils import coils
 
         if recon is not None and recon_plugins is not None:
@@ -198,11 +200,16 @@ class Console:
         self.limits = limits
         self.store = Path(store)
         self.recon = recon
-        self.local = (
-            None
-            if recon_plugins is None
-            else LocalReconstruction(self.store, recon_plugins)
-        )
+        self.local = None
+        if recon_plugins is not None:
+            if os.name == "nt":
+                raise RuntimeError(
+                    "Local Pulserver reconstruction requires Linux or WSL; "
+                    "use a reconstruction proxy with --recon on Windows."
+                )
+            from pulserver.proxy import LocalReconstruction
+
+            self.local = LocalReconstruction(self.store, recon_plugins)
         self.push = push
         self.spacing = spacing
         self.speed = speed
