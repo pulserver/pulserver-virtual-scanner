@@ -33,7 +33,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/pulserver.css?v=5a57a824" />
+    <link rel="stylesheet" type="text/css" href="../_static/pulserver.css?v=15f621aa" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
@@ -59,8 +59,8 @@
     <link rel="canonical" href="https://pulserver.github.io/pulserver-virtual-scanner/latest/examples/index.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="First virtual acquisition" href="first-scan.html" />
-    <link rel="prev" title="Running the virtual scanner" href="../user-guide/virtual-scanner.html" />
+    <link rel="next" title="Simulate and save raw data" href="raw-data.html" />
+    <link rel="prev" title="Phantoms and coils" href="../user-guide/phantoms.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="latest" />
@@ -185,26 +185,44 @@
         </ul>
         <ul class="current nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../user-guide/index.html">User guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../user-guide/virtual-scanner.html">Running the virtual scanner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/install.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/virtual-scanner.html">Command-line scans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/console.html">Interactive console</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/phantoms.html">Phantoms and coils</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">Examples</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="first-scan.html">First virtual acquisition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="raw-data.html">Simulate and save raw data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="first-scan.html">From protocol to reconstructed image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coil-fields.html">Inspect the receive coil sensitivities</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../explanations/index.html">Explanations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../explanations/virtual-scanner.html">Virtual scanner model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanations/workflow.html">Virtual acquisition workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanations/virtual-scanner.html">Fourier signal model</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../api/index.html">API reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../api/virtual.html">Virtual scanner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/virtual.html">Console</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/acquisition.html">Acquisition and raw data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/phantoms.html">Phantoms and coils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/effects.html">Physical effects</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../technical-reference/index.html">Technical reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../technical-reference/virtual-scanner.html">Virtual scanner implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../technical-reference/virtual-scanner.html">Acquisition and signal conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../technical-reference/fourier-engine.html">Fourier engine implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../technical-reference/coil-fields.html">Coil models and field maps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../technical-reference/console-protocol.html">Console protocol</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../technical-reference/scan-clock.html">Scan clock and gradient sound</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../technical-reference/exported-sequence.html">Export of played sequences</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="../developer-guide/index.html">Developer guide</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../developer-guide/index.html">Developer guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/development.html">Development and validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/regression-tests.html">Regression coverage</a></li>
+</ul>
+</details></li>
 </ul>
 
     </div>
@@ -425,9 +443,12 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="examples">
 <h1>Examples<a class="headerlink" href="#examples" title="Link to this heading">#</a></h1>
+<p>The examples use the public Python API and can be copied into a script or notebook. Start with raw data, then test the full sequence-to-image pipeline.</p>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="first-scan.html">First virtual acquisition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raw-data.html">Simulate and save raw data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="first-scan.html">From protocol to reconstructed image</a></li>
+<li class="toctree-l1"><a class="reference internal" href="coil-fields.html">Inspect the receive coil sensitivities</a></li>
 </ul>
 </div>
 </section>
@@ -444,20 +465,20 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../user-guide/virtual-scanner.html"
+       href="../user-guide/phantoms.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Running the virtual scanner</p>
+        <p class="prev-next-title">Phantoms and coils</p>
       </div>
     </a>
     <a class="right-next"
-       href="first-scan.html"
+       href="raw-data.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">First virtual acquisition</p>
+        <p class="prev-next-title">Simulate and save raw data</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

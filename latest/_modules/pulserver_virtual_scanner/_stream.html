@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=4418a689" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/pulserver.css?v=5a57a824" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pulserver.css?v=15f621aa" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
@@ -184,26 +184,44 @@
         </ul>
         <ul class="nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../user-guide/index.html">User guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../user-guide/virtual-scanner.html">Running the virtual scanner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/install.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/virtual-scanner.html">Command-line scans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/console.html">Interactive console</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/phantoms.html">Phantoms and coils</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../examples/index.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../examples/first-scan.html">First virtual acquisition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/raw-data.html">Simulate and save raw data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/first-scan.html">From protocol to reconstructed image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/coil-fields.html">Inspect the receive coil sensitivities</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../explanations/index.html">Explanations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../explanations/virtual-scanner.html">Virtual scanner model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanations/workflow.html">Virtual acquisition workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanations/virtual-scanner.html">Fourier signal model</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../api/index.html">API reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../api/virtual.html">Virtual scanner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/virtual.html">Console</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/acquisition.html">Acquisition and raw data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/phantoms.html">Phantoms and coils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/effects.html">Physical effects</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../technical-reference/index.html">Technical reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../technical-reference/virtual-scanner.html">Virtual scanner implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../technical-reference/virtual-scanner.html">Acquisition and signal conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../technical-reference/fourier-engine.html">Fourier engine implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../technical-reference/coil-fields.html">Coil models and field maps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../technical-reference/console-protocol.html">Console protocol</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../technical-reference/scan-clock.html">Scan clock and gradient sound</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../technical-reference/exported-sequence.html">Export of played sequences</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="../../developer-guide/index.html">Developer guide</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../developer-guide/index.html">Developer guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/development.html">Development and validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/regression-tests.html">Regression coverage</a></li>
+</ul>
+</details></li>
 </ul>
 
     </div>
@@ -422,12 +440,12 @@
 
 
 <div class="viewcode-block" id="Scan">
-<a class="viewcode-back" href="../../api/virtual.html#pulserver_virtual_scanner.Scan">[docs]</a>
+<a class="viewcode-back" href="../../api/acquisition.html#pulserver_virtual_scanner.Scan">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Scan</span><span class="p">:</span>
 <span class="w">    </span><span class="sa">r</span><span class="sd">"""Clock-synchronized virtual acquisition of phantom tissue from the stored IR cache.</span>
 
-<span class="sd">    The blocks are acquired as ``FourierPlayer``</span>
-<span class="sd">    acquires them.</span>
+<span class="sd">    Generate readouts from a prepared acquisition and release groups of complete</span>
+<span class="sd">    blocks according to the simulated scan clock.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -444,17 +462,19 @@
 <span class="sd">        ``(3,)`` the prescription's centre along the physical axes, in m; the</span>
 <span class="sd">        isocentre by default.</span>
 <span class="sd">    device : str, default=None</span>
-<span class="sd">        Where the Fourier engine runs, as</span>
-<span class="sd">        ``FourierPlayer`` takes it.</span>
+<span class="sd">        PyTorch device for simulation; None selects a compatible device automatically.</span>
 <span class="sd">    motion : RigidMotion, default=None</span>
-<span class="sd">        How the subject moves, as ``FourierPlayer``</span>
-<span class="sd">        takes it.</span>
+<span class="sd">        Rigid-body motion of the subject during the scan.</span>
 <span class="sd">    girf : Girf, default=None</span>
-<span class="sd">        The gradients' impulse response, as</span>
-<span class="sd">        ``FourierPlayer`` takes it.</span>
+<span class="sd">        Gradient impulse responses applied along the physical axes.</span>
 <span class="sd">    noise : ReceiveNoise, default=None</span>
 <span class="sd">        Receive noise added to every readout, noise-only readouts included;</span>
 <span class="sd">        none by default.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    duration : float</span>
+<span class="sd">        Total duration of the prepared scan, in seconds.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -514,7 +534,7 @@
         <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_starts</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
 
 <div class="viewcode-block" id="Scan.chunks">
-<a class="viewcode-back" href="../../api/virtual.html#pulserver_virtual_scanner.Scan.chunks">[docs]</a>
+<a class="viewcode-back" href="../../api/acquisition.html#pulserver_virtual_scanner.Scan.chunks">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">chunks</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">length</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>

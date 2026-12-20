@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Virtual scanner model &#8212; Pulserver Virtual Scanner</title>
+    <title>Fourier signal model &#8212; Pulserver Virtual Scanner</title>
   
   
   
@@ -33,7 +33,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/pulserver.css?v=5a57a824" />
+    <link rel="stylesheet" type="text/css" href="../_static/pulserver.css?v=15f621aa" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
@@ -62,7 +62,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="API reference" href="../api/index.html" />
-    <link rel="prev" title="Explanations" href="index.html" />
+    <link rel="prev" title="Virtual acquisition workflow" href="workflow.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="latest" />
@@ -187,26 +187,44 @@
         </ul>
         <ul class="current nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../user-guide/index.html">User guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../user-guide/virtual-scanner.html">Running the virtual scanner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/install.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/virtual-scanner.html">Command-line scans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/console.html">Interactive console</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/phantoms.html">Phantoms and coils</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../examples/index.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../examples/first-scan.html">First virtual acquisition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/raw-data.html">Simulate and save raw data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/first-scan.html">From protocol to reconstructed image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/coil-fields.html">Inspect the receive coil sensitivities</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Explanations</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">Virtual scanner model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workflow.html">Virtual acquisition workflow</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Fourier signal model</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../api/index.html">API reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../api/virtual.html">Virtual scanner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/virtual.html">Console</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/acquisition.html">Acquisition and raw data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/phantoms.html">Phantoms and coils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/effects.html">Physical effects</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../technical-reference/index.html">Technical reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../technical-reference/virtual-scanner.html">Virtual scanner implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../technical-reference/virtual-scanner.html">Acquisition and signal conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../technical-reference/fourier-engine.html">Fourier engine implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../technical-reference/coil-fields.html">Coil models and field maps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../technical-reference/console-protocol.html">Console protocol</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../technical-reference/scan-clock.html">Scan clock and gradient sound</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../technical-reference/exported-sequence.html">Export of played sequences</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="../developer-guide/index.html">Developer guide</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../developer-guide/index.html">Developer guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/development.html">Development and validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/regression-tests.html">Regression coverage</a></li>
+</ul>
+</details></li>
 </ul>
 
     </div>
@@ -413,7 +431,7 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Virtual scanner model</h1>
+    <h1>Fourier signal model</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -423,13 +441,12 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#virtual-acquisition">Virtual acquisition</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#digital-phantom">Digital phantom</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spin-evolution">Spin evolution</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#digital-subject">Digital subject</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#magnetization-evolution">Magnetization evolution</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spatial-encoding">Spatial encoding</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-physical-effects">Additional physical effects</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-limitations">Model limitations</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#assumptions-and-limitations">Assumptions and limitations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reference">Reference</a></li>
 </ul>
             </nav>
         </div>
@@ -441,104 +458,71 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="virtual-scanner-model">
-<h1>Virtual scanner model<a class="headerlink" href="#virtual-scanner-model" title="Link to this heading">#</a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="fourier-signal-model">
+<h1>Fourier signal model<a class="headerlink" href="#fourier-signal-model" title="Link to this heading">#</a></h1>
 <div class="tldr admonition">
 <p class="admonition-title">TL;DR</p>
 <ul class="simple">
-<li><p>The virtual scanner executes the prepared sequence and simulates the resulting MR signal from a digital phantom.</p></li>
-<li><p>Spin evolution is modelled using Bloch simulations and extended phase graphs, while signal encoding is performed using Fourier transforms.</p></li>
-<li><p>The same acquisition and reconstruction plugins can be used for virtual and physical acquisitions.</p></li>
+<li><p>The engine calculates magnetization from executed RF pulses, gradient moments and tissue properties using Bloch pulse profiles and extended phase graphs.</p></li>
+<li><p>A compressed temporal basis and Fourier transforms encode that magnetization into complex multichannel raw data.</p></li>
+<li><p>Tissue sampling, RF approximations and the treatment of coherence pathways limit the accuracy; use numerical and experimental validation appropriate to the sequence.</p></li>
 </ul>
 </div>
-<section id="virtual-acquisition">
-<h2>Virtual acquisition<a class="headerlink" href="#virtual-acquisition" title="Link to this heading">#</a></h2>
-<p>The virtual scanner replaces the scanner hardware with a simulation of the MR
-signal. Rather than relying on a sequence-specific signal model, it derives
-the signal from the RF and gradient waveforms of the prepared sequence.</p>
-<p>The simulated raw data are transmitted to the reconstruction proxy using the
-same MRD streaming protocol as a physical acquisition. Sequence generation,
-conversion, MRD enrichment and image reconstruction therefore follow the
-same workflow.</p>
+<section id="digital-subject">
+<h2>Digital subject<a class="headerlink" href="#digital-subject" title="Link to this heading">#</a></h2>
+<p>A phantom specifies equilibrium magnetization, relaxation times (<span class="math notranslate nohighlight">\(T_1\)</span>, <span class="math notranslate nohighlight">\(T_2\)</span> and <span class="math notranslate nohighlight">\(T_2'\)</span>), chemical shift and off-resonance. Analytic ellipses are convenient for controlled experiments; BrainWeb provides a three-dimensional anatomical subject with tissue fractions and susceptibility-induced field variations. The subject can be sampled at a resolution independent of the reconstructed voxel size.</p>
+<p>The transmitter and receiver coils are fixed in the physical scanner frame. The transmit field alters RF excitation and the receive sensitivities weight the MR signal. Analytic coil configurations approximate spatially varying fields; electromagnetic simulations can provide more realistic fields in the BrainWeb anatomy.</p>
 </section>
-<section id="digital-phantom">
-<h2>Digital phantom<a class="headerlink" href="#digital-phantom" title="Link to this heading">#</a></h2>
-<p>The digital phantom describes the spatial distribution of equilibrium
-magnetization, relaxation times (<span class="math notranslate nohighlight">\(T_1\)</span>, <span class="math notranslate nohighlight">\(T_2\)</span> and <span class="math notranslate nohighlight">\(T_2'\)</span>), chemical shift and
-off-resonance.</p>
-<p>Transmit fields and receive coil sensitivities can be modelled using
-analytical coil models or supplied electromagnetic field maps. The
-acquisition geometry determines the position and orientation of the imaging
-volume relative to the phantom and the coils.</p>
-</section>
-<section id="spin-evolution">
-<h2>Spin evolution<a class="headerlink" href="#spin-evolution" title="Link to this heading">#</a></h2>
-<p>The virtual scanner combines Bloch simulations of individual RF pulses with
-extended phase graph (EPG) simulations of their interactions.</p>
-<p>EPG describes spin evolution through configuration states representing
-transverse and longitudinal magnetization with different orders of spatial
-dephasing. RF pulses mix these states, gradient moments shift their orders,
-and relaxation attenuates their amplitudes (Weigel, 2015).</p>
-<p>For example, the formation of a spin echo can be described by following a
-transverse configuration state through dephasing, refocusing and subsequent
-rephasing into an observable state.</p>
-<p>The virtual scanner uses this representation to account for coherence
-pathways without independently simulating every spin within each voxel. The
-RF excitation profiles are calculated from the actual waveforms using Bloch
-simulation.</p>
+<section id="magnetization-evolution">
+<h2>Magnetization evolution<a class="headerlink" href="#magnetization-evolution" title="Link to this heading">#</a></h2>
+<p>The engine integrates the RF and gradient event timing from the prepared IR. Selective RF pulse profiles are calculated with Bloch simulation. Extended phase graphs (EPG) track transverse and longitudinal configuration states: RF rotations mix the states, gradient-induced dephasing shifts their orders, and relaxation attenuates their amplitudes. An observable echo is obtained when a configuration state rephases during an acquisition.</p>
+<p>Tissue elements with similar excitation and relaxation properties are grouped. A basis represents their temporal magnetization at and within readout windows. This avoids simulating each subvoxel isochromat for every ADC sample. It is an approximation to the evolution of the spin ensemble, not a fully time-resolved Bloch simulation.</p>
 </section>
 <section id="spatial-encoding">
 <h2>Spatial encoding<a class="headerlink" href="#spatial-encoding" title="Link to this heading">#</a></h2>
-<p>The k-space trajectory is obtained by integrating the gradient waveforms,
-accounting for excitations, refocusing pulses and gradient rotations.</p>
-<p>The simulated signal is represented using a combination of spatial basis
-images and time-dependent coefficients:</p>
+<p>Let <span class="math notranslate nohighlight">\(m_t(\mathbf r)\)</span> denote spatial images of the temporal basis coefficients and <span class="math notranslate nohighlight">\(w_t(n)\)</span> the corresponding weights at ADC sample <span class="math notranslate nohighlight">\(n\)</span>. The signal in receive channel <span class="math notranslate nohighlight">\(c\)</span> is approximately</p>
 <div class="math notranslate nohighlight">
-\[S_c(n)\simeq e^{i\psi_n}
-\sum_t w_t(n)\int
-s_c(\mathbf r)m_t(\mathbf r)
-e^{-2\pi i\mathbf k(n)\cdot\mathbf r}
+\[S_c(n) = e^{i\psi_n}\sum_t w_t(n)\int
+s_c(\mathbf r)m_t(\mathbf r)e^{-2\pi i\mathbf k(n)\cdot\mathbf r}
 \,d\mathbf r.\]</div>
-<p>Here, <span class="math notranslate nohighlight">\(s_c\)</span> is the sensitivity of receive channel <span class="math notranslate nohighlight">\(c\)</span>, <span class="math notranslate nohighlight">\(m_t\)</span> is a spatial
-basis image, <span class="math notranslate nohighlight">\(w_t\)</span> describes its temporal evolution, <span class="math notranslate nohighlight">\(\mathbf k(n)\)</span> is the
-k-space trajectory, and <span class="math notranslate nohighlight">\(\psi_n\)</span> accounts for receiver phase demodulation.
-The position <span class="math notranslate nohighlight">\(\mathbf r\)</span> is expressed in metres relative to the field-of-view
-centre along the logical axes, and <span class="math notranslate nohighlight">\(\mathbf k(n)\)</span> in inverse metres along
-the same axes.</p>
-<p>A low-rank representation reduces the number of Fourier transforms required
-to simulate tissues with different relaxation properties and field offsets.</p>
-<p>Spin evolution and Fourier encoding are implemented using
-<a class="reference external" href="https://pulserver.github.io/blochsim/latest/">blochsim</a> and
-<a class="reference external" href="https://pulserver.github.io/bartorch/stable/">bartorch</a>, respectively.</p>
+<p>Here <span class="math notranslate nohighlight">\(s_c\)</span> is the complex receive sensitivity, <span class="math notranslate nohighlight">\(\mathbf k(n)\)</span> is the trajectory derived from executed gradients and <span class="math notranslate nohighlight">\(\psi_n\)</span> accounts for receiver phase demodulation. Position is in metres and the trajectory in inverse metres, in the same coordinate frame. Compressing the magnetization into a small number of images reduces the number of spatial Fourier transforms needed.</p>
 </section>
 <section id="additional-physical-effects">
 <h2>Additional physical effects<a class="headerlink" href="#additional-physical-effects" title="Link to this heading">#</a></h2>
-<p>The virtual scanner can also model:</p>
-<ul class="simple">
-<li><p>Isotropic diffusion, through an attenuation factor <span class="math notranslate nohighlight">\(e^{-bD}\)</span>.</p></li>
-<li><p>Rigid-body motion relative to the prescribed imaging volume and receive coils.</p></li>
-<li><p>Gradient imperfections using a gradient impulse response function (GIRF).</p></li>
-<li><p>Receiver noise and time-varying off-resonance.</p></li>
-</ul>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Effect</p></th>
+<th class="head"><p>Representation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Diffusion</p></td>
+<td><p>Isotropic attenuation <span class="math notranslate nohighlight">\(e^{-bD}\)</span> along the acquisition’s gradient trajectory.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Motion</p></td>
+<td><p>Subject pose at each readout; receive coils remain stationary.</p></td>
+</tr>
+<tr class="row-even"><td><p>Gradient response</p></td>
+<td><p>A gradient impulse response function filters the played moments.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Noise</p></td>
+<td><p>Correlated complex Gaussian receiver noise.</p></td>
+</tr>
+<tr class="row-even"><td><p>Physiological field</p></td>
+<td><p>Spatially uniform, time-varying frequency offset.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
-<section id="model-limitations">
-<h2>Model limitations<a class="headerlink" href="#model-limitations" title="Link to this heading">#</a></h2>
-<p>RF pulses are represented as instantaneous rotations at their centres,
-neglecting relaxation during the pulse. Waveform-derived effective rotations
-represent selective excitation, rather than a full time-resolved spin
-ensemble during the acquisition.</p>
-<p>Parallel-transmit waveforms are combined before spin simulation, rather
-than independently simulating the spatially varying contribution of each
-transmit channel.</p>
-<p>The separation of spin evolution and spatial encoding, including the EPG and
-low-rank approximations, trades simulation accuracy for computational
-efficiency.</p>
-<p><strong>API reference:</strong> <a class="reference internal" href="../api/virtual.html"><span class="doc">Virtual scanner</span></a>.</p>
-<p><strong>Further reading:</strong> The <a class="reference internal" href="../technical-reference/virtual-scanner.html"><span class="doc">virtual scanner technical reference</span></a>
-describes the complete signal model and its numerical implementation.</p>
+<section id="assumptions-and-limitations">
+<h2>Assumptions and limitations<a class="headerlink" href="#assumptions-and-limitations" title="Link to this heading">#</a></h2>
+<p>RF pulses are represented as ideal rotations at their centres; relaxation and some spatial phase variation during the pulse are omitted. Channel waveforms of parallel-transmit pulses are summed in the pulse-profile simulation rather than simulating each spatially varying channel waveform independently.</p>
+<p>The model approximates intravoxel dephasing, selects coherence pathways and compresses temporal signals. Its accuracy depends on the sequence and phantom resolution. Motion is held constant during each readout; diffusion and physiological field variation are simplified. In particular, check EPI distortion against progressively finer tissue sampling.</p>
+<p>These approximations are appropriate for many development and regression-testing workflows but cannot certify physical scanner behaviour. Refer to the <a class="reference internal" href="../technical-reference/virtual-scanner.html"><span class="doc">Acquisition and signal conventions</span></a> for numerical assumptions and implementation details.</p>
 </section>
-<section id="references">
-<h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
+<section id="reference">
+<h2>Reference<a class="headerlink" href="#reference" title="Link to this heading">#</a></h2>
 <p>Weigel M. (2015). Extended phase graphs: Dephasing, RF pulses, and echoes – pure and simple. <em>J Magn Reson Imaging</em>, 41:266–295. <a class="reference external" href="https://doi.org/10.1002/jmri.24619">doi:10.1002/jmri.24619</a>.</p>
 </section>
 </section>
@@ -555,12 +539,12 @@ describes the complete signal model and its numerical implementation.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="index.html"
+       href="workflow.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Explanations</p>
+        <p class="prev-next-title">Virtual acquisition workflow</p>
       </div>
     </a>
     <a class="right-next"
@@ -590,13 +574,12 @@ describes the complete signal model and its numerical implementation.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#virtual-acquisition">Virtual acquisition</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#digital-phantom">Digital phantom</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spin-evolution">Spin evolution</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#digital-subject">Digital subject</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#magnetization-evolution">Magnetization evolution</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spatial-encoding">Spatial encoding</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-physical-effects">Additional physical effects</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-limitations">Model limitations</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#assumptions-and-limitations">Assumptions and limitations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reference">Reference</a></li>
 </ul>
   </nav></div>
 

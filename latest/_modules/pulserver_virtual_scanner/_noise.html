@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=4418a689" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/pulserver.css?v=5a57a824" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pulserver.css?v=15f621aa" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
@@ -184,26 +184,44 @@
         </ul>
         <ul class="nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../user-guide/index.html">User guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../user-guide/virtual-scanner.html">Running the virtual scanner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/install.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/virtual-scanner.html">Command-line scans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/console.html">Interactive console</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/phantoms.html">Phantoms and coils</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../examples/index.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../examples/first-scan.html">First virtual acquisition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/raw-data.html">Simulate and save raw data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/first-scan.html">From protocol to reconstructed image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/coil-fields.html">Inspect the receive coil sensitivities</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../explanations/index.html">Explanations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../explanations/virtual-scanner.html">Virtual scanner model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanations/workflow.html">Virtual acquisition workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanations/virtual-scanner.html">Fourier signal model</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../api/index.html">API reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../api/virtual.html">Virtual scanner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/virtual.html">Console</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/acquisition.html">Acquisition and raw data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/phantoms.html">Phantoms and coils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/effects.html">Physical effects</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../technical-reference/index.html">Technical reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../technical-reference/virtual-scanner.html">Virtual scanner implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../technical-reference/virtual-scanner.html">Acquisition and signal conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../technical-reference/fourier-engine.html">Fourier engine implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../technical-reference/coil-fields.html">Coil models and field maps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../technical-reference/console-protocol.html">Console protocol</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../technical-reference/scan-clock.html">Scan clock and gradient sound</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../technical-reference/exported-sequence.html">Export of played sequences</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="../../developer-guide/index.html">Developer guide</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../developer-guide/index.html">Developer guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/development.html">Development and validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/regression-tests.html">Regression coverage</a></li>
+</ul>
+</details></li>
 </ul>
 
     </div>
@@ -379,7 +397,7 @@
 
 
 <div class="viewcode-block" id="ReceiveNoise">
-<a class="viewcode-back" href="../../api/virtual.html#pulserver_virtual_scanner.ReceiveNoise">[docs]</a>
+<a class="viewcode-back" href="../../api/effects.html#pulserver_virtual_scanner.ReceiveNoise">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ReceiveNoise</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Complex Gaussian noise added to every sample, correlated between channels by ``covariance``.</span>
 
@@ -396,6 +414,16 @@
 <span class="sd">        in the units of the readouts.</span>
 <span class="sd">    seed : int, default=0</span>
 <span class="sd">        Seed of the noise.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    covariance : np.ndarray</span>
+<span class="sd">        Hermitian channel covariance matrix.</span>
+<span class="sd">    std : float</span>
+<span class="sd">        Standard deviation of each real or imaginary noise component for a</span>
+<span class="sd">        channel with unit covariance diagonal.</span>
+<span class="sd">    seed : int</span>
+<span class="sd">        Seed controlling reproducible noise across acquisition indices.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
@@ -428,7 +456,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">seed</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
 
 <div class="viewcode-block" id="ReceiveNoise.from_tissue">
-<a class="viewcode-back" href="../../api/virtual.html#pulserver_virtual_scanner.ReceiveNoise.from_tissue">[docs]</a>
+<a class="viewcode-back" href="../../api/effects.html#pulserver_virtual_scanner.ReceiveNoise.from_tissue">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">from_tissue</span><span class="p">(</span>
         <span class="bp">cls</span><span class="p">,</span>
@@ -494,12 +522,15 @@
         <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">covariance</span><span class="p">,</span> <span class="n">std</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">)</span></div>
 
 
+<div class="viewcode-block" id="ReceiveNoise.__call__">
+<a class="viewcode-back" href="../../api/effects.html#pulserver_virtual_scanner.ReceiveNoise.__call__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">at</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">samples</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Return the noise of readout ``at``, ``(coils, samples)`` complex64."""</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_drawn</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">seed</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">at</span><span class="p">))),</span> <span class="n">samples</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_drawn</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">seed</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">at</span><span class="p">))),</span> <span class="n">samples</span><span class="p">)</span></div>
+
 
 <div class="viewcode-block" id="ReceiveNoise.readouts">
-<a class="viewcode-back" href="../../api/virtual.html#pulserver_virtual_scanner.ReceiveNoise.readouts">[docs]</a>
+<a class="viewcode-back" href="../../api/effects.html#pulserver_virtual_scanner.ReceiveNoise.readouts">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">readouts</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">count</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">samples</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Return ``count`` noise-only acquisitions of ``samples`` each, independent of the imaging readouts.</span>
 
