@@ -2,11 +2,13 @@
 
 Pulserver Virtual Scanner simulates MRI acquisitions on digital phantoms. It lets you develop Pulseq sequences, test reconstruction plugins and operate a virtual scanner console before using scanner hardware.
 
+[**Open the MaRGE console**](https://pulserver.github.io/MaRGE/) · {doc}`Connect to a running virtual scanner <user-guide/console>`
+
 ## Workflows
 
 - **Simulate raw data.** Generate complex, multichannel MR signals from the RF and gradient waveforms of a prepared acquisition. Save the raw data as ISMRMRD, or stream them to a reconstruction proxy.
 - **Test a complete acquisition.** Use Pulserver's actual sequence design and reconstruction plugins, including the geometry and acquisition metadata exchanged with a physical scanner.
-- **Scan interactively.** Prescribe scans and edit protocols in [MaRGE](https://pulserver.github.io/MaRGE/), with a digital subject, coil selection, localizer, scan clock and reconstructed images.
+- **Scan interactively.** Prescribe scans and edit protocols in MaRGE, with a digital subject, coil selection, localizer, scan clock and reconstructed images.
 
 ```{figure} _static/workflow.png
 :alt: Pulseq design is converted by Pulserver to IR. The virtual scanner simulates raw data from the IR and a digital phantom. Pulserver enriches the MRD and reconstructs images.
