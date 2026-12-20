@@ -12,13 +12,11 @@ It also provides an interactive console for
 
 ## Development status
 
-This is the initial extraction checkpoint from Pulserver commit
-[`2f0587a`](https://github.com/pulserver/pulserver/tree/2f0587accf00eea3af28d13a38022c53c11c5d30).
-The code is a target for regression testing, not a released package.
-The existing Fourier implementation and native kernels are preserved for
-parity; consolidation of the magnetization and encoding code in their
-respective upstream libraries is still pending. No new simulator engine is
-being developed.
+The virtual scanner is under active development. It preserves the Fourier
+acquisition model extracted from Pulserver and uses BlochSim for EPG
+simulation, adaptive temporal subspaces and compressed ADC evolution.
+Pulserver provides the acquisition IR, prescription and reconstruction
+output interfaces. BARTorch provides the spatial encoding operators.
 
 ## Install from source
 
@@ -31,8 +29,8 @@ pulserver-virtual-scanner console --help
 ```
 
 The source build compiles a private C++ extension. It reuses Pulserver's IR
-extension rather than compiling PulSeg again. The initial dependency pins
-are deliberately tied to the extraction checkpoint.
+extension rather than compiling PulSeg again. The required upstream package
+versions are specified in `pyproject.toml`.
 
 ## Documentation
 

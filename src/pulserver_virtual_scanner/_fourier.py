@@ -88,15 +88,6 @@ _POSE_TURN, _POSE_SHIFT = 1e-3, 1e-4
 # one set of sensitivities, each set a transform of the images of its own.
 _COIL_TURN, _COIL_SHIFT = 2.5e-3, 2.5e-4
 
-#: Widest steps, in Hz, of the frequencies the basis across a readout is
-#: tabulated at and fitted to; and the cycles neighbouring frequencies part by
-#: over the longest time the basis spans, from which the steps narrow.
-_TABLE_STEP, _SVD_STEP = 0.5, 4.0
-_TABLED_TURN, _FITTED_TURN = 0.015, 0.25
-
-#: Most terms of the basis across a readout.
-_READOUT_TERMS = 512
-
 #: Largest spacing, in m, of the points the receive sensitivities are
 #: evaluated at, between which they are interpolated.
 _COIL_SPACING = 4e-3
@@ -518,10 +509,15 @@ class FourierPlayer:
         self, signals: torch.Tensor, carried: torch.Tensor, width: int
     ) -> torch.Tensor:
         """Return orthonormal rows spanning the atoms' signals to the tolerance, both as each atom alone and as weighted by the magnetization it carries, ``(terms, width)``."""
-        _, alone = _leading(signals.reshape(-1, width), self._tolerance)
-        _, weighted = _leading(
-            (signals * carried[None, :, None]).reshape(-1, width), self._tolerance
-        )
+        from blochsim import Subspace
+
+        alone = Subspace.fit(
+            signals.reshape(-1, width), tolerance=self._tolerance, max_rank=MAX_TERMS
+        ).basis.mT
+        weighted = Subspace.fit(
+            (signals * carried[None, :, None]).reshape(-1, width),
+            tolerance=self._tolerance, max_rank=MAX_TERMS
+        ).basis.mT
         _, sigma, rows = torch.linalg.svd(
             torch.cat([alone, weighted]), full_matrices=False
         )
@@ -541,6 +537,7 @@ class FourierPlayer:
         """
         import bartorch
         from bartorch import linop
+        from blochsim import Subspace
 
         timeline = self._timeline
         turn = torch.as_tensor(rotation, dtype=torch.float32, device=self.device)
@@ -564,9 +561,10 @@ class FourierPlayer:
         count = basis.local.numel()
         generator = torch.Generator(device=self.device).manual_seed(0)
         sample = torch.randperm(count, device=self.device, generator=generator)
-        _, mix = _leading(
-            self._coefficients(basis, sample[:_MIXED_SAMPLE]), self._tolerance
-        )
+        mix = Subspace.fit(
+            self._coefficients(basis, sample[:_MIXED_SAMPLE]),
+            tolerance=self._tolerance, max_rank=MAX_TERMS
+        ).basis.mT
         grid.mix = mix
         terms = mix.shape[0]
         weights = torch.zeros(
@@ -1364,99 +1362,6 @@ def _shifted(
     before = np.where(events.kind[:-1] == 2, pathway[:-1], 0)
     shifts = np.where(reading, np.clip(pathway[1:] - before, 0, None), shifts)
     return np.where(winding, np.clip(shifts - before, 0, None), shifts)
-
-
-def _energy(values: torch.Tensor) -> torch.Tensor:
-    """Return the summed squared magnitude of a tensor, accumulated in double precision."""
-    return values.abs().square().sum(dtype=torch.float64)
-
-
-def _leading(
-    values: torch.Tensor, tolerance: float
-) -> tuple[torch.Tensor, torch.Tensor]:
-    """Return the fewest leading singular terms of a matrix that span it to a relative residual, as ``(left * sigma, right)``.
-
-    At most :data:`MAX_TERMS`; from a randomized decomposition where the
-    matrix is much larger than that.
-    """
-    if min(values.shape) <= 4 * MAX_TERMS:
-        u, s, vh = torch.linalg.svd(values, full_matrices=False)
-    else:
-        q = min(MAX_TERMS + 8, min(values.shape))
-        generator = torch.Generator(device=values.device).manual_seed(0)
-        probe = torch.randn(
-            (values.shape[1], q),
-            dtype=values.dtype,
-            device=values.device,
-            generator=generator,
-        )
-        found = torch.linalg.qr(values @ probe).Q
-        for _ in range(2):
-            found = torch.linalg.qr(values @ (values.mH @ found)).Q
-        small, s, vh = torch.linalg.svd(found.mH @ values, full_matrices=False)
-        u = found @ small
-    total = _energy(values)
-    residual = 1.0 - torch.cumsum(s.double() ** 2, 0) / total.clamp_min(1e-300)
-    rank = int(torch.count_nonzero(residual > tolerance**2)) + 1
-    rank = max(1, min(rank, MAX_TERMS, s.numel()))
-    return u[:, :rank] * s[:rank], vh[:rank]
-
-
-def _range(
-    blocks: Callable[[], Iterator[torch.Tensor]], guess: torch.Tensor
-) -> torch.Tensor:
-    """Return an orthonormal basis of ``guess`` after one power iteration of the columns ``blocks`` yields."""
-    found = torch.linalg.qr(guess).Q
-    powered = torch.zeros_like(guess)
-    for block in blocks():
-        powered += block @ (block.mH @ found)
-    return torch.linalg.qr(powered).Q
-
-
-def _span(
-    blocks: Callable[[], Iterator[torch.Tensor]],
-    rows: int,
-    tolerance: float,
-    device: torch.device,
-) -> torch.Tensor:
-    """Return an orthonormal basis of the fewest leading directions spanning the columns ``blocks`` yields, to a relative residual, ``(rows, terms)``.
-
-    A randomized range finder with one power iteration, over column blocks
-    generated as it goes, its sketch doubled until the residual is met or it
-    reaches :data:`_READOUT_TERMS`.
-    """
-    sketch = min(64, rows, _READOUT_TERMS)
-    generator = torch.Generator(device=device).manual_seed(0)
-    while True:
-        guess = torch.zeros((rows, sketch), dtype=torch.complex64, device=device)
-        total = 0.0
-        for block in blocks():
-            total += float(_energy(block))
-            if sketch < rows:
-                guess += block @ torch.randn(
-                    (block.shape[1], sketch),
-                    dtype=torch.complex64,
-                    device=device,
-                    generator=generator,
-                )
-        if sketch >= rows:
-            # The sketch spans every row; a QR of a rank-deficient square
-            # complex64 sketch returns NaN.
-            found = torch.eye(rows, dtype=torch.complex64, device=device)
-        else:
-            found = _range(blocks, guess)
-        gram = torch.zeros((sketch, sketch), dtype=torch.complex64, device=device)
-        for block in blocks():
-            projected = found.mH @ block
-            gram += projected @ projected.mH
-        energy, directions = torch.linalg.eigh(gram)
-        energy, directions = energy.flip(0).double(), directions.flip(1)
-        residual = 1.0 - torch.cumsum(energy, 0) / max(total, 1e-300)
-        rank = int(torch.count_nonzero(residual > tolerance**2)) + 1
-        if rank < sketch or sketch >= min(rows, _READOUT_TERMS):
-            rank = max(1, min(rank, sketch, rows))
-            return found @ directions[:, :rank]
-        sketch = min(2 * sketch, rows, _READOUT_TERMS)
 
 
 def _rows(values: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -2384,14 +2289,7 @@ def _across(description, b1: torch.Tensor):
 
 
 class _ReadoutBasis:
-    """The decay and precession of each entry across a readout, from its echo, spanned by a basis of the samples' times.
-
-    An entry decays with its T2 from the echo, and dephases with its T2' over
-    the time the magnetization has gone unrefocused, which the extended phase
-    graphs leave out. It precesses at its frequency from the echo where the
-    states carry the field, and over the time the magnetization has gone
-    unrefocused where they do not (``from_excitation``).
-    """
+    """Map IR readout sample indices to the BlochSim modulation basis."""
 
     def __init__(
         self,
@@ -2414,82 +2312,27 @@ class _ReadoutBasis:
         self._offset = np.concatenate([[0], np.cumsum(unique[:, 1])])
         tau = np.concatenate([1e-9 * d * (np.arange(n) - e) for d, n, e, _ in unique])
         since = np.concatenate([np.full(n, 1e-6 * u) for _, n, _, u in unique]) + tau
-        relaxation, relaxation_of = torch.unique(
-            torch.stack([entries.t2, entries.t2_prime], dim=1),
-            dim=0,
-            return_inverse=True,
+        from blochsim.sequence import ReadoutModulation
+
+        self._modulation = ReadoutModulation(
+            tau,
+            since,
+            since if from_excitation else tau,
+            entries.t2,
+            entries.t2_prime,
+            entries.frequency,
+            tolerance,
         )
-        self._relaxation_of = relaxation_of
-        self._frequency = entries.frequency
-        turning = since if from_excitation else tau
-        reach = max(float(np.abs(turning).max(initial=0.0)), 1e-6)
-        self._step = min(_TABLE_STEP, _TABLED_TURN / reach)
-        fitted = min(_SVD_STEP, _FITTED_TURN / reach)
-        if entries.frequency.numel():
-            low = float(entries.frequency.min())
-            high = float(entries.frequency.max())
-        else:
-            low = high = 0.0
-        self._lowest = low - self._step
-        steps = math.ceil((high - self._lowest) / self._step) + 2
-
-        def put(values):
-            return torch.as_tensor(values, dtype=torch.float32, device=device)
-
-        tau_t, since_t, turning_t = put(tau), put(np.abs(since)), put(turning)
-        rates = (1.0 / relaxation.double()).float()
-
-        def kernels(r: int, frequencies: torch.Tensor) -> torch.Tensor:
-            decay = torch.exp(-rates[r, 0] * tau_t - rates[r, 1] * since_t)
-            cycles = torch.remainder(frequencies[None, :] * turning_t[:, None], 1.0)
-            return decay[:, None] * torch.exp(-2j * math.pi * cycles)
-
-        columns = []
-        for r in range(relaxation.shape[0]):
-            held = entries.frequency[relaxation_of == r]
-            cells = torch.unique(torch.round((held - low) / fitted))
-            columns.append((r, low + fitted * cells))
-        width = max(1, _BUDGET // (8 * max(tau.size, 1)))
-
-        def blocks() -> Iterator[torch.Tensor]:
-            for r, frequencies in columns:
-                for first in range(0, frequencies.numel(), width):
-                    yield kernels(r, frequencies[first : first + width])
-
-        basis = _span(blocks, tau.size, tolerance, device)
-        self.terms = basis.shape[1]
-        self._basis = basis
-        self._table = torch.empty(
-            (relaxation.shape[0], steps, self.terms),
-            dtype=torch.complex64,
-            device=device,
-        )
-        table = self._lowest + self._step * torch.arange(
-            steps, dtype=torch.float64, device=device
-        )
-        for r in range(relaxation.shape[0]):
-            for first in range(0, steps, width):
-                frequencies = table[first : first + width].float()
-                self._table[r, first : first + width] = (
-                    kernels(r, frequencies).T @ basis.conj()
-                )
+        self.terms = self._modulation.rank
 
     def coefficients(self, local: torch.Tensor) -> torch.Tensor:
-        """Return the coefficients in each term of the excited entries at ``local``, ``(n, terms)``, interpolated in frequency."""
-        position = (self._frequency[local] - self._lowest) / self._step
-        below = torch.floor(position)
-        above = (position - below)[:, None]
-        relaxation = self._relaxation_of[local]
-        below = below.long()
-        return (
-            self._table[relaxation, below] * (1.0 - above)
-            + self._table[relaxation, below + 1] * above
-        )
+        """Return the modulation coefficients of the excited entries."""
+        return self._modulation.coefficients(local)
 
     def basis(self, readout: np.ndarray, sample: np.ndarray) -> torch.Tensor:
         """Return each term at samples, given their readouts and their indices within them, ``(terms, n)``."""
         rows = self._offset[self._shape_of[readout]] + sample
-        return self._basis[torch.as_tensor(rows, device=self.device)].T
+        return self._modulation.basis[torch.as_tensor(rows, device=self.device)].T
 
 
 def _encoded(reach: np.ndarray, extent: np.ndarray) -> np.ndarray:

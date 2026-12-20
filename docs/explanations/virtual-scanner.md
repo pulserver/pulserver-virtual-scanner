@@ -74,6 +74,10 @@ the same axes.
 
 A low-rank representation reduces the number of Fourier transforms required
 to simulate tissues with different relaxation properties and field offsets.
+BlochSim fits the temporal subspace to the tissue signals and computes the
+compressed transverse evolution at ADC sampling times. The virtual scanner
+selects the acquisition-specific time samples and maps these basis terms to
+its spatial grids.
 
 Spin evolution and Fourier encoding are implemented using
 [blochsim](https://pulserver.github.io/blochsim/latest/) and

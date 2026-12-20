@@ -596,19 +596,6 @@ def test_a_3d_image_sampled_only_on_its_kz_zero_plane_transforms_as_in_3d(device
     )
 
 
-def test_a_direction_holding_a_fraction_of_a_percent_of_many_equal_rows_is_kept(device):
-    generator = torch.Generator().manual_seed(0)
-    common, rare = torch.linalg.qr(
-        torch.randn(1344, 2, dtype=torch.complex64, generator=generator)
-    ).Q.T
-    rows = 16384
-    values = torch.cat([common.expand(rows, -1), rare[None] * (0.003 * rows) ** 0.5])
-
-    _, kept = _fourier._leading(values.to(device), 1e-2)
-
-    assert kept.shape[0] == 2
-
-
 def test_the_temporal_basis_spans_a_class_holding_most_magnetization_among_many_small_ones(
     device,
 ):
@@ -1028,16 +1015,6 @@ def test_a_delaying_girf_plays_the_moment_its_delay_later(converted):
 def test_a_girf_has_unit_gain_at_zero_frequency():
     girf = virtual.Girf.delay_lowpass(20e-6, 10e-6)
     np.testing.assert_allclose(girf.impulse.sum(axis=0) * girf.dt_s, 1.0, rtol=1e-12)
-
-
-def test_a_readout_of_one_shape_is_spanned_by_one_finite_term():
-    column = torch.ones((10, 1), dtype=torch.complex64)
-    basis = _fourier._span(lambda: iter([column]), 10, 1e-3, torch.device("cpu"))
-    assert basis.shape == (10, 1)
-    assert torch.isfinite(basis).all()
-    np.testing.assert_allclose(
-        torch.abs(basis.mH @ column).item(), np.sqrt(10.0), rtol=1e-5
-    )
 
 
 def _free_induction(path, phase):
