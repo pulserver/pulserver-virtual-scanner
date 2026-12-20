@@ -8,6 +8,11 @@ tested together without scanner hardware. The
 {doc}`first virtual acquisition <../examples/first-scan>` uses the Python interface.
 A browser-based console is available at <https://pulserver.github.io/MaRGE/>.
 
+The Python simulation and MRD client can be installed on Windows. Pulserver's
+local reconstruction runtime and warm design server require Linux (including
+WSL). For the integrated console with local reconstruction, use Linux, WSL or
+the Linux Docker image; a remote reconstruction proxy can be specified instead.
+
 ## Command-line scans
 
 `pulserver-virtual-scanner scan` imports a sequence file or generates a design and uses it

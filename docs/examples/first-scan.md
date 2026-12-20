@@ -7,6 +7,7 @@
 - Inspect the result without involving a physical scanner.
 
 This example uses an analytic vial phantom, so no BrainWeb download is needed.
+It uses Pulserver's local reconstruction runtime and requires Linux or WSL.
 
 ```python
 from pathlib import Path
