@@ -1,0 +1,58 @@
+name: Test
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/checkout@v7
+        with:
+          repository: pulserver/pulserver
+          ref: 2f0587accf00eea3af28d13a38022c53c11c5d30
+          path: _core_baseline
+          sparse-checkout: |
+            tests/fixtures
+            tests/plugins
+            tests/recon_plugins
+          persist-credentials: false
+      - name: Restore exact upstream regression inputs
+        run: python scripts/prepare_baseline_fixtures.py _core_baseline
+      - name: Build and install wheel
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install '.[dev]'
+      - name: Verify native ownership and CLI
+        run: |
+          python -c "from pulserver_virtual_scanner import _ext; print(_ext.__file__); assert _ext.fourier.GradientTable"
+          pulserver-virtual-scanner --help
+          pulserver-virtual-scanner scan --help
+          pulserver-virtual-scanner console --help
+      - name: Run existing virtual-acquisition regressions
+        run: python -m pytest -m 'not cuda'
+  windows-build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Build native wheel
+        run: |
+          python -m pip install build
+          python -m build --wheel

@@ -1,0 +1,71 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "pybind11>=3.0", "setuptools_scm[toml]>=8"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "pulserver-virtual-scanner"
+description = "Virtual MRI acquisitions and integrated reconstruction for Pulserver."
+readme = "README.md"
+requires-python = ">=3.10"
+dynamic = ["version"]
+license = "MIT"
+license-files = ["LICENSE"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+# Extraction checkpoint: the engine APIs and private core boundaries will be
+# migrated together after the upstream refactor. Do not select incompatible
+# newly released libraries while validating numerical parity.
+dependencies = [
+  "pulserver==0.4.81",
+  "blochsim==0.0.34",
+  "bartorch==0.0.62",
+  "pypulseqpp==0.0.109",
+  "numpy>=2.2.6",
+  "scipy",
+  "torch>=2.4",
+  "ismrmrd>=1.15.0",
+  "pydicom>=3.0.2",
+  "brainweb-dl>=0.4.6",
+  "websockets>=16.1.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov", "pytest-xdist", "build"]
+doc = [
+  "sphinx>=8.1.3",
+  "sphinx-book-theme>=1.1.4",
+  "myst-parser>=4.0.1",
+  "sphinx-copybutton>=0.5.2",
+  "linkify-it-py>=2.2.0",
+]
+
+[project.scripts]
+pulserver-virtual-scanner = "pulserver_virtual_scanner._cli:main"
+
+[project.urls]
+Homepage = "https://github.com/pulserver/pulserver-virtual-scanner"
+Documentation = "https://pulserver.github.io/pulserver-virtual-scanner/"
+Issues = "https://github.com/pulserver/pulserver-virtual-scanner/issues"
+
+[tool.scikit-build]
+cmake.source-dir = "."
+sdist.include = ["src/**", "README.md", "LICENSE", "CMakeLists.txt"]
+
+[tool.scikit-build.wheel]
+packages = { pulserver_virtual_scanner = "src/pulserver_virtual_scanner" }
+
+[tool.scikit-build.metadata.version]
+provider = "scikit_build_core.metadata.setuptools_scm"
+
+[tool.setuptools_scm]
+version_scheme = "python-simplified-semver"
+local_scheme = "no-local-version"
+fallback_version = "0.0.0.dev0"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = ["cuda: requires a CUDA device"]
