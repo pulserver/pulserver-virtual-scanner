@@ -1,12 +1,18 @@
 # User guide
 
-The package is in development. Install from a checkout with the documented
-dependencies (`python -m pip install .`). The command line and the Python API
-use Pulserver's design store and reconstruction plugins. The package's own
-native extension is installed with it.
+Follow the installation guide, then choose a workflow according to what you want to test.
+
+| Task | Interface |
+| --- | --- |
+| Generate raw data from a prepared sequence | {doc}`Command-line scans <virtual-scanner>` or {doc}`Python example <../examples/raw-data>` |
+| Develop scan and reconstruction plugins together | {doc}`Integrated Python example <../examples/first-scan>` |
+| Prescribe scans in a browser | {doc}`Interactive console <console>` |
 
 ```{toctree}
 :maxdepth: 1
 
+install
 virtual-scanner
+console
+phantoms
 ```

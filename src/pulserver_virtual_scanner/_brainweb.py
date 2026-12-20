@@ -140,6 +140,17 @@ class BrainWeb:
         Fat spectrum as ``(shift_ppm, fraction)`` pairs relative to water;
         see :attr:`FAT_PEAKS`. None: single pypulseqpp fat resonance.
 
+    Attributes
+    ----------
+    fractions : np.ndarray
+        Tissue volume fractions with shape (z, y, x, tissue); downloaded on
+        first access.
+    field_ppm : np.ndarray
+        Susceptibility-induced B0 field after first-order shimming, with shape
+        (z, y, x), in ppm relative to B0.
+    coils : int
+        Number of analytic receive channels.
+
     Raises
     ------
     ValueError

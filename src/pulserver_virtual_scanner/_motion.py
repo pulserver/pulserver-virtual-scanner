@@ -33,6 +33,13 @@ class RigidMotion:
         When the subject starts moving, in s from the start of the scan, or
         ``'imaging'`` (the first imaging excitation; see above).
 
+    Attributes
+    ----------
+    centre : np.ndarray
+        Centre of rotation in metres along the physical scanner axes.
+    start : float or str
+        Motion onset in seconds or the special value "imaging".
+
     Raises
     ------
     ValueError
@@ -197,7 +204,7 @@ class RigidMotion:
         return turn, shift
 
     def __call__(self, t: float, positions: np.ndarray) -> np.ndarray:
-        """Return where the ``(n, 3)`` points at rest lie at ``t``."""
+        """Apply the motion transform at time ``t`` to physical positions."""
         turn, shift = self.transform(t)
         return positions @ turn.T + shift
 

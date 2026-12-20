@@ -1,11 +1,12 @@
 # API reference
 
-The public objects below are carried over from Pulserver's existing virtual
-scanner at the extraction checkpoint. They are subject to refinement before
-the first release.
+All objects below are imported from `pulserver_virtual_scanner`. Use a phantom to construct tissue, simulate or stream an acquisition, or use a console to coordinate the complete Pulserver workflow.
 
 ```{toctree}
 :maxdepth: 1
 
 virtual
+acquisition
+phantoms
+effects
 ```

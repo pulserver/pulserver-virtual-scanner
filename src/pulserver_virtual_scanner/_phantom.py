@@ -132,6 +132,16 @@ class Phantom:
     position : Sequence[float], default=(0.0, 0.0, 0.0)
         Physical location of the phantom's origin, in metres.
 
+    Attributes
+    ----------
+    ellipses : tuple of Ellipse
+        Ellipses defining the analytic subject.
+    coils : int
+        Number of analytic receive channels.
+    shifts_ppm : tuple of float
+        Distinct chemical shifts of the constituent ellipses, in ascending
+        order, relative to water.
+
     Raises
     ------
     ValueError

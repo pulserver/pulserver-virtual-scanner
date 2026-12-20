@@ -1,23 +1,23 @@
-# First virtual acquisition
+# From protocol to reconstructed image
 
 **Learning objectives**
 
-- Generate a prepared acquisition using Pulserver's shipped sequence plugins.
-- Acquire simulated raw data and run the actual reconstruction plugin.
-- Inspect the result without involving a physical scanner.
+- Edit an acquisition protocol using Pulserver's shipped sequence plugins.
+- Prepare the design, start a virtual exam and acquire data.
+- Run the actual reconstruction plugin and inspect a returned DICOM image.
 
-This example uses an analytic vial phantom, so no BrainWeb download is needed.
-It uses Pulserver's local reconstruction runtime and requires Linux or WSL.
+Use Linux or WSL for this example because it runs Pulserver's reconstruction service in-process. The analytic vial phantom requires no BrainWeb download.
+
+## Configure the scanner
 
 ```python
 from pathlib import Path
 from tempfile import TemporaryDirectory
-
 import base64
 import io
+
 import numpy as np
 import pydicom
-
 from pulserver.protocol import UIParam, format_values, parse_listing
 from pulserver_virtual_scanner import Console
 
@@ -34,30 +34,72 @@ block_duration_raster: 4e-6
 [Limits End]
 """
 
-with TemporaryDirectory() as directory:
-    console = Console(
-        plugins=[], limits=limits, store=Path(directory),
-        recon_plugins=[], device="cpu",
-    )
-    reply = console.design("list", "gre2d")["reply"]
-    entries = parse_listing(reply[reply.index("[Protocol]"):])
-    values = {key: entry.value for key, entry in entries.items()}
-    values.update({UIParam.NX: 32, UIParam.NY: 32})
-    generated = console.design("generate", "gre2d",
-                               format_values(values, entries))
-    assert generated["status"] == 0, generated
-    console.start_exam("vials", coil="body")
-    received = []
-    status = console.scan(
-        generated["design"], rotation=np.eye(3),
-        centre_mm=(0., 0., 0.), recon="pics", emit=received.append,
-    )
-    assert status == 0
-    images = [pydicom.dcmread(io.BytesIO(base64.b64decode(item["dicom"])))
-              for item in received if "dicom" in item]
-    print(images[0].pixel_array.shape)
+directory = TemporaryDirectory()
+console = Console(
+    plugins=[], limits=limits, store=Path(directory.name),
+    recon_plugins=[], device="cpu",
+)
 ```
 
-Sequence preparation, MRD enrichment and reconstruction are provided by
-Pulserver. The virtual scanner replaces the hardware acquisition. For the
-underlying signal model, see {doc}`../explanations/virtual-scanner`.
+Empty plugin lists select the shipped sequence and reconstruction plugins. The design store is a temporary directory shared by sequence preparation and reconstruction.
+
+## Edit and generate a design
+
+Query `gre2d` for its protocol defaults, set a 64 × 64 matrix and generate the acquisition.
+
+```python
+reply = console.design("list", "gre2d")["reply"]
+entries = parse_listing(reply[reply.index("[Protocol]"):])
+values = {key: entry.value for key, entry in entries.items()}
+values.update({UIParam.NX: 64, UIParam.NY: 64})
+generated = console.design(
+    "generate", "gre2d", format_values(values, entries)
+)
+assert generated["status"] == 0, generated
+```
+
+The response contains the scan and design identifiers. Pulserver resolves the protocol, checks and converts the sequence, and stores the prepared files. This is the same design interface used by a scanner console.
+
+## Start the exam and scan
+
+Select the vial phantom and a body coil. Use the identity prescription (axial, centred at the isocentre) and the standard `pics` reconstruction plugin.
+
+```python
+console.start_exam("vials", coil="body")
+received = []
+status = console.scan(
+    generated["design"],
+    rotation=np.eye(3),
+    centre_mm=(0.0, 0.0, 0.0),
+    recon="pics",
+    emit=received.append,
+)
+assert status == 0
+
+images = [
+    pydicom.dcmread(io.BytesIO(base64.b64decode(item["dicom"])))
+    for item in received if "dicom" in item
+]
+image = images[0].pixel_array
+print(image.shape)
+```
+
+The virtual scanner generates the complex MR samples and sends them through the MRD pipeline. Pulserver enriches the data with the prepared sequence metadata and calls the reconstruction plugin. The console receives progress and DICOM messages. This noiseless single-channel example does not include a noise calibration acquisition. Display the result:
+
+```python
+import matplotlib.pyplot as plt
+
+plt.imshow(image, cmap="gray")
+plt.axis("off")
+plt.show()
+directory.cleanup()
+```
+
+```{figure} ../_static/first-scan.png
+:alt: Reconstructed axial magnitude image of the analytic vial phantom.
+:width: 75%
+
+Image reconstructed from the simulated GRE scan.
+```
+
+To test your own plugins, pass their directories to `Console`. To run reconstruction in another process, use the `recon=("host", port)` option instead of `recon_plugins`. The {doc}`../user-guide/console` guide shows how to use the same workflow through MaRGE.

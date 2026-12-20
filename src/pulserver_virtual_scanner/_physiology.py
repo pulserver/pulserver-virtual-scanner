@@ -31,10 +31,20 @@ class PhysiologicalField:
     seed : int, default=0
         Seed of the drawn phases.
 
+    Attributes
+    ----------
+    amplitudes_hz : np.ndarray
+        Peak frequency offset of each sinusoid (Hz).
+    periods_s : np.ndarray
+        Period of each sinusoid (s).
+    phases_rad : np.ndarray
+        Initial phase of each sinusoid (rad).
+
     Raises
     ------
     ValueError
-        If the terms are not given alike, or a period is not positive.
+        If the amplitude, period and phase arrays have unequal shapes or
+        any period is nonpositive.
 
     Examples
     --------
