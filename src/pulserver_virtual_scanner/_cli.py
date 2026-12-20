@@ -25,7 +25,10 @@ def main(argv: list[str] | None = None) -> int:
         description="Simulate an acquisition or serve the virtual scanner console.",
     )
     parser.add_argument("command", choices=["scan", "console"])
-    parser.parse_args(args)
+    try:
+        parser.parse_args(args)
+    except SystemExit as exc:
+        return int(exc.code)
     return 2
 
 

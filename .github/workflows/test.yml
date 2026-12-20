@@ -41,7 +41,13 @@ jobs:
           pulserver-virtual-scanner scan --help
           pulserver-virtual-scanner console --help
       - name: Run existing virtual-acquisition regressions
-        run: python -m pytest -m 'not cuda'
+        run: python -m pytest -m 'not cuda' -q --tb=short --disable-warnings -r fE --junitxml=test-results.xml
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: cpu-test-results
+          path: test-results.xml
+          if-no-files-found: warn
   windows-build:
     runs-on: windows-latest
     timeout-minutes: 30
