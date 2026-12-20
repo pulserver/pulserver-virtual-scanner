@@ -308,7 +308,7 @@ def test_a_phantom_file_lists_the_fields_of_its_ellipses(tmp_path):
 
 def test_the_command_without_a_known_subcommand_prints_its_usage(capsys):
     assert _cli.main(["simulate"]) == 2
-    assert "pulserver scan" in capsys.readouterr().err
+    assert "pulserver-virtual-scanner" in capsys.readouterr().err
 
 
 def test_the_swap_turned_off_exchanges_the_readout_and_phase_axes_of_the_prescription():
