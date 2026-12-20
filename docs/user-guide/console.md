@@ -7,13 +7,14 @@ The virtual scanner exposes Pulserver's sequence design and acquisition workflow
 On Linux or WSL, launch the console with the `system.txt` file from {doc}`virtual-scanner`:
 
 ```bash
-pulserver-virtual-scanner console --limits system.txt --store designs \
-  --recon-plugins recon --host 127.0.0.1 --port 8765
+mkdir -p sequences recon
+pulserver-virtual-scanner console --plugins sequences --limits system.txt \
+  --store designs --recon-plugins recon --host 127.0.0.1 --port 8765
 ```
 
 The `--recon-plugins` option enables in-process reconstruction, including the shipped plugins. The directory can contain additional plugins. Use `--recon HOST:PORT` instead to transmit data to an external reconstruction proxy. In that case provide the proxy access to the design store or use `--push`.
 
-Custom sequence plugins are added with `--plugins DIR`. Both plugin-directory options are repeatable; the first directory containing the requested plugin takes precedence. Set `--device cpu` or `--device cuda` to control simulation. The console accepts all browser origins unless you provide one or more `--origin` options.
+The empty `sequences` and `recon` directories allow the shipped plugins to be discovered. Put custom sequence plugins in `sequences`, or add another search directory with `--plugins DIR`. Both plugin-directory options are repeatable; the first directory containing the requested plugin takes precedence. Set `--device cpu` or `--device cuda` to control simulation. The console accepts all browser origins unless you provide one or more `--origin` options.
 
 ## Run in Docker
 
@@ -44,4 +45,4 @@ Open [MaRGE with the local console address](https://pulserver.github.io/MaRGE/?c
 
 The localizer is generated directly from the subject's proton density. Every subsequent scan starts at equilibrium and uses the same phantom tissue model. A subject named `brainweb`, or any subject in a console with electromagnetic field maps, uses BrainWeb; other subject names use the vial phantom.
 
-For developers writing another console frontend, see the {doc}`../technical-reference/console-protocol` specification. To use the console workflow directly in Python, see {doc}`../examples/first-scan`.
+For a worked interactive acquisition with screenshots, see {doc}`../examples/marge`. For developers writing another console frontend, see the {doc}`../technical-reference/console-protocol` specification. To use the console workflow directly in Python, see {doc}`../examples/first-scan`.

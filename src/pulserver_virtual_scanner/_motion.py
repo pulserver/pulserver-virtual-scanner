@@ -204,7 +204,20 @@ class RigidMotion:
         return turn, shift
 
     def __call__(self, t: float, positions: np.ndarray) -> np.ndarray:
-        """Apply the motion transform at time ``t`` to physical positions."""
+        """Apply the rigid motion transform to physical positions.
+
+        Parameters
+        ----------
+        t : float
+            Time from the start of the scan, in seconds.
+        positions : np.ndarray
+            Rest positions, with shape ``(n, 3)``, in metres.
+
+        Returns
+        -------
+        np.ndarray
+            Transformed positions, with shape ``(n, 3)``, in metres.
+        """
         turn, shift = self.transform(t)
         return positions @ turn.T + shift
 

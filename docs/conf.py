@@ -43,3 +43,14 @@ html_baseurl = f"{PAGES}/{os.getenv('PULSERVER_DOCS_VERSION', 'latest')}/"
 html_title = "Pulserver Virtual Scanner"
 html_static_path = ["_static"]
 html_css_files = ["pulserver.css"]
+
+
+def _compact_signature(_app, what, _name, _obj, _options, signature, _return_annotation):
+    """Use NumPy-style docstrings for callable arguments, defaults and types."""
+    if signature is not None and what in {"function", "method", "class", "exception"}:
+        return "()", None
+    return None
+
+
+def setup(app):
+    app.connect("autodoc-process-signature", _compact_signature)
