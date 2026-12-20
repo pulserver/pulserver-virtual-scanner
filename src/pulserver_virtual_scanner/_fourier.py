@@ -795,11 +795,12 @@ def _transform(traj: torch.Tensor, image_shape: tuple[int, ...]):
 
     if len(image_shape) < 4 or traj.shape[-1] < 3 or bool(torch.any(traj[..., 2] != 0)):
         return linop.NUFFT(traj, image_shape, toeplitz=False)
-    depth = image_shape[-3]
     flat = linop.NUFFT(
         traj[..., :2], (image_shape[0], *image_shape[-2:]), toeplitz=False
     )
-    return lambda images: flat(images.sum(dim=-3) / math.sqrt(depth))
+    summed = linop.ScaledSum(image_shape, axes=-3)
+    reshape = linop.Reshape(flat.ishape, summed.oshape)
+    return flat @ reshape @ summed
 
 
 def simulate(
