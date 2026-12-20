@@ -81,7 +81,18 @@ class PhysiologicalField:
             raise ValueError("periods must be positive")
 
     def __call__(self, t_s: np.ndarray | float) -> np.ndarray:
-        """Return the offset (Hz) at ``t_s``, in s from the start of the scan."""
+        """Evaluate the time-varying frequency offset.
+
+        Parameters
+        ----------
+        t_s : np.ndarray or float
+            Time from the start of the scan, in seconds.
+
+        Returns
+        -------
+        np.ndarray
+            Frequency offset in Hz, with the same shape as the input time.
+        """
         t = np.asarray(t_s, dtype=np.float64)[..., None]
         return np.sum(
             self.amplitudes_hz

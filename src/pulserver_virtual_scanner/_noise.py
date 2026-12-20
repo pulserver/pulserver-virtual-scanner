@@ -140,7 +140,20 @@ class ReceiveNoise:
         return cls(covariance, std, seed=seed)
 
     def __call__(self, at: int, samples: int) -> np.ndarray:
-        """Return the noise of readout ``at``, ``(coils, samples)`` complex64."""
+        """Generate reproducible complex receiver noise for one readout.
+
+        Parameters
+        ----------
+        at : int
+            Readout index, used with the seed to reproduce the draw.
+        samples : int
+            Number of samples in the readout.
+
+        Returns
+        -------
+        np.ndarray
+            Complex64 noise with shape ``(coils, samples)``.
+        """
         return self._drawn(np.random.default_rng((self.seed, int(at))), samples)
 
     def readouts(self, count: int, samples: int) -> list[np.ndarray]:
