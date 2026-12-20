@@ -1,113 +1,55 @@
-# Virtual scanner model
+# Fourier signal model
 
 ```{admonition} TL;DR
 :class: tldr
 
-- The virtual scanner executes the prepared sequence and simulates the resulting MR signal from a digital phantom.
-- Spin evolution is modelled using Bloch simulations and extended phase graphs, while signal encoding is performed using Fourier transforms.
-- The same acquisition and reconstruction plugins can be used for virtual and physical acquisitions.
+- The engine calculates magnetization from executed RF pulses, gradient moments and tissue properties using Bloch pulse profiles and extended phase graphs.
+- A compressed temporal basis and Fourier transforms encode that magnetization into complex multichannel raw data.
+- Tissue sampling, RF approximations and the treatment of coherence pathways limit the accuracy; use numerical and experimental validation appropriate to the sequence.
 ```
 
-## Virtual acquisition
+## Digital subject
 
-The virtual scanner replaces the scanner hardware with a simulation of the MR
-signal. Rather than relying on a sequence-specific signal model, it derives
-the signal from the RF and gradient waveforms of the prepared sequence.
+A phantom specifies equilibrium magnetization, relaxation times ($T_1$, $T_2$ and $T_2'$), chemical shift and off-resonance. Analytic ellipses are convenient for controlled experiments; BrainWeb provides a three-dimensional anatomical subject with tissue fractions and susceptibility-induced field variations. The subject can be sampled at a resolution independent of the reconstructed voxel size.
 
-The simulated raw data are transmitted to the reconstruction proxy using the
-same MRD streaming protocol as a physical acquisition. Sequence generation,
-conversion, MRD enrichment and image reconstruction therefore follow the
-same workflow.
+The transmitter and receiver coils are fixed in the physical scanner frame. The transmit field alters RF excitation and the receive sensitivities weight the MR signal. Analytic coil configurations approximate spatially varying fields; electromagnetic simulations can provide more realistic fields in the BrainWeb anatomy.
 
-## Digital phantom
+## Magnetization evolution
 
-The digital phantom describes the spatial distribution of equilibrium
-magnetization, relaxation times ($T_1$, $T_2$ and $T_2'$), chemical shift and
-off-resonance.
+The engine integrates the RF and gradient event timing from the prepared IR. Selective RF pulse profiles are calculated with Bloch simulation. Extended phase graphs (EPG) track transverse and longitudinal configuration states: RF rotations mix the states, gradient-induced dephasing shifts their orders, and relaxation attenuates their amplitudes. An observable echo is obtained when a configuration state rephases during an acquisition.
 
-Transmit fields and receive coil sensitivities can be modelled using
-analytical coil models or supplied electromagnetic field maps. The
-acquisition geometry determines the position and orientation of the imaging
-volume relative to the phantom and the coils.
-
-## Spin evolution
-
-The virtual scanner combines Bloch simulations of individual RF pulses with
-extended phase graph (EPG) simulations of their interactions.
-
-EPG describes spin evolution through configuration states representing
-transverse and longitudinal magnetization with different orders of spatial
-dephasing. RF pulses mix these states, gradient moments shift their orders,
-and relaxation attenuates their amplitudes (Weigel, 2015).
-
-For example, the formation of a spin echo can be described by following a
-transverse configuration state through dephasing, refocusing and subsequent
-rephasing into an observable state.
-
-The virtual scanner uses this representation to account for coherence
-pathways without independently simulating every spin within each voxel. The
-RF excitation profiles are calculated from the actual waveforms using Bloch
-simulation.
+Tissue elements with similar excitation and relaxation properties are grouped. A basis represents their temporal magnetization at and within readout windows. This avoids simulating each subvoxel isochromat for every ADC sample. It is an approximation to the evolution of the spin ensemble, not a fully time-resolved Bloch simulation.
 
 ## Spatial encoding
 
-The k-space trajectory is obtained by integrating the gradient waveforms,
-accounting for excitations, refocusing pulses and gradient rotations.
-
-The simulated signal is represented using a combination of spatial basis
-images and time-dependent coefficients:
+Let $m_t(\mathbf r)$ denote spatial images of the temporal basis coefficients and $w_t(n)$ the corresponding weights at ADC sample $n$. The signal in receive channel $c$ is approximately
 
 $$
-S_c(n)\simeq e^{i\psi_n}
-\sum_t w_t(n)\int
-s_c(\mathbf r)m_t(\mathbf r)
-e^{-2\pi i\mathbf k(n)\cdot\mathbf r}
+S_c(n) = e^{i\psi_n}\sum_t w_t(n)\int
+s_c(\mathbf r)m_t(\mathbf r)e^{-2\pi i\mathbf k(n)\cdot\mathbf r}
 \,d\mathbf r.
 $$
 
-Here, $s_c$ is the sensitivity of receive channel $c$, $m_t$ is a spatial
-basis image, $w_t$ describes its temporal evolution, $\mathbf k(n)$ is the
-k-space trajectory, and $\psi_n$ accounts for receiver phase demodulation.
-The position $\mathbf r$ is expressed in metres relative to the field-of-view
-centre along the logical axes, and $\mathbf k(n)$ in inverse metres along
-the same axes.
-
-A low-rank representation reduces the number of Fourier transforms required
-to simulate tissues with different relaxation properties and field offsets.
-
-Spin evolution and Fourier encoding are implemented using
-[blochsim](https://pulserver.github.io/blochsim/latest/) and
-[bartorch](https://pulserver.github.io/bartorch/stable/), respectively.
+Here $s_c$ is the complex receive sensitivity, $\mathbf k(n)$ is the trajectory derived from executed gradients and $\psi_n$ accounts for receiver phase demodulation. Position is in metres and the trajectory in inverse metres, in the same coordinate frame. Compressing the magnetization into a small number of images reduces the number of spatial Fourier transforms needed.
 
 ## Additional physical effects
 
-The virtual scanner can also model:
+| Effect | Representation |
+| --- | --- |
+| Diffusion | Isotropic attenuation $e^{-bD}$ along the acquisition's gradient trajectory. |
+| Motion | Subject pose at each readout; receive coils remain stationary. |
+| Gradient response | A gradient impulse response function filters the played moments. |
+| Noise | Correlated complex Gaussian receiver noise. |
+| Physiological field | Spatially uniform, time-varying frequency offset. |
 
-- Isotropic diffusion, through an attenuation factor $e^{-bD}$.
-- Rigid-body motion relative to the prescribed imaging volume and receive coils.
-- Gradient imperfections using a gradient impulse response function (GIRF).
-- Receiver noise and time-varying off-resonance.
+## Assumptions and limitations
 
-## Model limitations
+RF pulses are represented as ideal rotations at their centres; relaxation and some spatial phase variation during the pulse are omitted. Channel waveforms of parallel-transmit pulses are summed in the pulse-profile simulation rather than simulating each spatially varying channel waveform independently.
 
-RF pulses are represented as instantaneous rotations at their centres,
-neglecting relaxation during the pulse. Waveform-derived effective rotations
-represent selective excitation, rather than a full time-resolved spin
-ensemble during the acquisition.
+The model approximates intravoxel dephasing, selects coherence pathways and compresses temporal signals. Its accuracy depends on the sequence and phantom resolution. Motion is held constant during each readout; diffusion and physiological field variation are simplified. In particular, check EPI distortion against progressively finer tissue sampling.
 
-Parallel-transmit waveforms are combined before spin simulation, rather
-than independently simulating the spatially varying contribution of each
-transmit channel.
+These approximations are appropriate for many development and regression-testing workflows but cannot certify physical scanner behaviour. Refer to the {doc}`../technical-reference/virtual-scanner` for numerical assumptions and implementation details.
 
-The separation of spin evolution and spatial encoding, including the EPG and
-low-rank approximations, trades simulation accuracy for computational
-efficiency.
-
-**API reference:** {doc}`Virtual scanner <../api/virtual>`.
-
-**Further reading:** The {doc}`virtual scanner technical reference <../technical-reference/virtual-scanner>`
-describes the complete signal model and its numerical implementation. 
-
-## References
+## Reference
 
 Weigel M. (2015). Extended phase graphs: Dephasing, RF pulses, and echoes – pure and simple. *J Magn Reson Imaging*, 41:266–295. [doi:10.1002/jmri.24619](https://doi.org/10.1002/jmri.24619).

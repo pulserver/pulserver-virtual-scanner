@@ -25,6 +25,13 @@ class Girf:
     dt_s : float
         The spacing of the delays, in s.
 
+    Attributes
+    ----------
+    impulse : np.ndarray
+        Sampled impulse responses, with shape (taps, 3).
+    dt_s : float
+        Sampling interval of the impulse response, in seconds.
+
     Raises
     ------
     ValueError
@@ -63,8 +70,8 @@ class Girf:
         delay_s : float
             Delay, in s.
         time_constant_s : float
-            Time constant of the low pass, in s; a pure delay where not above
-            zero.
+            Time constant of the low-pass response (s); a nonpositive value
+            produces a pure delay.
         dt_s : float, default=1e-6
             Spacing of the impulse response's taps, in s.
 

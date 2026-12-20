@@ -35,6 +35,16 @@ class ReceiveNoise:
     seed : int, default=0
         Seed of the noise.
 
+    Attributes
+    ----------
+    covariance : np.ndarray
+        Hermitian channel covariance matrix.
+    std : float
+        Standard deviation of each real or imaginary noise component for a
+        channel with unit covariance diagonal.
+    seed : int
+        Seed controlling reproducible noise across acquisition indices.
+
     Raises
     ------
     ValueError
