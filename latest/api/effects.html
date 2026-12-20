@@ -192,6 +192,7 @@
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../examples/index.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../examples/marge.html">Interactive scanning with MaRGE</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../examples/raw-data.html">Simulate and save raw data</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../examples/first-scan.html">From protocol to reconstructed image</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../examples/coil-fields.html">Inspect the receive coil sensitivities</a></li>
@@ -486,7 +487,7 @@
 <p>These objects can be passed to the acquisition engine to model motion, gradient response, receiver noise and physiological field variation. The physical approximations are described in <a class="reference internal" href="../explanations/virtual-scanner.html"><span class="doc">Fourier signal model</span></a>.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="pulserver_virtual_scanner.RigidMotion">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pulserver_virtual_scanner.</span></span><span class="sig-name descname"><span class="pre">RigidMotion</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rotation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">centre</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0)</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_motion.html#RigidMotion"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.RigidMotion" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pulserver_virtual_scanner.</span></span><span class="sig-name descname"><span class="pre">RigidMotion</span></span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_motion.html#RigidMotion"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.RigidMotion" title="Link to this definition">#</a></dt>
 <dd><p>Rigid-body motion model in physical scanner coordinates.</p>
 <p>At scan time <code class="docutils literal notranslate"><span class="pre">t</span></code> (s), a point <code class="docutils literal notranslate"><span class="pre">p</span></code> at rest is mapped to <code class="docutils literal notranslate"><span class="pre">R(u)</span> <span class="pre">(p</span> <span class="pre">-</span> <span class="pre">centre)</span> <span class="pre">+</span>
 <span class="pre">centre</span> <span class="pre">+</span> <span class="pre">offset(u)</span></code> for <code class="docutils literal notranslate"><span class="pre">u</span> <span class="pre">=</span> <span class="pre">t</span> <span class="pre">-</span> <span class="pre">start</span> <span class="pre">&gt;=</span> <span class="pre">0</span></code>, and remains at <code class="docutils literal notranslate"><span class="pre">p</span></code> otherwise. All
@@ -563,7 +564,7 @@ along z:</p>
 </div>
 <dl class="py method">
 <dt class="sig sig-object py" id="pulserver_virtual_scanner.RigidMotion.jumps">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">jumps</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rate_hz</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">translation_m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rotation_rad</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">duration_s</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">centre</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_motion.html#RigidMotion.jumps"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.RigidMotion.jumps" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">jumps</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_motion.html#RigidMotion.jumps"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.RigidMotion.jumps" title="Link to this definition">#</a></dt>
 <dd><p>Return a piecewise-constant pose model with random rigid-body jumps.</p>
 <p>Jump times follow a Poisson process at rate <code class="docutils literal notranslate"><span class="pre">rate_hz</span></code> over <code class="docutils literal notranslate"><span class="pre">duration_s</span></code>. The
 resulting pose is a Markov jump process. Each jump adds a translation and a
@@ -600,7 +601,7 @@ holds its last pose after it.</p></li>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pulserver_virtual_scanner.RigidMotion.transform">
-<span class="sig-name descname"><span class="pre">transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_motion.html#RigidMotion.transform"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.RigidMotion.transform" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">transform</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_motion.html#RigidMotion.transform"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.RigidMotion.transform" title="Link to this definition">#</a></dt>
 <dd><p>Return the rigid transform <code class="docutils literal notranslate"><span class="pre">(R,</span> <span class="pre">shift)</span></code> mapping a stationary point <code class="docutils literal notranslate"><span class="pre">p</span></code> to <code class="docutils literal notranslate"><span class="pre">R</span> <span class="pre">&#64;</span> <span class="pre">p</span> <span class="pre">+</span> <span class="pre">shift</span></code> at time <code class="docutils literal notranslate"><span class="pre">t</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -630,15 +631,29 @@ holds its last pose after it.</p></li>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pulserver_virtual_scanner.RigidMotion.__call__">
-<span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">positions</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_motion.html#RigidMotion.__call__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.RigidMotion.__call__" title="Link to this definition">#</a></dt>
-<dd><p>Apply the motion transform at time <code class="docutils literal notranslate"><span class="pre">t</span></code> to physical positions.</p>
+<span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_motion.html#RigidMotion.__call__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.RigidMotion.__call__" title="Link to this definition">#</a></dt>
+<dd><p>Apply the rigid motion transform to physical positions.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>t</strong> (<em>float</em>) – Time from the start of the scan, in seconds.</p></li>
+<li><p><strong>positions</strong> (<em>np.ndarray</em>) – Rest positions, with shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">3)</span></code>, in metres.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Transformed positions, with shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">3)</span></code>, in metres.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray</p>
+</dd>
+</dl>
 </dd></dl>
 
 </dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="pulserver_virtual_scanner.Girf">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pulserver_virtual_scanner.</span></span><span class="sig-name descname"><span class="pre">Girf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">impulse</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt_s</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_girf.html#Girf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.Girf" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pulserver_virtual_scanner.</span></span><span class="sig-name descname"><span class="pre">Girf</span></span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_girf.html#Girf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.Girf" title="Link to this definition">#</a></dt>
 <dd><p>A gradient impulse response function per physical axis.</p>
 <p>The realized gradient and its time integral along each physical axis are obtained by
 convolution of the nominal gradient or moment with its impulse response. The
@@ -693,7 +708,7 @@ apart from zero, in 1/s.</p></li>
 </div>
 <dl class="py method">
 <dt class="sig sig-object py" id="pulserver_virtual_scanner.Girf.delay_lowpass">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">delay_lowpass</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">delay_s</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_constant_s</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt_s</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-06</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_girf.html#Girf.delay_lowpass"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.Girf.delay_lowpass" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">delay_lowpass</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_girf.html#Girf.delay_lowpass"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.Girf.delay_lowpass" title="Link to this definition">#</a></dt>
 <dd><p>Return identical delayed first-order low-pass responses for all axes, with unit zero-frequency gain.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -722,7 +737,7 @@ produces a pure delay.</p></li>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pulserver_virtual_scanner.Girf.filtered">
-<span class="sig-name descname"><span class="pre">filtered</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">moment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">starts_us</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">times_us</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_girf.html#Girf.filtered"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.Girf.filtered" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">filtered</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_girf.html#Girf.filtered"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.Girf.filtered" title="Link to this definition">#</a></dt>
 <dd><p>Return the impulse-response-filtered gradient moment at <code class="docutils literal notranslate"><span class="pre">times_us</span></code>, with shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">3)</span></code> along the physical axes.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -759,7 +774,7 @@ axes, at <code class="docutils literal notranslate"><span class="pre">since_us</
 
 <dl class="py class">
 <dt class="sig sig-object py" id="pulserver_virtual_scanner.ReceiveNoise">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pulserver_virtual_scanner.</span></span><span class="sig-name descname"><span class="pre">ReceiveNoise</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">covariance</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">std</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_noise.html#ReceiveNoise"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.ReceiveNoise" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pulserver_virtual_scanner.</span></span><span class="sig-name descname"><span class="pre">ReceiveNoise</span></span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_noise.html#ReceiveNoise"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.ReceiveNoise" title="Link to this definition">#</a></dt>
 <dd><p>Complex Gaussian noise added to every sample, correlated between channels by <code class="docutils literal notranslate"><span class="pre">covariance</span></code>.</p>
 <p>For a fixed seed, repeated simulation of the same indexed readout <code class="docutils literal notranslate"><span class="pre">at</span></code> produces
 identical noise. The parameter <code class="docutils literal notranslate"><span class="pre">std</span></code> specifies the standard deviation for a channel
@@ -826,7 +841,7 @@ channel with unit covariance diagonal.</p>
 </div>
 <dl class="py method">
 <dt class="sig sig-object py" id="pulserver_virtual_scanner.ReceiveNoise.from_tissue">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_tissue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tissue</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">std</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">coil_noise</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gains</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_noise.html#ReceiveNoise.from_tissue"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.ReceiveNoise.from_tissue" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_tissue</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_noise.html#ReceiveNoise.from_tissue"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.ReceiveNoise.from_tissue" title="Link to this definition">#</a></dt>
 <dd><p>Construct a receiver noise model with sample-induced channel covariance.</p>
 <p>Compute covariance between channels <code class="docutils literal notranslate"><span class="pre">i</span></code> and <code class="docutils literal notranslate"><span class="pre">j</span></code> from sensitivity overlap <code class="docutils literal notranslate"><span class="pre">sum</span>
 <span class="pre">conj(S_i)</span> <span class="pre">S_j</span></code> over proton-containing tissue entries, assuming uniform
@@ -867,13 +882,27 @@ sample variance.</p></li>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pulserver_virtual_scanner.ReceiveNoise.__call__">
-<span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">at</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">samples</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_noise.html#ReceiveNoise.__call__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.ReceiveNoise.__call__" title="Link to this definition">#</a></dt>
-<dd><p>Return the noise of readout <code class="docutils literal notranslate"><span class="pre">at</span></code>, <code class="docutils literal notranslate"><span class="pre">(coils,</span> <span class="pre">samples)</span></code> complex64.</p>
+<span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_noise.html#ReceiveNoise.__call__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.ReceiveNoise.__call__" title="Link to this definition">#</a></dt>
+<dd><p>Generate reproducible complex receiver noise for one readout.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>at</strong> (<em>int</em>) – Readout index, used with the seed to reproduce the draw.</p></li>
+<li><p><strong>samples</strong> (<em>int</em>) – Number of samples in the readout.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Complex64 noise with shape <code class="docutils literal notranslate"><span class="pre">(coils,</span> <span class="pre">samples)</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pulserver_virtual_scanner.ReceiveNoise.readouts">
-<span class="sig-name descname"><span class="pre">readouts</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">count</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">samples</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_noise.html#ReceiveNoise.readouts"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.ReceiveNoise.readouts" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">readouts</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_noise.html#ReceiveNoise.readouts"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.ReceiveNoise.readouts" title="Link to this definition">#</a></dt>
 <dd><p>Return <code class="docutils literal notranslate"><span class="pre">count</span></code> noise-only acquisitions of <code class="docutils literal notranslate"><span class="pre">samples</span></code> each, independent of the imaging readouts.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -904,7 +933,7 @@ given <code class="docutils literal notranslate"><span class="pre">seed</span></
 
 <dl class="py class">
 <dt class="sig sig-object py" id="pulserver_virtual_scanner.PhysiologicalField">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pulserver_virtual_scanner.</span></span><span class="sig-name descname"><span class="pre">PhysiologicalField</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">amplitudes_hz</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">periods_s</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phases_rad</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_physiology.html#PhysiologicalField"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.PhysiologicalField" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pulserver_virtual_scanner.</span></span><span class="sig-name descname"><span class="pre">PhysiologicalField</span></span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_physiology.html#PhysiologicalField"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.PhysiologicalField" title="Link to this definition">#</a></dt>
 <dd><p>Spatially uniform, time-varying field offset represented by a sum of sinusoids.</p>
 <p>At scan time <code class="docutils literal notranslate"><span class="pre">t</span></code> (s), the frequency offset is <code class="docutils literal notranslate"><span class="pre">sum_k</span> <span class="pre">a_k</span> <span class="pre">sin(2</span> <span class="pre">pi</span> <span class="pre">t</span> <span class="pre">/</span> <span class="pre">T_k</span> <span class="pre">+</span>
 <span class="pre">phi_k)</span></code> Hz. Each readout uses the offset at its excitation and accumulates phase from
@@ -973,8 +1002,19 @@ of the order a 7T brain sees:</p>
 </div>
 <dl class="py method">
 <dt class="sig sig-object py" id="pulserver_virtual_scanner.PhysiologicalField.__call__">
-<span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t_s</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_physiology.html#PhysiologicalField.__call__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.PhysiologicalField.__call__" title="Link to this definition">#</a></dt>
-<dd><p>Return the offset (Hz) at <code class="docutils literal notranslate"><span class="pre">t_s</span></code>, in s from the start of the scan.</p>
+<span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_physiology.html#PhysiologicalField.__call__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.PhysiologicalField.__call__" title="Link to this definition">#</a></dt>
+<dd><p>Evaluate the time-varying frequency offset.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>t_s</strong> (<em>np.ndarray</em><em> or </em><em>float</em>) – Time from the start of the scan, in seconds.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Frequency offset in Hz, with the same shape as the input time.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray</p>
+</dd>
+</dl>
 </dd></dl>
 
 </dd></dl>

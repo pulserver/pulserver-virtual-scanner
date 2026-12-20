@@ -2,7 +2,7 @@
 
 Pulserver Virtual Scanner simulates MRI acquisitions on digital phantoms. It lets you develop Pulseq sequences, test reconstruction plugins and operate a virtual scanner console before using scanner hardware.
 
-[**Open the MaRGE console**](https://pulserver.github.io/MaRGE/) · {doc}`Connect to a running virtual scanner <user-guide/console>`
+[**Open the MaRGE console**](https://pulserver.github.io/MaRGE/) · {doc}`Connect to a running virtual scanner <user-guide/console>` · {doc}`Interactive scanning example <examples/marge>`
 
 ## Workflows
 

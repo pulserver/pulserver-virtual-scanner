@@ -191,6 +191,7 @@
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../examples/index.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/marge.html">Interactive scanning with MaRGE</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/raw-data.html">Simulate and save raw data</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/first-scan.html">From protocol to reconstructed image</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/coil-fields.html">Inspect the receive coil sensitivities</a></li>
@@ -463,7 +464,18 @@
 <div class="viewcode-block" id="PhysiologicalField.__call__">
 <a class="viewcode-back" href="../../api/effects.html#pulserver_virtual_scanner.PhysiologicalField.__call__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t_s</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Return the offset (Hz) at ``t_s``, in s from the start of the scan."""</span>
+<span class="w">        </span><span class="sd">"""Evaluate the time-varying frequency offset.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        t_s : np.ndarray or float</span>
+<span class="sd">            Time from the start of the scan, in seconds.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        np.ndarray</span>
+<span class="sd">            Frequency offset in Hz, with the same shape as the input time.</span>
+<span class="sd">        """</span>
         <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">t_s</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">amplitudes_hz</span>
