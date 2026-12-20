@@ -1,5 +1,7 @@
 # Pulserver Virtual Scanner
 
+[![Virtual scanner: try it](https://img.shields.io/badge/virtual%20scanner-try%20it-ffbd28)](https://pulserver.github.io/MaRGE/)
+
 Develop MRI sequences and reconstruction plugins without a physical scanner. Pulserver Virtual Scanner simulates acquisitions on digital phantoms from the RF and gradient waveforms of a prepared [Pulserver](https://github.com/pulserver/pulserver) design. It produces complex multichannel raw data and can send them directly to the same reconstruction pipeline used for physical acquisitions.
 
 ## Get started
