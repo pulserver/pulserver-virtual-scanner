@@ -104,6 +104,28 @@ def test_sensitivities_are_interpolated_linearly_and_held_beyond_the_grid(modell
     np.testing.assert_allclose(beyond, maps[:, -1, centre, centre], rtol=1e-6)
 
 
+def _reference_trilinear(grid: _coils._Grid, points: np.ndarray) -> np.ndarray:
+    table = grid.values.reshape(grid.values.shape[0], -1).T
+    corners, weights = [], []
+    for axis, size in zip((2, 1, 0), grid.values.shape[1:], strict=True):
+        index = np.clip(
+            points[:, axis] / grid.step[axis] + grid.centre[axis], 0, size - 1
+        )
+        low = np.minimum(np.floor(index).astype(np.intp), max(size - 2, 0))
+        corners.append((low, np.minimum(low + 1, size - 1)))
+        weights.append((1.0 - (index - low), index - low))
+    total = np.zeros((len(points), grid.values.shape[0]), dtype=np.complex64)
+    for z in (0, 1):
+        for y in (0, 1):
+            for x in (0, 1):
+                flat = np.ravel_multi_index(
+                    (corners[0][z], corners[1][y], corners[2][x]), grid.values.shape[1:]
+                )
+                weight = weights[0][z] * weights[1][y] * weights[2][x]
+                total += weight.astype(np.float32)[:, None] * table[flat]
+    return total
+
+
 @pytest.mark.parametrize(
     "model", [("HEAD_3D_64CH", 32), ("HEAD_2D_8CH", 8), (_coils.HELMET, 32)]
 )
@@ -118,7 +140,7 @@ def test_sensitivities_are_the_trilinear_interpolation_of_their_grid(modelled, m
     # last bit differently.
     np.testing.assert_allclose(
         _coils._interpolated(grid, points),
-        _coils._trilinear(grid, points),
+        _reference_trilinear(grid, points),
         rtol=1e-6,
         atol=1e-7,
     )

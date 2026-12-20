@@ -84,7 +84,7 @@ namespace
      *  into @p re and @p im, a value per channel; a point beyond the grid
      *  takes its edge value. Each weight is rounded to single precision and
      *  the eight corners are summed in single precision, z slowest and x
-     *  fastest, as ``_coils._trilinear`` sums them. */
+     *  fastest. */
     void interpolate(const MapGrid& grid, const double* point, float* re, float* im)
     {
         Straddle axes[3];
