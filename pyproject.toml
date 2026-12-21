@@ -15,14 +15,13 @@ classifiers = [
   "Intended Audience :: Science/Research",
   "Topic :: Scientific/Engineering :: Medical Science Apps.",
 ]
-# Extraction checkpoint: the engine APIs and private core boundaries will be
-# migrated together after the upstream refactor. Do not select incompatible
-# newly released libraries while validating numerical parity.
+# Exact versions protect the release-tested engine and shared-core interfaces.
+# Packed station simulation still uses BlochSim internals.
 dependencies = [
-  "pulserver==0.4.81",
-  "blochsim==0.0.34",
-  "bartorch==0.0.62",
-  "pypulseqpp==0.0.109",
+  "pulserver==0.4.82",
+  "blochsim==0.0.37",
+  "bartorch==0.0.63",
+  "pypulseqpp==0.0.110",
   "numpy>=2.2.6",
   "scipy",
   "torch>=2.4",

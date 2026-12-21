@@ -7,23 +7,21 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
+import pulserver_virtual_scanner as virtual
 import pypulseqpp as pp
 import pytest
 import torch
 from _analytic import trajectory
 from _virtual import OFFSET, ORIENTATIONS
 from bartorch import linop
-from pypulseqpp import sequences
-from pypulseqpp.sequences import FAT_SHIFT_PPM
-
 from pulserver import ir
-
-import pulserver_virtual_scanner as virtual
 from pulserver_virtual_scanner import _fourier
 from pulserver_virtual_scanner._fourier import FourierPlayer
 from pulserver_virtual_scanner._motion import _rotation, subject_motion
 from pulserver_virtual_scanner._timeline import Timeline
 from pulserver_virtual_scanner._tissue import Tissue, transmitted
+from pypulseqpp import sequences
+from pypulseqpp.sequences import FAT_SHIFT_PPM
 
 FIXTURES = Path(__file__).parent / "fixtures" / "sequences"
 #: Converged Bloch simulations of the cases below, the readouts of each joined
@@ -596,19 +594,6 @@ def test_a_3d_image_sampled_only_on_its_kz_zero_plane_transforms_as_in_3d(device
     )
 
 
-def test_a_direction_holding_a_fraction_of_a_percent_of_many_equal_rows_is_kept(device):
-    generator = torch.Generator().manual_seed(0)
-    common, rare = torch.linalg.qr(
-        torch.randn(1344, 2, dtype=torch.complex64, generator=generator)
-    ).Q.T
-    rows = 16384
-    values = torch.cat([common.expand(rows, -1), rare[None] * (0.003 * rows) ** 0.5])
-
-    _, kept = _fourier._leading(values.to(device), 1e-2)
-
-    assert kept.shape[0] == 2
-
-
 def test_the_temporal_basis_spans_a_class_holding_most_magnetization_among_many_small_ones(
     device,
 ):
@@ -1030,16 +1015,6 @@ def test_a_girf_has_unit_gain_at_zero_frequency():
     np.testing.assert_allclose(girf.impulse.sum(axis=0) * girf.dt_s, 1.0, rtol=1e-12)
 
 
-def test_a_readout_of_one_shape_is_spanned_by_one_finite_term():
-    column = torch.ones((10, 1), dtype=torch.complex64)
-    basis = _fourier._span(lambda: iter([column]), 10, 1e-3, torch.device("cpu"))
-    assert basis.shape == (10, 1)
-    assert torch.isfinite(basis).all()
-    np.testing.assert_allclose(
-        torch.abs(basis.mH @ column).item(), np.sqrt(10.0), rtol=1e-5
-    )
-
-
 def _free_induction(path, phase):
     """A hard pulse of phase ``phase``, in rad, and a readout of its free induction, converted beside ``path``."""
     seq = pp.Sequence(SYSTEM)
@@ -1106,7 +1081,7 @@ def test_a_noisy_scan_is_the_noiseless_scan_plus_the_noise_of_each_readout(conve
 
 
 def test_a_played_inversion_turns_each_group_by_its_profile_not_as_an_ideal_inversion():
-    from blochsim.sequence import EventType, RfUse
+    from blochsim.sequence._description import EventType, RfUse
 
     stream = _fourier._Stream(
         kind=np.array([1, 1, 0]),

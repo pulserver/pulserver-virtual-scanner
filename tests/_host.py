@@ -126,3 +126,20 @@ def generate(
     )
     assert status == 0, reply
     return reply.split()[1]
+
+
+def play(plugin, header, acquisitions, *, exam=None, device=None):
+    """Run ``acquisitions`` through one stream of ``plugin`` and return its context."""
+    from pulserver import recon
+
+    plugin = plugin.spawn()
+    context = recon.ReconContext(
+        header=header,
+        exam=recon.ExamCache("exam") if exam is None else exam,
+        device=device,
+    )
+    plugin.startup(context)
+    for acquisition in acquisitions:
+        plugin.receive(acquisition, context)
+    plugin.flush(context)
+    return context

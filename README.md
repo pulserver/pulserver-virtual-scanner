@@ -23,6 +23,6 @@ Local reconstruction and the integrated console require Linux or WSL; the Python
 
 The virtual scanner uses Pulserver for sequence design, conversion and raw-data enrichment, [BlochSim](https://github.com/pulserver/blochsim) for magnetization evolution, and [BARTorch](https://github.com/pulserver/bartorch) for Fourier encoding. It also provides analytic and BrainWeb phantoms, transmit and receive coil models, acquisition timing, and a WebSocket interface for [MaRGE](https://github.com/pulserver/MaRGE).
 
-The current release uses the Fourier simulation engine extracted from Pulserver. Compatible versions of the upstream packages are pinned while the engine interfaces are being consolidated. The simulator is intended for research and development, not as evidence of scanner safety, hardware compatibility or clinical validation.
+The Fourier engine delegates temporal subspace fitting and intra-readout modulation to BlochSim. Compatible versions of the upstream packages are pinned because the packed EPG station integration still uses release-specific internal interfaces. The simulator is intended for research and development, not as evidence of scanner safety, hardware compatibility or clinical validation.
 
 [Documentation](https://pulserver.github.io/pulserver-virtual-scanner/) · [Issues](https://github.com/pulserver/pulserver-virtual-scanner/issues) · [License](LICENSE)

@@ -18,7 +18,7 @@ The transmitter and receiver coils are fixed in the physical scanner frame. The 
 
 The engine integrates the RF and gradient event timing from the prepared IR. Selective RF pulse profiles are calculated with Bloch simulation. Extended phase graphs (EPG) track transverse and longitudinal configuration states: RF rotations mix the states, gradient-induced dephasing shifts their orders, and relaxation attenuates their amplitudes. An observable echo is obtained when a configuration state rephases during an acquisition.
 
-Tissue elements with similar excitation and relaxation properties are grouped. A basis represents their temporal magnetization at and within readout windows. This avoids simulating each subvoxel isochromat for every ADC sample. It is an approximation to the evolution of the spin ensemble, not a fully time-resolved Bloch simulation.
+Tissue elements with similar excitation and relaxation properties are grouped. BlochSim fits a temporal subspace to the magnetization at the echoes and calculates low-rank readout modulation between them. This avoids simulating each subvoxel isochromat for every ADC sample. It is an approximation to the evolution of the spin ensemble, not a fully time-resolved Bloch simulation.
 
 ## Spatial encoding
 
