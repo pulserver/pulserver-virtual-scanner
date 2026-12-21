@@ -477,7 +477,7 @@
 <section id="magnetization-evolution">
 <h2>Magnetization evolution<a class="headerlink" href="#magnetization-evolution" title="Link to this heading">#</a></h2>
 <p>The engine integrates the RF and gradient event timing from the prepared IR. Selective RF pulse profiles are calculated with Bloch simulation. Extended phase graphs (EPG) track transverse and longitudinal configuration states: RF rotations mix the states, gradient-induced dephasing shifts their orders, and relaxation attenuates their amplitudes. An observable echo is obtained when a configuration state rephases during an acquisition.</p>
-<p>Tissue elements with similar excitation and relaxation properties are grouped. A basis represents their temporal magnetization at and within readout windows. This avoids simulating each subvoxel isochromat for every ADC sample. It is an approximation to the evolution of the spin ensemble, not a fully time-resolved Bloch simulation.</p>
+<p>Tissue elements with similar excitation and relaxation properties are grouped. BlochSim fits a temporal subspace to the magnetization at the echoes and calculates low-rank readout modulation between them. This avoids simulating each subvoxel isochromat for every ADC sample. It is an approximation to the evolution of the spin ensemble, not a fully time-resolved Bloch simulation.</p>
 </section>
 <section id="spatial-encoding">
 <h2>Spatial encoding<a class="headerlink" href="#spatial-encoding" title="Link to this heading">#</a></h2>
