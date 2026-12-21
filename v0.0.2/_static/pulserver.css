@@ -1,0 +1,45 @@
+/* Match the Pulserver documentation's typography. */
+.bd-article p {
+  text-align: justify;
+  hyphens: auto;
+}
+.bd-article li,
+.bd-article li p,
+.bd-article table p,
+.bd-article table li,
+.bd-article figcaption,
+.bd-article figcaption p,
+.bd-article .math,
+.bd-article .caption,
+.bd-article .caption-text,
+.bd-article dl.field-list p,
+.bd-article dl.py p,
+.bd-article .admonition-title {
+  text-align: left;
+  hyphens: manual;
+}
+
+/* Compact attribute and property labels within class documentation. */
+.bd-article dl.py.attribute > dt.sig,
+.bd-article dl.py.property > dt.sig {
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.1rem 0.25rem;
+  margin-bottom: 0.2rem;
+  background: transparent;
+  border: 0;
+}
+.bd-article dl.py.attribute,
+.bd-article dl.py.property {
+  margin-bottom: 0.65rem;
+}
+.bd-article dl.py.attribute > dd,
+.bd-article dl.py.property > dd {
+  margin-left: 1rem;
+}
+
+/* Consistent TL;DR summaries across the ecosystem. */
+.admonition.tldr { border-color: var(--pst-color-primary); }
+.admonition.tldr > .admonition-title { background-color: var(--pst-color-primary-bg); }
+.admonition.tldr > .admonition-title::after { color: var(--pst-color-primary); }
+.admonition.tldr ul { margin-bottom: 0; }

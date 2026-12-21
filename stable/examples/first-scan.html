@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>First virtual acquisition &#8212; Pulserver Virtual Scanner</title>
+    <title>From protocol to reconstructed image &#8212; Pulserver Virtual Scanner</title>
   
   
   
@@ -33,7 +33,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/pulserver.css?v=5a57a824" />
+    <link rel="stylesheet" type="text/css" href="../_static/pulserver.css?v=15f621aa" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../_static/documentation_options.js?v=93538557"></script>
+    <script src="../_static/documentation_options.js?v=84270531"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.20.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://pulserver.github.io/pulserver-virtual-scanner/versions.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'v0.0.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'v0.0.2';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -59,11 +59,11 @@
     <link rel="canonical" href="https://pulserver.github.io/pulserver-virtual-scanner/stable/examples/first-scan.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Explanations" href="../explanations/index.html" />
-    <link rel="prev" title="Examples" href="index.html" />
+    <link rel="next" title="Inspect the receive coil sensitivities" href="coil-fields.html" />
+    <link rel="prev" title="Simulate and save raw data" href="raw-data.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="v0.0.1" />
+  <meta name="docsearch:version" content="v0.0.2" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -185,26 +185,45 @@
         </ul>
         <ul class="current nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../user-guide/index.html">User guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../user-guide/virtual-scanner.html">Running the virtual scanner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/install.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/virtual-scanner.html">Command-line scans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/console.html">Interactive console</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/phantoms.html">Phantoms and coils</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Examples</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">First virtual acquisition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="marge.html">Interactive scanning with MaRGE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="raw-data.html">Simulate and save raw data</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">From protocol to reconstructed image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coil-fields.html">Inspect the receive coil sensitivities</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../explanations/index.html">Explanations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../explanations/virtual-scanner.html">Virtual scanner model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanations/workflow.html">Virtual acquisition workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanations/virtual-scanner.html">Fourier signal model</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../api/index.html">API reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../api/virtual.html">Virtual scanner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/virtual.html">Console</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/acquisition.html">Acquisition and raw data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/phantoms.html">Phantoms and coils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/effects.html">Physical effects</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../technical-reference/index.html">Technical reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../technical-reference/virtual-scanner.html">Virtual scanner implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../technical-reference/virtual-scanner.html">Acquisition and signal conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../technical-reference/fourier-engine.html">Fourier engine implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../technical-reference/coil-fields.html">Coil models and field maps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../technical-reference/console-protocol.html">Console protocol</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../technical-reference/scan-clock.html">Scan clock and gradient sound</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../technical-reference/exported-sequence.html">Export of played sequences</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="../developer-guide/index.html">Developer guide</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../developer-guide/index.html">Developer guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/development.html">Development and validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/regression-tests.html">Regression coverage</a></li>
+</ul>
+</details></li>
 </ul>
 
     </div>
@@ -398,7 +417,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -409,11 +430,21 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>First virtual acquisition</h1>
+    <h1>From protocol to reconstructed image</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configure-the-scanner">Configure the scanner</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#edit-and-generate-a-design">Edit and generate a design</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#start-the-exam-and-scan">Start the exam and scan</a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -423,24 +454,24 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="first-virtual-acquisition">
-<h1>First virtual acquisition<a class="headerlink" href="#first-virtual-acquisition" title="Link to this heading">#</a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="from-protocol-to-reconstructed-image">
+<h1>From protocol to reconstructed image<a class="headerlink" href="#from-protocol-to-reconstructed-image" title="Link to this heading">#</a></h1>
 <p><strong>Learning objectives</strong></p>
 <ul class="simple">
-<li><p>Generate a prepared acquisition using Pulserver’s shipped sequence plugins.</p></li>
-<li><p>Acquire simulated raw data and run the actual reconstruction plugin.</p></li>
-<li><p>Inspect the result without involving a physical scanner.</p></li>
+<li><p>Edit an acquisition protocol using Pulserver’s shipped sequence plugins.</p></li>
+<li><p>Prepare the design, start a virtual exam and acquire data.</p></li>
+<li><p>Run the actual reconstruction plugin and inspect a returned DICOM image.</p></li>
 </ul>
-<p>This example uses an analytic vial phantom, so no BrainWeb download is needed.
-It uses Pulserver’s local reconstruction runtime and requires Linux or WSL.</p>
+<p>Use Linux or WSL for this example because it runs Pulserver’s reconstruction service in-process. The analytic vial phantom requires no BrainWeb download.</p>
+<section id="configure-the-scanner">
+<h2>Configure the scanner<a class="headerlink" href="#configure-the-scanner" title="Link to this heading">#</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">tempfile</span><span class="w"> </span><span class="kn">import</span> <span class="n">TemporaryDirectory</span>
-
 <span class="kn">import</span><span class="w"> </span><span class="nn">base64</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">io</span>
+
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pydicom</span>
-
 <span class="kn">from</span><span class="w"> </span><span class="nn">pulserver.protocol</span><span class="w"> </span><span class="kn">import</span> <span class="n">UIParam</span><span class="p">,</span> <span class="n">format_values</span><span class="p">,</span> <span class="n">parse_listing</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pulserver_virtual_scanner</span><span class="w"> </span><span class="kn">import</span> <span class="n">Console</span>
 
@@ -457,33 +488,70 @@ It uses Pulserver’s local reconstruction runtime and requires Linux or WSL.</p
 <span class="s2">[Limits End]</span>
 <span class="s2">"""</span>
 
-<span class="k">with</span> <span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">directory</span><span class="p">:</span>
-    <span class="n">console</span> <span class="o">=</span> <span class="n">Console</span><span class="p">(</span>
-        <span class="n">plugins</span><span class="o">=</span><span class="p">[],</span> <span class="n">limits</span><span class="o">=</span><span class="n">limits</span><span class="p">,</span> <span class="n">store</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="n">directory</span><span class="p">),</span>
-        <span class="n">recon_plugins</span><span class="o">=</span><span class="p">[],</span> <span class="n">device</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">,</span>
-    <span class="p">)</span>
-    <span class="n">reply</span> <span class="o">=</span> <span class="n">console</span><span class="o">.</span><span class="n">design</span><span class="p">(</span><span class="s2">"list"</span><span class="p">,</span> <span class="s2">"gre2d"</span><span class="p">)[</span><span class="s2">"reply"</span><span class="p">]</span>
-    <span class="n">entries</span> <span class="o">=</span> <span class="n">parse_listing</span><span class="p">(</span><span class="n">reply</span><span class="p">[</span><span class="n">reply</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"[Protocol]"</span><span class="p">):])</span>
-    <span class="n">values</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">entry</span><span class="o">.</span><span class="n">value</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">entries</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
-    <span class="n">values</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="n">UIParam</span><span class="o">.</span><span class="n">NX</span><span class="p">:</span> <span class="mi">32</span><span class="p">,</span> <span class="n">UIParam</span><span class="o">.</span><span class="n">NY</span><span class="p">:</span> <span class="mi">32</span><span class="p">})</span>
-    <span class="n">generated</span> <span class="o">=</span> <span class="n">console</span><span class="o">.</span><span class="n">design</span><span class="p">(</span><span class="s2">"generate"</span><span class="p">,</span> <span class="s2">"gre2d"</span><span class="p">,</span>
-                               <span class="n">format_values</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">entries</span><span class="p">))</span>
-    <span class="k">assert</span> <span class="n">generated</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span> <span class="n">generated</span>
-    <span class="n">console</span><span class="o">.</span><span class="n">start_exam</span><span class="p">(</span><span class="s2">"vials"</span><span class="p">,</span> <span class="n">coil</span><span class="o">=</span><span class="s2">"body"</span><span class="p">)</span>
-    <span class="n">received</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="n">status</span> <span class="o">=</span> <span class="n">console</span><span class="o">.</span><span class="n">scan</span><span class="p">(</span>
-        <span class="n">generated</span><span class="p">[</span><span class="s2">"design"</span><span class="p">],</span> <span class="n">rotation</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span>
-        <span class="n">centre_mm</span><span class="o">=</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">),</span> <span class="n">recon</span><span class="o">=</span><span class="s2">"pics"</span><span class="p">,</span> <span class="n">emit</span><span class="o">=</span><span class="n">received</span><span class="o">.</span><span class="n">append</span><span class="p">,</span>
-    <span class="p">)</span>
-    <span class="k">assert</span> <span class="n">status</span> <span class="o">==</span> <span class="mi">0</span>
-    <span class="n">images</span> <span class="o">=</span> <span class="p">[</span><span class="n">pydicom</span><span class="o">.</span><span class="n">dcmread</span><span class="p">(</span><span class="n">io</span><span class="o">.</span><span class="n">BytesIO</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">b64decode</span><span class="p">(</span><span class="n">item</span><span class="p">[</span><span class="s2">"dicom"</span><span class="p">])))</span>
-              <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">received</span> <span class="k">if</span> <span class="s2">"dicom"</span> <span class="ow">in</span> <span class="n">item</span><span class="p">]</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">images</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">pixel_array</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="n">directory</span> <span class="o">=</span> <span class="n">TemporaryDirectory</span><span class="p">()</span>
+<span class="n">console</span> <span class="o">=</span> <span class="n">Console</span><span class="p">(</span>
+    <span class="n">plugins</span><span class="o">=</span><span class="p">[],</span> <span class="n">limits</span><span class="o">=</span><span class="n">limits</span><span class="p">,</span> <span class="n">store</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="n">directory</span><span class="o">.</span><span class="n">name</span><span class="p">),</span>
+    <span class="n">recon_plugins</span><span class="o">=</span><span class="p">[],</span> <span class="n">device</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">,</span>
+<span class="p">)</span>
 </pre></div>
 </div>
-<p>Sequence preparation, MRD enrichment and reconstruction are provided by
-Pulserver. The virtual scanner replaces the hardware acquisition. For the
-underlying signal model, see <a class="reference internal" href="../explanations/virtual-scanner.html"><span class="doc">Virtual scanner model</span></a>.</p>
+<p>Empty plugin lists select the shipped sequence and reconstruction plugins. The design store is a temporary directory shared by sequence preparation and reconstruction.</p>
+</section>
+<section id="edit-and-generate-a-design">
+<h2>Edit and generate a design<a class="headerlink" href="#edit-and-generate-a-design" title="Link to this heading">#</a></h2>
+<p>Query <code class="docutils literal notranslate"><span class="pre">gre2d</span></code> for its protocol defaults, set a 64 × 64 matrix and generate the acquisition.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">reply</span> <span class="o">=</span> <span class="n">console</span><span class="o">.</span><span class="n">design</span><span class="p">(</span><span class="s2">"list"</span><span class="p">,</span> <span class="s2">"gre2d"</span><span class="p">)[</span><span class="s2">"reply"</span><span class="p">]</span>
+<span class="n">entries</span> <span class="o">=</span> <span class="n">parse_listing</span><span class="p">(</span><span class="n">reply</span><span class="p">[</span><span class="n">reply</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"[Protocol]"</span><span class="p">):])</span>
+<span class="n">values</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">entry</span><span class="o">.</span><span class="n">value</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">entries</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+<span class="n">values</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="n">UIParam</span><span class="o">.</span><span class="n">NX</span><span class="p">:</span> <span class="mi">64</span><span class="p">,</span> <span class="n">UIParam</span><span class="o">.</span><span class="n">NY</span><span class="p">:</span> <span class="mi">64</span><span class="p">})</span>
+<span class="n">generated</span> <span class="o">=</span> <span class="n">console</span><span class="o">.</span><span class="n">design</span><span class="p">(</span>
+    <span class="s2">"generate"</span><span class="p">,</span> <span class="s2">"gre2d"</span><span class="p">,</span> <span class="n">format_values</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">entries</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="k">assert</span> <span class="n">generated</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span> <span class="n">generated</span>
+</pre></div>
+</div>
+<p>The response contains the scan and design identifiers. Pulserver resolves the protocol, checks and converts the sequence, and stores the prepared files. This is the same design interface used by a scanner console.</p>
+</section>
+<section id="start-the-exam-and-scan">
+<h2>Start the exam and scan<a class="headerlink" href="#start-the-exam-and-scan" title="Link to this heading">#</a></h2>
+<p>Select the vial phantom and a body coil. Use the identity prescription (axial, centred at the isocentre) and the standard <code class="docutils literal notranslate"><span class="pre">pics</span></code> reconstruction plugin.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">console</span><span class="o">.</span><span class="n">start_exam</span><span class="p">(</span><span class="s2">"vials"</span><span class="p">,</span> <span class="n">coil</span><span class="o">=</span><span class="s2">"body"</span><span class="p">)</span>
+<span class="n">received</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">status</span> <span class="o">=</span> <span class="n">console</span><span class="o">.</span><span class="n">scan</span><span class="p">(</span>
+    <span class="n">generated</span><span class="p">[</span><span class="s2">"design"</span><span class="p">],</span>
+    <span class="n">rotation</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span>
+    <span class="n">centre_mm</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+    <span class="n">recon</span><span class="o">=</span><span class="s2">"pics"</span><span class="p">,</span>
+    <span class="n">emit</span><span class="o">=</span><span class="n">received</span><span class="o">.</span><span class="n">append</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">assert</span> <span class="n">status</span> <span class="o">==</span> <span class="mi">0</span>
+
+<span class="n">images</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">pydicom</span><span class="o">.</span><span class="n">dcmread</span><span class="p">(</span><span class="n">io</span><span class="o">.</span><span class="n">BytesIO</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">b64decode</span><span class="p">(</span><span class="n">item</span><span class="p">[</span><span class="s2">"dicom"</span><span class="p">])))</span>
+    <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">received</span> <span class="k">if</span> <span class="s2">"dicom"</span> <span class="ow">in</span> <span class="n">item</span>
+<span class="p">]</span>
+<span class="n">image</span> <span class="o">=</span> <span class="n">images</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">pixel_array</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">image</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The virtual scanner generates the complex MR samples and sends them through the MRD pipeline. Pulserver enriches the data with the prepared sequence metadata and calls the reconstruction plugin. The console receives progress and DICOM messages. This noiseless single-channel example does not include a noise calibration acquisition. Display the result:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="n">directory</span><span class="o">.</span><span class="n">cleanup</span><span class="p">()</span>
+</pre></div>
+</div>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="../_images/first-scan.png"><img alt="Reconstructed axial magnitude image of the analytic vial phantom." src="../_images/first-scan.png" style="width: 75%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Image reconstructed from the simulated GRE scan.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>To test your own plugins, pass their directories to <code class="docutils literal notranslate"><span class="pre">Console</span></code>. To run reconstruction in another process, use the <code class="docutils literal notranslate"><span class="pre">recon=(&quot;host&quot;,</span> <span class="pre">port)</span></code> option instead of <code class="docutils literal notranslate"><span class="pre">recon_plugins</span></code>. The <a class="reference internal" href="../user-guide/console.html"><span class="doc">Interactive console</span></a> guide shows how to use the same workflow through MaRGE.</p>
+</section>
 </section>
 
 
@@ -498,20 +566,20 @@ underlying signal model, see <a class="reference internal" href="../explanations
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="index.html"
+       href="raw-data.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Examples</p>
+        <p class="prev-next-title">Simulate and save raw data</p>
       </div>
     </a>
     <a class="right-next"
-       href="../explanations/index.html"
+       href="coil-fields.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Explanations</p>
+        <p class="prev-next-title">Inspect the receive coil sensitivities</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -521,6 +589,25 @@ underlying signal model, see <a class="reference internal" href="../explanations
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configure-the-scanner">Configure the scanner</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#edit-and-generate-a-design">Edit and generate a design</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#start-the-exam-and-scan">Start the exam and scan</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

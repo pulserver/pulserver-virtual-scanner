@@ -33,7 +33,7 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=4418a689" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/pulserver.css?v=5a57a824" />
+    <link rel="stylesheet" type="text/css" href="_static/pulserver.css?v=15f621aa" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="_static/documentation_options.js?v=93538557"></script>
+    <script src="_static/documentation_options.js?v=84270531"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.20.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://pulserver.github.io/pulserver-virtual-scanner/versions.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'v0.0.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'v0.0.2';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -62,7 +62,7 @@
     <link rel="next" title="User guide" href="user-guide/index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="v0.0.1" />
+  <meta name="docsearch:version" content="v0.0.2" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -186,26 +186,45 @@
         </ul>
         <ul class="nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="user-guide/index.html">User guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="user-guide/virtual-scanner.html">Running the virtual scanner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user-guide/install.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user-guide/virtual-scanner.html">Command-line scans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user-guide/console.html">Interactive console</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user-guide/phantoms.html">Phantoms and coils</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="examples/index.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="examples/first-scan.html">First virtual acquisition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/marge.html">Interactive scanning with MaRGE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/raw-data.html">Simulate and save raw data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/first-scan.html">From protocol to reconstructed image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/coil-fields.html">Inspect the receive coil sensitivities</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="explanations/index.html">Explanations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="explanations/virtual-scanner.html">Virtual scanner model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="explanations/workflow.html">Virtual acquisition workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="explanations/virtual-scanner.html">Fourier signal model</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="api/index.html">API reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="api/virtual.html">Virtual scanner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/virtual.html">Console</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/acquisition.html">Acquisition and raw data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/phantoms.html">Phantoms and coils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/effects.html">Physical effects</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="technical-reference/index.html">Technical reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="technical-reference/virtual-scanner.html">Virtual scanner implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="technical-reference/virtual-scanner.html">Acquisition and signal conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="technical-reference/fourier-engine.html">Fourier engine implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="technical-reference/coil-fields.html">Coil models and field maps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="technical-reference/console-protocol.html">Console protocol</a></li>
+<li class="toctree-l2"><a class="reference internal" href="technical-reference/scan-clock.html">Scan clock and gradient sound</a></li>
+<li class="toctree-l2"><a class="reference internal" href="technical-reference/exported-sequence.html">Export of played sequences</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="developer-guide/index.html">Developer guide</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="developer-guide/index.html">Developer guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="developer-guide/development.html">Development and validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="developer-guide/regression-tests.html">Regression coverage</a></li>
+</ul>
+</details></li>
 </ul>
 
     </div>
@@ -422,6 +441,8 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#workflows">Workflows</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-started">Getting started</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#documentation">Documentation</a></li>
 </ul>
             </nav>
@@ -436,19 +457,34 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="pulserver-virtual-scanner">
 <h1>Pulserver Virtual Scanner<a class="headerlink" href="#pulserver-virtual-scanner" title="Link to this heading">#</a></h1>
-<p>Test MRI sequences through the same design and reconstruction pipeline used on
-the scanner, without scanner access. The virtual scanner plays a prepared
-Pulserver acquisition and produces complex multichannel MR raw data from a
-digital phantom.</p>
+<p>Pulserver Virtual Scanner simulates MRI acquisitions on digital phantoms. It lets you develop Pulseq sequences, test reconstruction plugins and operate a virtual scanner console before using scanner hardware.</p>
+<p><a class="reference external" href="https://pulserver.github.io/MaRGE/"><strong>Open the MaRGE console</strong></a> · <a class="reference internal" href="user-guide/console.html"><span class="doc">Connect to a running virtual scanner</span></a> · <a class="reference internal" href="examples/marge.html"><span class="doc">Interactive scanning example</span></a></p>
+<section id="workflows">
+<h2>Workflows<a class="headerlink" href="#workflows" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><strong>Headless scans:</strong> test sequence design and reconstruction in automated loops.</p></li>
-<li><p><strong>Interactive scans:</strong> run an exam, edit a protocol and acquire images through MaRGE.</p></li>
-<li><p><strong>Scientific testing:</strong> inspect how timing, off-resonance, coils, motion and other
-supported physical effects influence the raw data.</p></li>
+<li><p><strong>Simulate raw data.</strong> Generate complex, multichannel MR signals from the RF and gradient waveforms of a prepared acquisition. Save the raw data as ISMRMRD, or stream them to a reconstruction proxy.</p></li>
+<li><p><strong>Test a complete acquisition.</strong> Use Pulserver’s actual sequence design and reconstruction plugins, including the geometry and acquisition metadata exchanged with a physical scanner.</p></li>
+<li><p><strong>Scan interactively.</strong> Prescribe scans and edit protocols in MaRGE, with a digital subject, coil selection, localizer, scan clock and reconstructed images.</p></li>
 </ul>
-<p>The initial extraction preserves the existing Fourier workflow for
-regression testing. It is not a scanner safety or hardware compatibility
-verification tool.</p>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="_images/workflow.png"><img alt="Pulseq design is converted by Pulserver to IR. The virtual scanner simulates raw data from the IR and a digital phantom. Pulserver enriches the MRD and reconstructs images." src="_images/workflow.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The virtual scanner replaces the hardware acquisition stage; sequence preparation and reconstruction are shared with Pulserver.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="getting-started">
+<h2>Getting started<a class="headerlink" href="#getting-started" title="Link to this heading">#</a></h2>
+<p>Install the package following the <a class="reference internal" href="user-guide/install.html"><span class="doc">installation guide</span></a>. The <a class="reference internal" href="examples/raw-data.html"><span class="doc">Simulate and save raw data</span></a> example demonstrates a stand-alone Python simulation, and <a class="reference internal" href="examples/first-scan.html"><span class="doc">From protocol to reconstructed image</span></a> walks through the complete design-to-image workflow.</p>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="_images/first-scan.png"><img alt="Magnitude image reconstructed from simulated GRE raw data of the vial phantom." src="_images/first-scan.png" style="width: 70%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">A virtual GRE acquisition reconstructed using the standard Pulserver reconstruction plugin.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
 <section id="documentation">
 <h2>Documentation<a class="headerlink" href="#documentation" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -459,26 +495,27 @@ verification tool.</p>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><a class="reference internal" href="user-guide/index.html"><span class="doc">User guide</span></a></p></td>
-<td><p>Installation and operation.</p></td>
+<td><p>Installation, headless scans and the interactive console.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="examples/index.html"><span class="doc">Examples</span></a></p></td>
-<td><p>A complete virtual acquisition and reconstruction.</p></td>
+<td><p>Reproducible virtual acquisitions and coil modelling.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="explanations/index.html"><span class="doc">Explanations</span></a></p></td>
-<td><p>Physical signal model and assumptions.</p></td>
+<td><p>Acquisition workflow, signal model and assumptions.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="api/index.html"><span class="doc">API reference</span></a></p></td>
-<td><p>Python interfaces.</p></td>
+<td><p>Public Python classes and functions.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="technical-reference/index.html"><span class="doc">Technical reference</span></a></p></td>
-<td><p>Numerical implementation and console protocol.</p></td>
+<td><p>Numerical implementation, field maps and protocol specifications.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="developer-guide/index.html"><span class="doc">Developer guide</span></a></p></td>
-<td><p>Ownership, development and validation.</p></td>
+<td><p>Repository boundaries and regression testing.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
+<p>The virtual scanner is a development tool, not a replacement for scanner safety or scientific validation on real hardware.</p>
 <div class="toctree-wrapper compound">
 </div>
 </section>
@@ -522,6 +559,8 @@ verification tool.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#workflows">Workflows</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-started">Getting started</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#documentation">Documentation</a></li>
 </ul>
   </nav></div>

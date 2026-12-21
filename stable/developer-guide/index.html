@@ -33,7 +33,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/pulserver.css?v=5a57a824" />
+    <link rel="stylesheet" type="text/css" href="../_static/pulserver.css?v=15f621aa" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../_static/documentation_options.js?v=93538557"></script>
+    <script src="../_static/documentation_options.js?v=84270531"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.20.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://pulserver.github.io/pulserver-virtual-scanner/versions.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'v0.0.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'v0.0.2';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -59,10 +59,11 @@
     <link rel="canonical" href="https://pulserver.github.io/pulserver-virtual-scanner/stable/developer-guide/index.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="prev" title="Virtual scanner implementation" href="../technical-reference/virtual-scanner.html" />
+    <link rel="next" title="Development and validation" href="development.html" />
+    <link rel="prev" title="Export of played sequences" href="../technical-reference/exported-sequence.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="v0.0.1" />
+  <meta name="docsearch:version" content="v0.0.2" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -184,26 +185,45 @@
         </ul>
         <ul class="current nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../user-guide/index.html">User guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../user-guide/virtual-scanner.html">Running the virtual scanner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/install.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/virtual-scanner.html">Command-line scans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/console.html">Interactive console</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/phantoms.html">Phantoms and coils</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../examples/index.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../examples/first-scan.html">First virtual acquisition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/marge.html">Interactive scanning with MaRGE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/raw-data.html">Simulate and save raw data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/first-scan.html">From protocol to reconstructed image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/coil-fields.html">Inspect the receive coil sensitivities</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../explanations/index.html">Explanations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../explanations/virtual-scanner.html">Virtual scanner model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanations/workflow.html">Virtual acquisition workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanations/virtual-scanner.html">Fourier signal model</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../api/index.html">API reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../api/virtual.html">Virtual scanner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/virtual.html">Console</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/acquisition.html">Acquisition and raw data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/phantoms.html">Phantoms and coils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/effects.html">Physical effects</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../technical-reference/index.html">Technical reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../technical-reference/virtual-scanner.html">Virtual scanner implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../technical-reference/virtual-scanner.html">Acquisition and signal conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../technical-reference/fourier-engine.html">Fourier engine implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../technical-reference/coil-fields.html">Coil models and field maps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../technical-reference/console-protocol.html">Console protocol</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../technical-reference/scan-clock.html">Scan clock and gradient sound</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../technical-reference/exported-sequence.html">Export of played sequences</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">Developer guide</a></li>
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">Developer guide</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="development.html">Development and validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="regression-tests.html">Regression coverage</a></li>
+</ul>
+</details></li>
 </ul>
 
     </div>
@@ -397,9 +417,7 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <span class="fa-solid fa-list"></span>
-</button>
+
 </div></div>
       
     </div>
@@ -415,16 +433,6 @@
     <div id="print-main-content">
         <div id="jb-print-toc">
             
-            <div>
-                <h2> Contents </h2>
-            </div>
-            <nav aria-label="Page">
-                <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#repository-boundaries">Repository boundaries</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-tests">Regression tests</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#documentation">Documentation</a></li>
-</ul>
-            </nav>
         </div>
     </div>
 </div>
@@ -436,47 +444,13 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="developer-guide">
 <h1>Developer guide<a class="headerlink" href="#developer-guide" title="Link to this heading">#</a></h1>
-<section id="repository-boundaries">
-<h2>Repository boundaries<a class="headerlink" href="#repository-boundaries" title="Link to this heading">#</a></h2>
-<p>Pulserver owns sequence design, prepared IR playout, acquisition metadata,
-and reconstruction orchestration. BlochSim owns magnetization algorithms;
-BARTorch owns spatial encoding and reconstruction operators. This repository
-owns the virtual subject, coils and field configurations, scan timing,
-simulation orchestration, virtual-only native infrastructure, and console.</p>
-<p>The initial extraction deliberately retains existing numerical code and
-private upstream calls as a regression checkpoint. The final implementation
-will replace these with the corresponding upstream interfaces where available,
-move missing magnetization and spatial encoding primitives to their proper
-owners, and remove redundant code. A C++ implementation is not itself a
-reason to move virtual-only functionality into core Pulserver.</p>
-</section>
-<section id="regression-tests">
-<h2>Regression tests<a class="headerlink" href="#regression-tests" title="Link to this heading">#</a></h2>
-<p>The pinned Pulserver inputs include prepared-sequence fixtures and existing
-numerical reference arrays. Hydrate them from the exact source checkout:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/pulserver/pulserver.git<span class="w"> </span>../pulserver-baseline
-git<span class="w"> </span>-C<span class="w"> </span>../pulserver-baseline<span class="w"> </span>checkout<span class="w"> </span>2f0587accf00eea3af28d13a38022c53c11c5d30
-python<span class="w"> </span>scripts/prepare_baseline_fixtures.py<span class="w"> </span>../pulserver-baseline
-python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s1">'.[dev]'</span>
-python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-m<span class="w"> </span><span class="s1">'not cuda'</span>
-</pre></div>
+<p>This repository is responsible for virtual acquisition. Numerical algorithms should have one owner: BlochSim for magnetization, BARTorch for spatial encoding, and Pulserver for common sequence preparation and reconstruction infrastructure.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="development.html">Development and validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="regression-tests.html">Regression coverage</a></li>
+</ul>
 </div>
-<p>Run the CUDA cases separately on an installed compatible GPU build with
-<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pytest</span> <span class="pre">-m</span> <span class="pre">cuda</span></code>. The inputs are copied without recomputing golden
-outputs or relaxing tolerances. The fixture hydration is a temporary
-extraction-stage arrangement; the final project should hold its own necessary
-test assets.</p>
-<p>Verify complex raw signal, acquisition geometry and phase, end-to-end
-reconstruction and console behavior before numerical refactoring. Measure
-warm and cold latency separately. A benchmark comparing external simulators
-is not part of this project.</p>
-</section>
-<section id="documentation">
-<h2>Documentation<a class="headerlink" href="#documentation" title="Link to this heading">#</a></h2>
-<p>Install <code class="docutils literal notranslate"><span class="pre">.[doc]</span></code> and run the Sphinx command in the README. The Docs workflow
-builds pull requests and publishes the main branch as <code class="docutils literal notranslate"><span class="pre">latest</span></code>; release tags
-can publish <code class="docutils literal notranslate"><span class="pre">stable</span></code> and their versioned archive. The maintainer cuts releases.</p>
-</section>
 </section>
 
 
@@ -491,13 +465,22 @@ can publish <code class="docutils literal notranslate"><span class="pre">stable<
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../technical-reference/virtual-scanner.html"
+       href="../technical-reference/exported-sequence.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Virtual scanner implementation</p>
+        <p class="prev-next-title">Export of played sequences</p>
       </div>
+    </a>
+    <a class="right-next"
+       href="development.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Development and validation</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
     </a>
 </div>
                 </footer>
@@ -505,25 +488,6 @@ can publish <code class="docutils literal notranslate"><span class="pre">stable<
             </div>
             
             
-              
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
-                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
-
-
-  <div class="sidebar-secondary-item"><div
-    id="pst-page-navigation-heading-2"
-    class="page-toc tocsection onthispage">
-    <i class="fa-solid fa-list"></i> Contents
-  </div>
-  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
-    <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#repository-boundaries">Repository boundaries</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-tests">Regression tests</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#documentation">Documentation</a></li>
-</ul>
-  </nav></div>
-
-</div></div>
               
             
           </div>
