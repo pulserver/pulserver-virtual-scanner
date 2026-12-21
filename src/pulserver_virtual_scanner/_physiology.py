@@ -31,10 +31,20 @@ class PhysiologicalField:
     seed : int, default=0
         Seed of the drawn phases.
 
+    Attributes
+    ----------
+    amplitudes_hz : np.ndarray
+        Peak frequency offset of each sinusoid (Hz).
+    periods_s : np.ndarray
+        Period of each sinusoid (s).
+    phases_rad : np.ndarray
+        Initial phase of each sinusoid (rad).
+
     Raises
     ------
     ValueError
-        If the terms are not given alike, or a period is not positive.
+        If the amplitude, period and phase arrays have unequal shapes or
+        any period is nonpositive.
 
     Examples
     --------
@@ -71,7 +81,18 @@ class PhysiologicalField:
             raise ValueError("periods must be positive")
 
     def __call__(self, t_s: np.ndarray | float) -> np.ndarray:
-        """Return the offset (Hz) at ``t_s``, in s from the start of the scan."""
+        """Evaluate the time-varying frequency offset.
+
+        Parameters
+        ----------
+        t_s : np.ndarray or float
+            Time from the start of the scan, in seconds.
+
+        Returns
+        -------
+        np.ndarray
+            Frequency offset in Hz, with the same shape as the input time.
+        """
         t = np.asarray(t_s, dtype=np.float64)[..., None]
         return np.sum(
             self.amplitudes_hz

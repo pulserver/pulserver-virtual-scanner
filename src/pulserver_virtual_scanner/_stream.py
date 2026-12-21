@@ -64,8 +64,8 @@ class Chunk:
 class Scan:
     r"""Clock-synchronized virtual acquisition of phantom tissue from the stored IR cache.
 
-    The blocks are acquired as ``FourierPlayer``
-    acquires them.
+    Generate readouts from a prepared acquisition and release groups of complete
+    blocks according to the simulated scan clock.
 
     Parameters
     ----------
@@ -82,17 +82,19 @@ class Scan:
         ``(3,)`` the prescription's centre along the physical axes, in m; the
         isocentre by default.
     device : str, default=None
-        Where the Fourier engine runs, as
-        ``FourierPlayer`` takes it.
+        PyTorch device for simulation; None selects a compatible device automatically.
     motion : RigidMotion, default=None
-        How the subject moves, as ``FourierPlayer``
-        takes it.
+        Rigid-body motion of the subject during the scan.
     girf : Girf, default=None
-        The gradients' impulse response, as
-        ``FourierPlayer`` takes it.
+        Gradient impulse responses applied along the physical axes.
     noise : ReceiveNoise, default=None
         Receive noise added to every readout, noise-only readouts included;
         none by default.
+
+    Attributes
+    ----------
+    duration : float
+        Total duration of the prepared scan, in seconds.
 
     Examples
     --------

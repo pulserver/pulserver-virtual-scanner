@@ -7,23 +7,21 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
+import pulserver_virtual_scanner as virtual
 import pypulseqpp as pp
 import pytest
 import torch
 from _analytic import trajectory
 from _virtual import OFFSET, ORIENTATIONS
 from bartorch import linop
-from pypulseqpp import sequences
-from pypulseqpp.sequences import FAT_SHIFT_PPM
-
 from pulserver import ir
-
-import pulserver_virtual_scanner as virtual
 from pulserver_virtual_scanner import _fourier
 from pulserver_virtual_scanner._fourier import FourierPlayer
 from pulserver_virtual_scanner._motion import _rotation, subject_motion
 from pulserver_virtual_scanner._timeline import Timeline
 from pulserver_virtual_scanner._tissue import Tissue, transmitted
+from pypulseqpp import sequences
+from pypulseqpp.sequences import FAT_SHIFT_PPM
 
 FIXTURES = Path(__file__).parent / "fixtures" / "sequences"
 #: Converged Bloch simulations of the cases below, the readouts of each joined
@@ -1083,7 +1081,7 @@ def test_a_noisy_scan_is_the_noiseless_scan_plus_the_noise_of_each_readout(conve
 
 
 def test_a_played_inversion_turns_each_group_by_its_profile_not_as_an_ideal_inversion():
-    from blochsim.sequence import EventType, RfUse
+    from blochsim.sequence._description import EventType, RfUse
 
     stream = _fourier._Stream(
         kind=np.array([1, 1, 0]),

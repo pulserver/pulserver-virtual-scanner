@@ -86,7 +86,17 @@ class Coil:
         Model name and channel count, or the field-map file, of the transmit
         side.
     receive_model : tuple[str, int] | Path, default=None
-        The same for the receive side.
+        Model name and channel count, or the receive field-map file.
+
+    Attributes
+    ----------
+    transmit_channels : int
+        Number of transmit channels.
+    receive_channels : int
+        Number of receive channels.
+    default_shim : np.ndarray or None
+        Complex unit-norm channel weights that align transmit phases at the
+        isocentre; None for a single uniform channel.
 
     Notes
     -----
@@ -142,7 +152,7 @@ class Coil:
     def transmit(self, points: np.ndarray) -> np.ndarray | None:
         """Return each channel's transmit sensitivity at ``(n, 3)`` physical points, in m.
 
-        ``(n, channels)``; None for one uniform channel.
+        Returns None for a single spatially uniform channel.
 
         Parameters
         ----------
@@ -171,7 +181,7 @@ class Coil:
     def receive(self, points: np.ndarray) -> np.ndarray | None:
         """Return each coil's receive sensitivity at ``(n, 3)`` physical points, in m.
 
-        ``(n, coils)``; None for one uniform coil.
+        Returns None for a single spatially uniform receive channel.
 
         Parameters
         ----------

@@ -13,9 +13,9 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-
 from pulserver._zoo import ZOO_PAIRS
 from pulserver.protocol import ORIENTATIONS
+
 from ._coils import COILS
 from ._girf import girf_arguments, system_girf
 from ._motion import motion_arguments, subject_motion
@@ -36,7 +36,9 @@ _SPAN = 0.5
 
 
 def _parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="pulserver-virtual-scanner scan", description=_DESCRIPTION)
+    parser = argparse.ArgumentParser(
+        prog="pulserver-virtual-scanner scan", description=_DESCRIPTION
+    )
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--seq", type=Path, help="sequence file to import")
     source.add_argument("--plugin", help="scanner-sequence plugin to generate from")
@@ -250,7 +252,11 @@ def _design_call(args: argparse.Namespace, store: Path, scan: str) -> tuple[int,
     from pulserver.host._server import answer
     from pulserver.protocol import UIParam
     from pulserver.protocol._prescription import FOV_OFFSET, FOV_ROTATION
-    from pulserver.protocol._wire import PROTOCOL_BEGIN, PROTOCOL_END, format_prescription
+    from pulserver.protocol._wire import (
+        PROTOCOL_BEGIN,
+        PROTOCOL_END,
+        format_prescription,
+    )
 
     rotation, offset = prescription(args)
     call: dict[str, Any] = {
@@ -360,10 +366,10 @@ def _scan(
     The proxy at ``--recon`` reconstructs the series with ``recon_plugin``.
     """
     import pypulseqpp as pp
-
     from pulserver.host import DesignStore
     from pulserver.host._blocks import parse_limits
     from pulserver.recon import write_reconstruction_outputs
+
     from . import Scan, send_series, write_series
     from ._stream import SAMPLE_RATE
 

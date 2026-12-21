@@ -13,8 +13,8 @@ from pathlib import Path
 
 import numpy as np
 import torch
-
 from pulserver._devices import simulation_device
+
 from ._girf import Girf
 from ._motion import RigidMotion
 from ._noise import ReceiveNoise
@@ -366,7 +366,11 @@ class FourierPlayer:
 
     def _temporal(self, station: int, events, shifted, selector_of) -> _Basis | None:
         """Return the basis spanning the signals of a station's groups and atoms at its readouts' echoes; None where it excites no entry."""
-        from blochsim.sequence import EpgEngine, TissueProperties, pack_description
+        # The IR station description and packed simulation are not public
+        # BlochSim APIs. Keep this release-pinned integration until the
+        # station model can be migrated without changing the played physics.
+        from blochsim.sequence._accelerators import pack_description
+        from blochsim.sequence._simulation import EpgEngine, TissueProperties
 
         readouts = np.flatnonzero(self._station_of == station)
         members = np.flatnonzero(
@@ -511,12 +515,13 @@ class FourierPlayer:
         """Return orthonormal rows spanning the atoms' signals to the tolerance, both as each atom alone and as weighted by the magnetization it carries, ``(terms, width)``."""
         from blochsim import Subspace
 
-        alone = Subspace.fit(
+        alone = Subspace(
             signals.reshape(-1, width), tolerance=self._tolerance, max_rank=MAX_TERMS
         ).basis.mT
-        weighted = Subspace.fit(
+        weighted = Subspace(
             (signals * carried[None, :, None]).reshape(-1, width),
-            tolerance=self._tolerance, max_rank=MAX_TERMS
+            tolerance=self._tolerance,
+            max_rank=MAX_TERMS,
         ).basis.mT
         _, sigma, rows = torch.linalg.svd(
             torch.cat([alone, weighted]), full_matrices=False
@@ -561,9 +566,10 @@ class FourierPlayer:
         count = basis.local.numel()
         generator = torch.Generator(device=self.device).manual_seed(0)
         sample = torch.randperm(count, device=self.device, generator=generator)
-        mix = Subspace.fit(
+        mix = Subspace(
             self._coefficients(basis, sample[:_MIXED_SAMPLE]),
-            tolerance=self._tolerance, max_rank=MAX_TERMS
+            tolerance=self._tolerance,
+            max_rank=MAX_TERMS,
         ).basis.mT
         grid.mix = mix
         terms = mix.shape[0]
@@ -2184,8 +2190,8 @@ def _description(
     instead, scaled by the group's profile, and blochsim integrates it at each
     atom's transmit field.
     """
-    from blochsim.sequence import (
-        AdcRole,
+    from blochsim.operators import AdcRole
+    from blochsim.sequence._description import (
         EventAction,
         EventType,
         RfUse,
@@ -2271,7 +2277,7 @@ def _description(
 
 def _across(description, b1: torch.Tensor):
     """Return where a description's swept pulses are integrated: at the centre of their band alone, over the effective flips the atoms' transmit fields drive them to; None when it has none."""
-    from blochsim.sequence import ExactSliceProfile
+    from blochsim.sequence._transition import SliceProfile
 
     swept = [
         event.params[2]
@@ -2282,7 +2288,7 @@ def _across(description, b1: torch.Tensor):
         return None
     largest = max(float(torch.as_tensor(amp).abs().max()) for amp in swept)
     strongest = float(b1.max()) if b1.numel() else 1.0
-    return ExactSliceProfile(
+    return SliceProfile(
         points=torch.zeros(1),
         theta_max=max(2.0 * math.pi, 1.05 * largest * strongest),
     )
@@ -2312,7 +2318,7 @@ class _ReadoutBasis:
         self._offset = np.concatenate([[0], np.cumsum(unique[:, 1])])
         tau = np.concatenate([1e-9 * d * (np.arange(n) - e) for d, n, e, _ in unique])
         since = np.concatenate([np.full(n, 1e-6 * u) for _, n, _, u in unique]) + tau
-        from blochsim.sequence import ReadoutModulation
+        from blochsim import ReadoutModulation
 
         self._modulation = ReadoutModulation(
             tau,
@@ -2327,7 +2333,7 @@ class _ReadoutBasis:
 
     def coefficients(self, local: torch.Tensor) -> torch.Tensor:
         """Return the modulation coefficients of the excited entries."""
-        return self._modulation.coefficients(local)
+        return self._modulation(local)
 
     def basis(self, readout: np.ndarray, sample: np.ndarray) -> torch.Tensor:
         """Return each term at samples, given their readouts and their indices within them, ``(terms, n)``."""

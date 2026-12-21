@@ -1,52 +1,28 @@
 # Pulserver Virtual Scanner
 
-Run a Pulserver acquisition on a digital phantom, generate complex raw data
-and test the actual reconstruction workflow without access to an MRI scanner.
+[![Virtual scanner: try it](https://img.shields.io/badge/virtual%20scanner-try%20it-ffbd28)](https://pulserver.github.io/MaRGE/)
 
-The virtual scanner uses the played acquisition from
-[Pulserver](https://github.com/pulserver/pulserver),
-[BlochSim](https://github.com/pulserver/blochsim) for spin evolution, and
-[BARTorch](https://github.com/pulserver/bartorch) for spatial encoding.
-It also provides an interactive console for
-[MaRGE](https://github.com/pulserver/MaRGE).
+Develop MRI sequences and reconstruction plugins without a physical scanner. Pulserver Virtual Scanner simulates acquisitions on digital phantoms from the RF and gradient waveforms of a prepared [Pulserver](https://github.com/pulserver/pulserver) design. It produces complex multichannel raw data and can send them directly to the same reconstruction pipeline used for physical acquisitions.
 
-## Development status
+## Get started
 
-The virtual scanner is under active development. It preserves the Fourier
-acquisition model extracted from Pulserver and uses BlochSim for EPG
-simulation, adaptive temporal subspaces and compressed ADC evolution.
-Pulserver provides the acquisition IR, prescription and reconstruction
-output interfaces. BARTorch provides the spatial encoding operators.
-
-## Install from source
-
-In a Python environment with compatible engine wheels:
+On Linux or Windows, with Python 3.10–3.14:
 
 ```bash
-python -m pip install .
-pulserver-virtual-scanner scan --help
-pulserver-virtual-scanner console --help
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+python -m pip install pulserver-virtual-scanner
 ```
 
-The source build compiles a private C++ extension. It reuses Pulserver's IR
-extension rather than compiling PulSeg again. The required upstream package
-versions are specified in `pyproject.toml`.
+- [Simulate a Pulseq sequence and save raw data](https://pulserver.github.io/pulserver-virtual-scanner/latest/examples/raw-data.html).
+- [Run a complete virtual acquisition and reconstruction](https://pulserver.github.io/pulserver-virtual-scanner/latest/examples/first-scan.html).
+- [Connect the MaRGE scanner console](https://pulserver.github.io/pulserver-virtual-scanner/latest/user-guide/console.html).
 
-## Documentation
+Local reconstruction and the integrated console require Linux or WSL; the Python simulation and MRD client also run on Windows. The CPU installation is sufficient for the examples. GPU execution depends on compatible CUDA installations of the numerical libraries; its regression validation is still pending.
 
-The Sphinx documentation is in `docs/`. To build locally:
+## How it works
 
-```bash
-python -m pip install '.[doc]'
-python -m sphinx -W --keep-going -b html -d docs/build/doctrees docs docs/build/html
-```
+The virtual scanner uses Pulserver for sequence design, conversion and raw-data enrichment, [BlochSim](https://github.com/pulserver/blochsim) for magnetization evolution, and [BARTorch](https://github.com/pulserver/bartorch) for Fourier encoding. It also provides analytic and BrainWeb phantoms, transmit and receive coil models, acquisition timing, and a WebSocket interface for [MaRGE](https://github.com/pulserver/MaRGE).
 
-See the [user guide](docs/user-guide/index.md), [examples](docs/examples/index.md),
-[explanations](docs/explanations/index.md), [API reference](docs/api/index.md)
-and [developer guide](docs/developer-guide/index.md).
+The Fourier engine delegates temporal subspace fitting and intra-readout modulation to BlochSim. Compatible versions of the upstream packages are pinned because the packed EPG station integration still uses release-specific internal interfaces. The simulator is intended for research and development, not as evidence of scanner safety, hardware compatibility or clinical validation.
 
-## Scope
-
-The virtual scanner is a development and research tool. It does not certify
-physical scanner compatibility, gradient/RF safety or hardware execution.
-It uses the same prepared design and reconstruction contract as Pulserver.
+[Documentation](https://pulserver.github.io/pulserver-virtual-scanner/) · [Issues](https://github.com/pulserver/pulserver-virtual-scanner/issues) · [License](LICENSE)

@@ -103,18 +103,19 @@ class Console:
         Scanner-sequence plugin directories, in search order; use the first matching
         ``<name>.py``.
     limits : str
-        Text of the ``[Limits]`` block every design is made under; its ``B0``
-        is the virtual magnet's field.
+        Scanner limits in a ``[Limits]`` block. Its ``B0`` specifies the virtual
+        magnet field strength.
     store : Path | str
-        Design store, one directory per scan; each design a console generates or
-        imports is stored for a new scan.
+        Design store. Each generated or imported design receives a separate
+        scan directory.
     recon : tuple[str, int], default=None
         ``(host, port)`` of the reconstruction proxy.
     recon_plugins : ``PluginPath``, default=None
         Directories of reconstruction plugin files ``<plugin>.py``, in search
         order, run in this process (:class:`~pulserver.proxy.LocalReconstruction`).
+        Requires Linux or WSL.
     push : str, default=None
-        Recon-side intake each design is pushed to.
+        URL of the reconstruction-side design intake.
     spacing : float, default=0.001
         Spacing at which the exam's phantom is sampled as tissue, in metres.
     coil : str, default='body'
@@ -126,8 +127,7 @@ class Console:
         Scan seconds per wall-clock second when simulation is ahead of the scan clock;
         ``None`` runs as fast as possible.
     device : str, default=None
-        Device a scan is simulated on, as
-        ``FourierPlayer`` takes it.
+        PyTorch device for simulation; None selects a compatible device automatically.
     motion : RigidMotion, default=None
         Subject motion model, relative to each scan's start time.
     girf : Girf, default=None
@@ -136,24 +136,36 @@ class Console:
         Standard deviation of the thermal receive noise of a channel, in the
         units of the readouts; None: noiseless readouts.
 
+    Attributes
+    ----------
+    field_t : float
+        Virtual main field strength (T), obtained from the scanner limits.
+    store : pathlib.Path
+        Directory containing the prepared designs.
+    subject : str
+        Name of the current exam subject.
+    coil : Coil
+        Currently selected transmit/receive coil.
+    phantom : Phantom or BrainWeb
+        Digital subject of the current exam.
+
     Raises
     ------
     ValueError
         If both ``recon`` and ``recon_plugins`` are given, or ``coil`` is
         not one of the coils.
+    RuntimeError
+        If local reconstruction is requested on Windows.
 
     Notes
     -----
-    - A scan names its reconstruction plugin; without one, the design's shipped
-      scanner sequence is reconstructed with the shipped reconstruction paired with
-      it.
-    - ``noise`` is taken as :meth:`ReceiveNoise.from_tissue
-      <pulserver_virtual_scanner.ReceiveNoise.from_tissue>` takes it: the channels of an
-      array are correlated by the overlap of their sensitivities over the subject.
-      Every readout receives it, those of a noise scan included.
-    - With ``fields``, every exam is on BrainWeb, as mariepy writes the maps and
-      VOPs for its head, and every design is made under the VOPs of the exam's
-      transmit coil.
+    - Select the reconstruction plugin for each scan. Shipped sequence plugins
+      have a default paired reconstruction; imported designs require a selection.
+    - Receive noise is correlated across channels according to the overlap of
+      sensitivities within the subject, as in :meth:`~pulserver_virtual_scanner.ReceiveNoise.from_tissue`.
+      Noise is added to both imaging and noise-only readouts.
+    - With ``fields``, every exam uses BrainWeb and the electromagnetic field maps.
+      Sequence preparation uses the VOPs of the selected transmit coil.
 
     Examples
     --------
@@ -187,7 +199,6 @@ class Console:
         noise: float | None = None,
     ) -> None:
         from pulserver.host._blocks import parse_limits
-        from pulserver.proxy import LocalReconstruction
         from ._coils import coils
 
         if recon is not None and recon_plugins is not None:
@@ -198,11 +209,16 @@ class Console:
         self.limits = limits
         self.store = Path(store)
         self.recon = recon
-        self.local = (
-            None
-            if recon_plugins is None
-            else LocalReconstruction(self.store, recon_plugins)
-        )
+        self.local = None
+        if recon_plugins is not None:
+            if os.name == "nt":
+                raise RuntimeError(
+                    "Local Pulserver reconstruction requires Linux or WSL; "
+                    "use a reconstruction proxy with --recon on Windows."
+                )
+            from pulserver.proxy import LocalReconstruction
+
+            self.local = LocalReconstruction(self.store, recon_plugins)
         self.push = push
         self.spacing = spacing
         self.speed = speed
@@ -228,7 +244,7 @@ class Console:
         self._exams = 0
 
     def design(self, call: str, plugin: str | None = None, block: str = "") -> dict:
-        r"""Execute a design call and return its response.
+        r"""Execute a Pulserver design call and return its response.
 
         Generated and imported designs are stored under a new scan directory, identified
         in the ``scan`` response field. :meth:`scan` retrieves them by design identifier.

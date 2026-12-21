@@ -15,13 +15,13 @@ classifiers = [
   "Intended Audience :: Science/Research",
   "Topic :: Scientific/Engineering :: Medical Science Apps.",
 ]
-# Minimum versions for the new shared APIs; validate against the actual
-# upstream releases before making this package a release candidate.
+# Exact versions protect the release-tested engine and shared-core interfaces.
+# Packed station simulation still uses BlochSim internals.
 dependencies = [
-  "pulserver>=0.4.82,<0.5",
-  "blochsim>=0.0.36,<0.1",
-  "bartorch==0.0.62",
-  "pypulseqpp==0.0.109",
+  "pulserver==0.4.82",
+  "blochsim==0.0.37",
+  "bartorch==0.0.63",
+  "pypulseqpp==0.0.110",
   "numpy>=2.2.6",
   "scipy",
   "torch>=2.4",
