@@ -438,16 +438,7 @@ class FourierPlayer:
             right = self._spanning(signals, carried, width)
             coefficients = signals @ right.mH
         else:
-            generator = torch.Generator(device=self.device).manual_seed(0)
-            order = (
-                torch.multinomial(
-                    carried**2, sketched, replacement=False, generator=generator
-                )
-                if int(torch.count_nonzero(carried)) >= sketched
-                else torch.randperm(
-                    atoms.numel(), device=self.device, generator=generator
-                )[:sketched]
-            )
+            order = _sample_atoms(carried, sketched, step)
             sample = atoms[order]
             right = self._spanning(simulated(sample), carried[order], width)
             coefficients = torch.empty(
@@ -1756,6 +1747,30 @@ def _field_step(
     if periods.size:
         step = min(step, 1.0 / (_BINS_PER_PERIOD * float(periods.min())))
     return float(np.clip(step, _FINEST_BIN, _COARSEST_BIN))
+
+
+def _sample_atoms(carried: torch.Tensor, sketched: int, batch: int) -> torch.Tensor:
+    """Choose a bounded temporal training set without dropping atoms that fit.
+
+    A station with many RF-profile groups can reduce the nominal sketch to
+    one atom even though the simulation budget fits many atoms. In that case
+    use the available batch capacity, including every contributing atom
+    when possible. At grid knots the other interpolation atoms carry zero
+    magnetization; do not let them displace a contributing atom.
+    """
+    active = torch.nonzero(carried > 0).reshape(-1)
+    if active.numel():
+        limit = max(sketched, min(batch, active.numel()))
+        if active.numel() <= limit:
+            return active
+        generator = torch.Generator(device=carried.device).manual_seed(0)
+        return torch.multinomial(
+            carried.square(), limit, replacement=False, generator=generator
+        )
+    generator = torch.Generator(device=carried.device).manual_seed(0)
+    return torch.randperm(carried.numel(), device=carried.device, generator=generator)[
+        :sketched
+    ]
 
 
 class _Atoms:
