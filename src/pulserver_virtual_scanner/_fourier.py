@@ -221,6 +221,12 @@ class FourierPlayer:
     physiology : PhysiologicalField, default=None
         Field offset common to the object, taken at each readout's excitation;
         none by default.
+    spoiled_readout : bool, default=False
+        Impose perfect spoiling before fixed-phase pulses tagged as excitations
+        (including dummy readout pulses) and before a subsequent preparation.
+        Requires at most one direct FID per excitation. Preparation pulses
+        must not be tagged as readout excitations. Use only when physical
+        spoiling has been independently established.
 
     Attributes
     ----------
@@ -242,6 +248,7 @@ class FourierPlayer:
         girf: Girf | None = None,
         noise: ReceiveNoise | None = None,
         physiology: PhysiologicalField | None = None,
+        spoiled_readout: bool = False,
     ) -> None:
         self.device = simulation_device(device)
         self._timeline = timeline = Timeline(
@@ -253,6 +260,9 @@ class FourierPlayer:
         self._coils = tissue.coils
         self._noise = noise
         pulses = timeline.pulses
+        if spoiled_readout:
+            _require_single_fid(timeline)
+        self._spoiled_readout = spoiled_readout
         self._physiology = (
             None if physiology is None else _physiological(timeline, physiology)
         )
@@ -400,7 +410,11 @@ class FourierPlayer:
         weigh, column = self._weighting(readouts, column, held)
         width = played if weigh is None else int(column.max()) + 1
         description = _description(
-            stream, self._groups[members], self.device, self._timeline.pulses.waveforms
+            stream,
+            self._groups[members],
+            self.device,
+            self._timeline.pulses.waveforms,
+            spoiled_readout=self._spoiled_readout,
         )
         across = _across(description, held.b1[atoms])
         packed = pack_description(
@@ -810,6 +824,7 @@ def simulate(
     girf: Girf | None = None,
     noise: ReceiveNoise | None = None,
     physiology: PhysiologicalField | None = None,
+    spoiled_readout: bool = False,
 ) -> list[np.ndarray]:
     r"""Simulate all readouts of a stored IR cache on the specified phantom tissue.
 
@@ -840,6 +855,12 @@ def simulate(
         Receive noise added to every readout.
     physiology : PhysiologicalField, default=None
         Frequency offset of the subject's physiology.
+    spoiled_readout : bool, default=False
+        Model single-FID fixed-phase readout trains as perfectly spoiled.
+        Pulses tagged as excitations, including dummy readouts, are spoiled
+        before the pulse; preparation pulses must use their preparation
+        tags. This is an explicit modelling assumption, not a check of
+        physical spoiling. Refocused or multiple-echo readouts are rejected.
 
     Returns
     -------
@@ -874,8 +895,24 @@ def simulate(
         girf=girf,
         noise=noise,
         physiology=physiology,
+        spoiled_readout=spoiled_readout,
     )
     return list(player.readouts(0, player.blocks))
+
+
+def _require_single_fid(timeline: Timeline) -> None:
+    """Reject readouts that cannot be described by a spoiled hard-pulse FID."""
+    pulses, readouts = timeline.pulses, timeline.readouts
+    previous = np.searchsorted(pulses.time_us, readouts.echo_us, side="right") - 1
+    if (
+        not previous.size
+        or np.any(previous < 0)
+        or np.unique(previous).size != previous.size
+        or np.any(pulses.use[previous] != _EXCITATION)
+        or np.any(pulses.waveform[previous] >= 0)
+        or np.any(readouts.pathway != 0)
+    ):
+        raise ValueError("spoiled_readout requires one direct FID per hard excitation")
 
 
 def _physiological(
@@ -2197,6 +2234,8 @@ def _description(
     groups: np.ndarray,
     device,
     waveforms: tuple[tuple[np.ndarray, float], ...] = (),
+    *,
+    spoiled_readout: bool = False,
 ) -> object:
     """Return a stream as a TorchSim description, a train per group.
 
@@ -2243,6 +2282,7 @@ def _description(
     # profile gives, so a spectrally selective inversion leaves water alone.
     uses = {int(use) for use in RfUse} - {int(RfUse.INVERSION)}
     events = []
+    previous_hard = False
     for kind, when, selector, flip, use, phase, orders, shift_us, swept in zip(
         stream.kind.tolist(),
         stream.time_us.tolist(),
@@ -2259,10 +2299,14 @@ def _description(
             # The states shift by one order per interval whatever its moment,
             # so moments either side of an inversion would cancel here though
             # those played around it do not: what reaches it is spoiled.
-            if use == RfUse.INVERSION:
+            hard = swept == 0 and use == RfUse.EXCITATION
+            # Explicit spoiled-readout model: also reset at the boundary
+            # from an excitation train into preparation, not at every RF.
+            if use == RfUse.INVERSION or (spoiled_readout and (hard or previous_hard)):
                 events.append(
                     SequenceEvent(EventType.WAIT, when, (), EventAction.SPOIL_AFTER)
                 )
+            previous_hard = hard
             events.append(
                 SequenceEvent.rf(
                     when,
