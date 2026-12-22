@@ -15,7 +15,7 @@ import sys
 import time
 
 import pydicom
-from websockets.exceptions import InvalidHandshake
+from websockets.exceptions import ConnectionClosedError, InvalidHandshake
 from websockets.sync.client import connect
 
 PROTOCOL_BEGIN, PROTOCOL_END = "[NimPulseqGUI Protocol]", "[NimPulseqGUI Protocol End]"
@@ -39,7 +39,7 @@ def main() -> int:
             break
         # A published port may accept a connection before the console listens,
         # and then close it unanswered.
-        except (OSError, InvalidHandshake):
+        except (OSError, InvalidHandshake, ConnectionClosedError):
             if time.monotonic() > deadline:
                 raise
             time.sleep(5.0)
