@@ -7,6 +7,7 @@ Start with the interactive scanner console, or use the Python examples to genera
 
 marge
 raw-data
+record-series
 first-scan
 coil-fields
 ```
