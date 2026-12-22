@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../_static/documentation_options.js?v=3fdb872c"></script>
+    <script src="../_static/documentation_options.js?v=aace05fd"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.20.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://pulserver.github.io/pulserver-virtual-scanner/versions.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'v0.0.3';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'v0.0.4';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
     <link rel="prev" title="Console" href="virtual.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="v0.0.3" />
+  <meta name="docsearch:version" content="v0.0.4" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -495,6 +495,11 @@ isocentre by default.</p></li>
 <li><p><strong>girf</strong> (<a class="reference internal" href="effects.html#pulserver_virtual_scanner.Girf" title="pulserver_virtual_scanner.Girf"><em>Girf</em></a><em>, </em><em>default=None</em>) – The gradients’ impulse response.</p></li>
 <li><p><strong>noise</strong> (<a class="reference internal" href="effects.html#pulserver_virtual_scanner.ReceiveNoise" title="pulserver_virtual_scanner.ReceiveNoise"><em>ReceiveNoise</em></a><em>, </em><em>default=None</em>) – Receive noise added to every readout.</p></li>
 <li><p><strong>physiology</strong> (<a class="reference internal" href="effects.html#pulserver_virtual_scanner.PhysiologicalField" title="pulserver_virtual_scanner.PhysiologicalField"><em>PhysiologicalField</em></a><em>, </em><em>default=None</em>) – Frequency offset of the subject’s physiology.</p></li>
+<li><p><strong>spoiled_readout</strong> (<em>bool</em><em>, </em><em>default=False</em>) – Model single-FID fixed-phase readout trains as perfectly spoiled.
+Pulses tagged as excitations, including dummy readouts, are spoiled
+before the pulse; preparation pulses must use their preparation
+tags. This is an explicit modelling assumption, not a check of
+physical spoiling. Refocused or multiple-echo readouts are rejected.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>

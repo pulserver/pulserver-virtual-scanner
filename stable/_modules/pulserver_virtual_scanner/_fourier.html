@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../_static/documentation_options.js?v=3fdb872c"></script>
+    <script src="../../_static/documentation_options.js?v=aace05fd"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -50,7 +50,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.20.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://pulserver.github.io/pulserver-virtual-scanner/versions.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'v0.0.3';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'v0.0.4';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -60,7 +60,7 @@
     <link rel="search" title="Search" href="../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="v0.0.3" />
+  <meta name="docsearch:version" content="v0.0.4" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -601,6 +601,12 @@
 <span class="sd">    physiology : PhysiologicalField, default=None</span>
 <span class="sd">        Field offset common to the object, taken at each readout's excitation;</span>
 <span class="sd">        none by default.</span>
+<span class="sd">    spoiled_readout : bool, default=False</span>
+<span class="sd">        Impose perfect spoiling before fixed-phase pulses tagged as excitations</span>
+<span class="sd">        (including dummy readout pulses) and before a subsequent preparation.</span>
+<span class="sd">        Requires at most one direct FID per excitation. Preparation pulses</span>
+<span class="sd">        must not be tagged as readout excitations. Use only when physical</span>
+<span class="sd">        spoiling has been independently established.</span>
 
 <span class="sd">    Attributes</span>
 <span class="sd">    ----------</span>
@@ -622,6 +628,7 @@
         <span class="n">girf</span><span class="p">:</span> <span class="n">Girf</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">noise</span><span class="p">:</span> <span class="n">ReceiveNoise</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">physiology</span><span class="p">:</span> <span class="n">PhysiologicalField</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">spoiled_readout</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">device</span> <span class="o">=</span> <span class="n">simulation_device</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_timeline</span> <span class="o">=</span> <span class="n">timeline</span> <span class="o">=</span> <span class="n">Timeline</span><span class="p">(</span>
@@ -633,6 +640,9 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_coils</span> <span class="o">=</span> <span class="n">tissue</span><span class="o">.</span><span class="n">coils</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_noise</span> <span class="o">=</span> <span class="n">noise</span>
         <span class="n">pulses</span> <span class="o">=</span> <span class="n">timeline</span><span class="o">.</span><span class="n">pulses</span>
+        <span class="k">if</span> <span class="n">spoiled_readout</span><span class="p">:</span>
+            <span class="n">_require_single_fid</span><span class="p">(</span><span class="n">timeline</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_spoiled_readout</span> <span class="o">=</span> <span class="n">spoiled_readout</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_physiology</span> <span class="o">=</span> <span class="p">(</span>
             <span class="kc">None</span> <span class="k">if</span> <span class="n">physiology</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_physiological</span><span class="p">(</span><span class="n">timeline</span><span class="p">,</span> <span class="n">physiology</span><span class="p">)</span>
         <span class="p">)</span>
@@ -780,7 +790,11 @@
         <span class="n">weigh</span><span class="p">,</span> <span class="n">column</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_weighting</span><span class="p">(</span><span class="n">readouts</span><span class="p">,</span> <span class="n">column</span><span class="p">,</span> <span class="n">held</span><span class="p">)</span>
         <span class="n">width</span> <span class="o">=</span> <span class="n">played</span> <span class="k">if</span> <span class="n">weigh</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">int</span><span class="p">(</span><span class="n">column</span><span class="o">.</span><span class="n">max</span><span class="p">())</span> <span class="o">+</span> <span class="mi">1</span>
         <span class="n">description</span> <span class="o">=</span> <span class="n">_description</span><span class="p">(</span>
-            <span class="n">stream</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_groups</span><span class="p">[</span><span class="n">members</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">device</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_timeline</span><span class="o">.</span><span class="n">pulses</span><span class="o">.</span><span class="n">waveforms</span>
+            <span class="n">stream</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_groups</span><span class="p">[</span><span class="n">members</span><span class="p">],</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">device</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_timeline</span><span class="o">.</span><span class="n">pulses</span><span class="o">.</span><span class="n">waveforms</span><span class="p">,</span>
+            <span class="n">spoiled_readout</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_spoiled_readout</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="n">across</span> <span class="o">=</span> <span class="n">_across</span><span class="p">(</span><span class="n">description</span><span class="p">,</span> <span class="n">held</span><span class="o">.</span><span class="n">b1</span><span class="p">[</span><span class="n">atoms</span><span class="p">])</span>
         <span class="n">packed</span> <span class="o">=</span> <span class="n">pack_description</span><span class="p">(</span>
@@ -1192,6 +1206,7 @@
     <span class="n">girf</span><span class="p">:</span> <span class="n">Girf</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">noise</span><span class="p">:</span> <span class="n">ReceiveNoise</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">physiology</span><span class="p">:</span> <span class="n">PhysiologicalField</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">spoiled_readout</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
 <span class="w">    </span><span class="sa">r</span><span class="sd">"""Simulate all readouts of a stored IR cache on the specified phantom tissue.</span>
 
@@ -1222,6 +1237,12 @@
 <span class="sd">        Receive noise added to every readout.</span>
 <span class="sd">    physiology : PhysiologicalField, default=None</span>
 <span class="sd">        Frequency offset of the subject's physiology.</span>
+<span class="sd">    spoiled_readout : bool, default=False</span>
+<span class="sd">        Model single-FID fixed-phase readout trains as perfectly spoiled.</span>
+<span class="sd">        Pulses tagged as excitations, including dummy readouts, are spoiled</span>
+<span class="sd">        before the pulse; preparation pulses must use their preparation</span>
+<span class="sd">        tags. This is an explicit modelling assumption, not a check of</span>
+<span class="sd">        physical spoiling. Refocused or multiple-echo readouts are rejected.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -1256,9 +1277,25 @@
         <span class="n">girf</span><span class="o">=</span><span class="n">girf</span><span class="p">,</span>
         <span class="n">noise</span><span class="o">=</span><span class="n">noise</span><span class="p">,</span>
         <span class="n">physiology</span><span class="o">=</span><span class="n">physiology</span><span class="p">,</span>
+        <span class="n">spoiled_readout</span><span class="o">=</span><span class="n">spoiled_readout</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">player</span><span class="o">.</span><span class="n">readouts</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">player</span><span class="o">.</span><span class="n">blocks</span><span class="p">))</span></div>
 
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_require_single_fid</span><span class="p">(</span><span class="n">timeline</span><span class="p">:</span> <span class="n">Timeline</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Reject readouts that cannot be described by a spoiled hard-pulse FID."""</span>
+    <span class="n">pulses</span><span class="p">,</span> <span class="n">readouts</span> <span class="o">=</span> <span class="n">timeline</span><span class="o">.</span><span class="n">pulses</span><span class="p">,</span> <span class="n">timeline</span><span class="o">.</span><span class="n">readouts</span>
+    <span class="n">previous</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">pulses</span><span class="o">.</span><span class="n">time_us</span><span class="p">,</span> <span class="n">readouts</span><span class="o">.</span><span class="n">echo_us</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">"right"</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="p">(</span>
+        <span class="ow">not</span> <span class="n">previous</span><span class="o">.</span><span class="n">size</span>
+        <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">previous</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">previous</span><span class="p">)</span><span class="o">.</span><span class="n">size</span> <span class="o">!=</span> <span class="n">previous</span><span class="o">.</span><span class="n">size</span>
+        <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">pulses</span><span class="o">.</span><span class="n">use</span><span class="p">[</span><span class="n">previous</span><span class="p">]</span> <span class="o">!=</span> <span class="n">_EXCITATION</span><span class="p">)</span>
+        <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">pulses</span><span class="o">.</span><span class="n">waveform</span><span class="p">[</span><span class="n">previous</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">readouts</span><span class="o">.</span><span class="n">pathway</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"spoiled_readout requires one direct FID per hard excitation"</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_physiological</span><span class="p">(</span>
@@ -2580,6 +2617,8 @@
     <span class="n">groups</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
     <span class="n">device</span><span class="p">,</span>
     <span class="n">waveforms</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">spoiled_readout</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Return a stream as a TorchSim description, a train per group.</span>
 
@@ -2626,6 +2665,7 @@
     <span class="c1"># profile gives, so a spectrally selective inversion leaves water alone.</span>
     <span class="n">uses</span> <span class="o">=</span> <span class="p">{</span><span class="nb">int</span><span class="p">(</span><span class="n">use</span><span class="p">)</span> <span class="k">for</span> <span class="n">use</span> <span class="ow">in</span> <span class="n">RfUse</span><span class="p">}</span> <span class="o">-</span> <span class="p">{</span><span class="nb">int</span><span class="p">(</span><span class="n">RfUse</span><span class="o">.</span><span class="n">INVERSION</span><span class="p">)}</span>
     <span class="n">events</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">previous_hard</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="k">for</span> <span class="n">kind</span><span class="p">,</span> <span class="n">when</span><span class="p">,</span> <span class="n">selector</span><span class="p">,</span> <span class="n">flip</span><span class="p">,</span> <span class="n">use</span><span class="p">,</span> <span class="n">phase</span><span class="p">,</span> <span class="n">orders</span><span class="p">,</span> <span class="n">shift_us</span><span class="p">,</span> <span class="n">swept</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span>
         <span class="n">stream</span><span class="o">.</span><span class="n">kind</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>
         <span class="n">stream</span><span class="o">.</span><span class="n">time_us</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>
@@ -2642,10 +2682,14 @@
             <span class="c1"># The states shift by one order per interval whatever its moment,</span>
             <span class="c1"># so moments either side of an inversion would cancel here though</span>
             <span class="c1"># those played around it do not: what reaches it is spoiled.</span>
-            <span class="k">if</span> <span class="n">use</span> <span class="o">==</span> <span class="n">RfUse</span><span class="o">.</span><span class="n">INVERSION</span><span class="p">:</span>
+            <span class="n">hard</span> <span class="o">=</span> <span class="n">swept</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">use</span> <span class="o">==</span> <span class="n">RfUse</span><span class="o">.</span><span class="n">EXCITATION</span>
+            <span class="c1"># Explicit spoiled-readout model: also reset at the boundary</span>
+            <span class="c1"># from an excitation train into preparation, not at every RF.</span>
+            <span class="k">if</span> <span class="n">use</span> <span class="o">==</span> <span class="n">RfUse</span><span class="o">.</span><span class="n">INVERSION</span> <span class="ow">or</span> <span class="p">(</span><span class="n">spoiled_readout</span> <span class="ow">and</span> <span class="p">(</span><span class="n">hard</span> <span class="ow">or</span> <span class="n">previous_hard</span><span class="p">)):</span>
                 <span class="n">events</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
                     <span class="n">SequenceEvent</span><span class="p">(</span><span class="n">EventType</span><span class="o">.</span><span class="n">WAIT</span><span class="p">,</span> <span class="n">when</span><span class="p">,</span> <span class="p">(),</span> <span class="n">EventAction</span><span class="o">.</span><span class="n">SPOIL_AFTER</span><span class="p">)</span>
                 <span class="p">)</span>
+            <span class="n">previous_hard</span> <span class="o">=</span> <span class="n">hard</span>
             <span class="n">events</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
                 <span class="n">SequenceEvent</span><span class="o">.</span><span class="n">rf</span><span class="p">(</span>
                     <span class="n">when</span><span class="p">,</span>
