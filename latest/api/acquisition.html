@@ -495,6 +495,11 @@ isocentre by default.</p></li>
 <li><p><strong>girf</strong> (<a class="reference internal" href="effects.html#pulserver_virtual_scanner.Girf" title="pulserver_virtual_scanner.Girf"><em>Girf</em></a><em>, </em><em>default=None</em>) – The gradients’ impulse response.</p></li>
 <li><p><strong>noise</strong> (<a class="reference internal" href="effects.html#pulserver_virtual_scanner.ReceiveNoise" title="pulserver_virtual_scanner.ReceiveNoise"><em>ReceiveNoise</em></a><em>, </em><em>default=None</em>) – Receive noise added to every readout.</p></li>
 <li><p><strong>physiology</strong> (<a class="reference internal" href="effects.html#pulserver_virtual_scanner.PhysiologicalField" title="pulserver_virtual_scanner.PhysiologicalField"><em>PhysiologicalField</em></a><em>, </em><em>default=None</em>) – Frequency offset of the subject’s physiology.</p></li>
+<li><p><strong>spoiled_readout</strong> (<em>bool</em><em>, </em><em>default=False</em>) – Model single-FID fixed-phase readout trains as perfectly spoiled.
+Pulses tagged as excitations, including dummy readouts, are spoiled
+before the pulse; preparation pulses must use their preparation
+tags. This is an explicit modelling assumption, not a check of
+physical spoiling. Refocused or multiple-echo readouts are rejected.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
