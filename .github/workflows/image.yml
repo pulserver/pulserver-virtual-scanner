@@ -33,3 +33,46 @@ jobs:
       - name: Logs
         if: always()
         run: docker logs console
+      - name: Scan through Gadgetron Compose services
+        if: ${{ success() && hashFiles('docker/compose.yaml') != '' }}
+        timeout-minutes: 20
+        run: |
+          # Reuse the image built and tested above; this override changes only
+          # the image references, not the public Compose configuration.
+          docker rm -f console
+          mkdir -p docker/plugins
+          override="$RUNNER_TEMP/compose-smoke.yml"
+          cat > "$override" <<'YAML'
+          services:
+            proxy:
+              image: pulserver-virtual-scanner:local
+            console:
+              image: pulserver-virtual-scanner:local
+          YAML
+          compose=(docker compose --project-name scanner-remote-smoke -f docker/compose.yaml -f "$override")
+          cleanup() {
+            "${compose[@]}" logs --no-color || true
+            "${compose[@]}" down -v || true
+          }
+          trap cleanup EXIT
+          "${compose[@]}" config --quiet
+          "${compose[@]}" pull gadgetron
+          gadgetron_image=$("${compose[@]}" config --format json | python -c 'import json, sys; print(json.load(sys.stdin)["services"]["gadgetron"]["image"])')
+          docker image inspect "$gadgetron_image" --format '{{json .RepoDigests}}'
+          "${compose[@]}" up -d --no-build --pull never
+          # Compose start order alone does not establish server readiness.
+          "${compose[@]}" exec -T proxy python - <<'PY'
+          import socket
+          import time
+
+          deadline = time.monotonic() + 180
+          while True:
+              try:
+                  with socket.create_connection(("gadgetron", 9002), timeout=3):
+                      break
+              except OSError:
+                  if time.monotonic() >= deadline:
+                      raise
+                  time.sleep(2)
+          PY
+          python docker/smoke.py ws://127.0.0.1:8765

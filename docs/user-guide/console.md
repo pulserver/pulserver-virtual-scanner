@@ -39,6 +39,28 @@ docker run --rm -p 127.0.0.1:8765:8765 \
 
 Plugin updates take effect on the next call. Symbolic links must resolve inside the container.
 
+## External reconstruction with Gadgetron
+
+The Docker Compose example in `docker/compose.yaml` runs the virtual scanner, Pulserver's reconstruction proxy and Gadgetron's Cartesian reconstruction server. The console writes its design into a volume shared with the proxy. The proxy enriches the MRD acquisitions from the design, forwards them to Gadgetron using `default.xml` and converts the returned images to DICOM for MaRGE. No local reconstruction plugin is used by this console.
+
+From the virtual scanner repository root:
+
+```bash
+mkdir -p docker/plugins
+docker compose -f docker/compose.yaml up --build -d
+```
+
+The `docker/plugins` directory may be empty: the shipped sequence plugins are still available. To use another directory of sequence plugins or scanner limits, set `PULSERVER_PLUGINS` or `PULSERVER_LIMITS` to an absolute directory path before starting Compose. The latter must contain `limits.txt`.
+
+The console is available on `ws://127.0.0.1:8765`, and the proxy and Gadgetron ports are internal to the Compose network. Start an exam on the vial phantom and select a Cartesian GRE acquisition to exercise Gadgetron's default pipeline. In the installed scanner's Python environment, the same smoke client used for the console image can check that images return:
+
+```bash
+python docker/smoke.py ws://127.0.0.1:8765
+docker compose -f docker/compose.yaml down
+```
+
+The named design volume persists when the services stop. The example pins the upstream CPU Gadgetron image by digest for repeatable experiments. It is an alternative reconstruction workflow, not a claim that Gadgetron supports every shipped sequence or reconstruction plugin.
+
 ## Connect MaRGE
 
 Open [MaRGE with the local console address](https://pulserver.github.io/MaRGE/?console=ws://127.0.0.1:8765). For a local MaRGE build, set `MARGE_PULSERVER` to `ws://127.0.0.1:8765`. The available protocols, subjects and coil configurations depend on the running console.
