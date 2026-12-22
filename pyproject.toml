@@ -21,7 +21,7 @@ dependencies = [
   "pulserver==0.4.82",
   "blochsim==0.0.37",
   "bartorch==0.0.63",
-  "pypulseqpp==0.0.110",
+  "pypulseqpp==0.0.111",
   "numpy>=2.2.6",
   "scipy",
   "torch>=2.4",
