@@ -818,16 +818,7 @@
             <span class="n">right</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_spanning</span><span class="p">(</span><span class="n">signals</span><span class="p">,</span> <span class="n">carried</span><span class="p">,</span> <span class="n">width</span><span class="p">)</span>
             <span class="n">coefficients</span> <span class="o">=</span> <span class="n">signals</span> <span class="o">@</span> <span class="n">right</span><span class="o">.</span><span class="n">mH</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">generator</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">Generator</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">device</span><span class="p">)</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-            <span class="n">order</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="n">torch</span><span class="o">.</span><span class="n">multinomial</span><span class="p">(</span>
-                    <span class="n">carried</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">sketched</span><span class="p">,</span> <span class="n">replacement</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">generator</span><span class="o">=</span><span class="n">generator</span>
-                <span class="p">)</span>
-                <span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">carried</span><span class="p">))</span> <span class="o">&gt;=</span> <span class="n">sketched</span>
-                <span class="k">else</span> <span class="n">torch</span><span class="o">.</span><span class="n">randperm</span><span class="p">(</span>
-                    <span class="n">atoms</span><span class="o">.</span><span class="n">numel</span><span class="p">(),</span> <span class="n">device</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">device</span><span class="p">,</span> <span class="n">generator</span><span class="o">=</span><span class="n">generator</span>
-                <span class="p">)[:</span><span class="n">sketched</span><span class="p">]</span>
-            <span class="p">)</span>
+            <span class="n">order</span> <span class="o">=</span> <span class="n">_sample_atoms</span><span class="p">(</span><span class="n">carried</span><span class="p">,</span> <span class="n">sketched</span><span class="p">,</span> <span class="n">step</span><span class="p">)</span>
             <span class="n">sample</span> <span class="o">=</span> <span class="n">atoms</span><span class="p">[</span><span class="n">order</span><span class="p">]</span>
             <span class="n">right</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_spanning</span><span class="p">(</span><span class="n">simulated</span><span class="p">(</span><span class="n">sample</span><span class="p">),</span> <span class="n">carried</span><span class="p">[</span><span class="n">order</span><span class="p">],</span> <span class="n">width</span><span class="p">)</span>
             <span class="n">coefficients</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span>
@@ -2139,6 +2130,30 @@
     <span class="k">if</span> <span class="n">periods</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
         <span class="n">step</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">step</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="n">_BINS_PER_PERIOD</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">periods</span><span class="o">.</span><span class="n">min</span><span class="p">())))</span>
     <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">step</span><span class="p">,</span> <span class="n">_FINEST_BIN</span><span class="p">,</span> <span class="n">_COARSEST_BIN</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_sample_atoms</span><span class="p">(</span><span class="n">carried</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">sketched</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">batch</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Choose a bounded temporal training set without dropping atoms that fit.</span>
+
+<span class="sd">    A station with many RF-profile groups can reduce the nominal sketch to</span>
+<span class="sd">    one atom even though the simulation budget fits many atoms. In that case</span>
+<span class="sd">    use the available batch capacity, including every contributing atom</span>
+<span class="sd">    when possible. At grid knots the other interpolation atoms carry zero</span>
+<span class="sd">    magnetization; do not let them displace a contributing atom.</span>
+<span class="sd">    """</span>
+    <span class="n">active</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">nonzero</span><span class="p">(</span><span class="n">carried</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">active</span><span class="o">.</span><span class="n">numel</span><span class="p">():</span>
+        <span class="n">limit</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">sketched</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">batch</span><span class="p">,</span> <span class="n">active</span><span class="o">.</span><span class="n">numel</span><span class="p">()))</span>
+        <span class="k">if</span> <span class="n">active</span><span class="o">.</span><span class="n">numel</span><span class="p">()</span> <span class="o">&lt;=</span> <span class="n">limit</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">active</span>
+        <span class="n">generator</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">Generator</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="n">carried</span><span class="o">.</span><span class="n">device</span><span class="p">)</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">multinomial</span><span class="p">(</span>
+            <span class="n">carried</span><span class="o">.</span><span class="n">square</span><span class="p">(),</span> <span class="n">limit</span><span class="p">,</span> <span class="n">replacement</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">generator</span><span class="o">=</span><span class="n">generator</span>
+        <span class="p">)</span>
+    <span class="n">generator</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">Generator</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="n">carried</span><span class="o">.</span><span class="n">device</span><span class="p">)</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">randperm</span><span class="p">(</span><span class="n">carried</span><span class="o">.</span><span class="n">numel</span><span class="p">(),</span> <span class="n">device</span><span class="o">=</span><span class="n">carried</span><span class="o">.</span><span class="n">device</span><span class="p">,</span> <span class="n">generator</span><span class="o">=</span><span class="n">generator</span><span class="p">)[</span>
+        <span class="p">:</span><span class="n">sketched</span>
+    <span class="p">]</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_Atoms</span><span class="p">:</span>
