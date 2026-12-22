@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../_static/documentation_options.js?v=84270531"></script>
+    <script src="../_static/documentation_options.js?v=3fdb872c"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.20.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://pulserver.github.io/pulserver-virtual-scanner/versions.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'v0.0.2';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'v0.0.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
     <link rel="prev" title="Command-line scans" href="virtual-scanner.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="v0.0.2" />
+  <meta name="docsearch:version" content="v0.0.3" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -194,6 +194,7 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../examples/index.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../examples/marge.html">Interactive scanning with MaRGE</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../examples/raw-data.html">Simulate and save raw data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/record-series.html">Record a reconstruction-ready series</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../examples/first-scan.html">From protocol to reconstructed image</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../examples/coil-fields.html">Inspect the receive coil sensitivities</a></li>
 </ul>
@@ -442,6 +443,7 @@
                 <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-locally">Run locally</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-in-docker">Run in Docker</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#external-reconstruction-with-gadgetron">External reconstruction with Gadgetron</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#connect-marge">Connect MaRGE</a></li>
 </ul>
             </nav>
@@ -485,6 +487,22 @@ docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </
 </pre></div>
 </div>
 <p>Plugin updates take effect on the next call. Symbolic links must resolve inside the container.</p>
+</section>
+<section id="external-reconstruction-with-gadgetron">
+<h2>External reconstruction with Gadgetron<a class="headerlink" href="#external-reconstruction-with-gadgetron" title="Link to this heading">#</a></h2>
+<p>The Docker Compose example in <code class="docutils literal notranslate"><span class="pre">docker/compose.yaml</span></code> runs the virtual scanner, Pulserver’s reconstruction proxy and Gadgetron’s Cartesian reconstruction server. The console writes its design into a volume shared with the proxy. The proxy enriches the MRD acquisitions from the design, forwards them to Gadgetron using <code class="docutils literal notranslate"><span class="pre">default.xml</span></code> and converts the returned images to DICOM for MaRGE. No local reconstruction plugin is used by this console.</p>
+<p>From the virtual scanner repository root:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>docker/plugins
+docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>docker/compose.yaml<span class="w"> </span>up<span class="w"> </span>--build<span class="w"> </span>-d
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">docker/plugins</span></code> directory may be empty: the shipped sequence plugins are still available. To use another directory of sequence plugins or scanner limits, set <code class="docutils literal notranslate"><span class="pre">PULSERVER_PLUGINS</span></code> or <code class="docutils literal notranslate"><span class="pre">PULSERVER_LIMITS</span></code> to an absolute directory path before starting Compose. The latter must contain <code class="docutils literal notranslate"><span class="pre">limits.txt</span></code>.</p>
+<p>The console is available on <code class="docutils literal notranslate"><span class="pre">ws://127.0.0.1:8765</span></code>, and the proxy and Gadgetron ports are internal to the Compose network. Start an exam on the vial phantom and select a Cartesian GRE acquisition to exercise Gadgetron’s default pipeline. In the installed scanner’s Python environment, the same smoke client used for the console image can check that images return:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>docker/smoke.py<span class="w"> </span>ws://127.0.0.1:8765
+docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>docker/compose.yaml<span class="w"> </span>down
+</pre></div>
+</div>
+<p>The named design volume persists when the services stop. The example pins the upstream CPU Gadgetron image by digest for repeatable experiments. It is an alternative reconstruction workflow, not a claim that Gadgetron supports every shipped sequence or reconstruction plugin.</p>
 </section>
 <section id="connect-marge">
 <h2>Connect MaRGE<a class="headerlink" href="#connect-marge" title="Link to this heading">#</a></h2>
@@ -543,6 +561,7 @@ docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-locally">Run locally</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-in-docker">Run in Docker</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#external-reconstruction-with-gadgetron">External reconstruction with Gadgetron</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#connect-marge">Connect MaRGE</a></li>
 </ul>
   </nav></div>

@@ -1,0 +1,1383 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Phantoms and coils &#8212; Pulserver Virtual Scanner</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/pulserver.css?v=15f621aa" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=3fdb872c"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/phantoms';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.20.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://pulserver.github.io/pulserver-virtual-scanner/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'v0.0.3';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://pulserver.github.io/pulserver-virtual-scanner/stable/api/phantoms.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Physical effects" href="effects.html" />
+    <link rel="prev" title="Acquisition and raw data" href="acquisition.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="v0.0.3" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Pulserver Virtual Scanner</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    Pulserver Virtual Scanner
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../user-guide/index.html">User guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/install.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/virtual-scanner.html">Command-line scans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/console.html">Interactive console</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/phantoms.html">Phantoms and coils</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../examples/index.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../examples/marge.html">Interactive scanning with MaRGE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/raw-data.html">Simulate and save raw data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/record-series.html">Record a reconstruction-ready series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/first-scan.html">From protocol to reconstructed image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/coil-fields.html">Inspect the receive coil sensitivities</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../explanations/index.html">Explanations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../explanations/workflow.html">Virtual acquisition workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanations/virtual-scanner.html">Fourier signal model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">API reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="virtual.html">Console</a></li>
+<li class="toctree-l2"><a class="reference internal" href="acquisition.html">Acquisition and raw data</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Phantoms and coils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="effects.html">Physical effects</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../technical-reference/index.html">Technical reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../technical-reference/virtual-scanner.html">Acquisition and signal conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../technical-reference/fourier-engine.html">Fourier engine implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../technical-reference/coil-fields.html">Coil models and field maps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../technical-reference/console-protocol.html">Console protocol</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../technical-reference/scan-clock.html">Scan clock and gradient sound</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../technical-reference/exported-sequence.html">Export of played sequences</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../developer-guide/index.html">Developer guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/development.html">Development and validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/regression-tests.html">Regression coverage</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/pulserver/pulserver-virtual-scanner" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/pulserver/pulserver-virtual-scanner/edit/main/docs/api/phantoms.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/pulserver/pulserver-virtual-scanner/issues/new?title=Issue%20on%20page%20%2Fapi/phantoms.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/api/phantoms.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Phantoms and coils</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analytic-phantoms">Analytic phantoms</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.Ellipse"><code class="docutils literal notranslate"><span class="pre">Ellipse</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.Ellipse.spectrum"><code class="docutils literal notranslate"><span class="pre">Ellipse.spectrum()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.Phantom"><code class="docutils literal notranslate"><span class="pre">Phantom</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.Phantom.ellipses"><code class="docutils literal notranslate"><span class="pre">Phantom.ellipses</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.Phantom.coils"><code class="docutils literal notranslate"><span class="pre">Phantom.coils</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.Phantom.shifts_ppm"><code class="docutils literal notranslate"><span class="pre">Phantom.shifts_ppm</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.Phantom.tissue"><code class="docutils literal notranslate"><span class="pre">Phantom.tissue()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.Phantom.kspace"><code class="docutils literal notranslate"><span class="pre">Phantom.kspace()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.Phantom.proton_density"><code class="docutils literal notranslate"><span class="pre">Phantom.proton_density()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#anatomical-phantom">Anatomical phantom</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.BrainWeb"><code class="docutils literal notranslate"><span class="pre">BrainWeb</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.BrainWeb.fractions"><code class="docutils literal notranslate"><span class="pre">BrainWeb.fractions</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.BrainWeb.field_ppm"><code class="docutils literal notranslate"><span class="pre">BrainWeb.field_ppm</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.BrainWeb.coils"><code class="docutils literal notranslate"><span class="pre">BrainWeb.coils</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.BrainWeb.FAT_PEAKS"><code class="docutils literal notranslate"><span class="pre">BrainWeb.FAT_PEAKS</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.BrainWeb.DIFFUSION"><code class="docutils literal notranslate"><span class="pre">BrainWeb.DIFFUSION</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.BrainWeb.relaxation"><code class="docutils literal notranslate"><span class="pre">BrainWeb.relaxation()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.BrainWeb.proton_density"><code class="docutils literal notranslate"><span class="pre">BrainWeb.proton_density()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.BrainWeb.tissue"><code class="docutils literal notranslate"><span class="pre">BrainWeb.tissue()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.localizer"><code class="docutils literal notranslate"><span class="pre">localizer()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#coil-configurations">Coil configurations</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.Coil"><code class="docutils literal notranslate"><span class="pre">Coil</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.Coil.transmit_channels"><code class="docutils literal notranslate"><span class="pre">Coil.transmit_channels</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.Coil.receive_channels"><code class="docutils literal notranslate"><span class="pre">Coil.receive_channels</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.Coil.default_shim"><code class="docutils literal notranslate"><span class="pre">Coil.default_shim</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.Coil.transmit"><code class="docutils literal notranslate"><span class="pre">Coil.transmit()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.Coil.receive"><code class="docutils literal notranslate"><span class="pre">Coil.receive()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.Coil.limits"><code class="docutils literal notranslate"><span class="pre">Coil.limits()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.COILS"><code class="docutils literal notranslate"><span class="pre">COILS</span></code></a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="phantoms-and-coils">
+<h1>Phantoms and coils<a class="headerlink" href="#phantoms-and-coils" title="Link to this heading">#</a></h1>
+<p>Tissue positions are expressed in metres along the physical scanner axes. Tissue properties describe relaxation in seconds, frequency offsets in Hz and chemical shifts in ppm relative to water.</p>
+<section id="analytic-phantoms">
+<h2>Analytic phantoms<a class="headerlink" href="#analytic-phantoms" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="pulserver_virtual_scanner.Ellipse">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pulserver_virtual_scanner.</span></span><span class="sig-name descname"><span class="pre">Ellipse</span></span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_phantom.html#Ellipse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.Ellipse" title="Link to this definition">#</a></dt>
+<dd><p>An ellipse of uniform magnetization in a plane of constant z.</p>
+<p>Positions and lengths are in metres in the phantom’s coordinate frame.
+The orientation angle is measured from x towards y in radians. For an
+infinitely thin ellipse, its z position contributes only a phase factor
+to the signal. Chemical shifts are relative to water (e.g. -3.45 ppm
+for the main fat resonance). Relaxation times <code class="docutils literal notranslate"><span class="pre">t1</span></code>, <code class="docutils literal notranslate"><span class="pre">t2</span></code> and
+<code class="docutils literal notranslate"><span class="pre">t2_prime</span></code> (s) apply only in <a class="reference internal" href="#pulserver_virtual_scanner.Phantom.tissue" title="pulserver_virtual_scanner.Phantom.tissue"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Phantom.tissue()</span></code></a>. The isotropic
+diffusion coefficient is in m²/s.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>centre</strong> (<em>tuple</em><em>[</em><em>float</em><em>, </em><em>float</em><em>, </em><em>float</em><em>]</em>) – Centre in metres; its z coordinate specifies the plane.</p></li>
+<li><p><strong>semi_axes</strong> (<em>tuple</em><em>[</em><em>float</em><em>, </em><em>float</em><em>]</em>) – Semi-axes, in m.</p></li>
+<li><p><strong>angle</strong> (<em>float</em><em>, </em><em>default=0.0</em>) – Rotation of the first semi-axis from x towards y, in rad.</p></li>
+<li><p><strong>intensity</strong> (<em>complex</em><em>, </em><em>default=1.0</em>) – Magnetization per unit area; must be real for tissue sampling.</p></li>
+<li><p><strong>shift_ppm</strong> (<em>float</em><em>, </em><em>default=0.0</em>) – Chemical shift from water, in ppm.</p></li>
+<li><p><strong>t1</strong> (<em>float</em><em>, </em><em>default=inf</em>) – Relaxation times, in s.</p></li>
+<li><p><strong>t2</strong> (<em>float</em><em>, </em><em>default=inf</em>) – Relaxation times, in s.</p></li>
+<li><p><strong>t2_prime</strong> (<em>float</em><em>, </em><em>default=inf</em>) – Relaxation times, in s.</p></li>
+<li><p><strong>diffusion</strong> (<em>float</em><em>, </em><em>default=0.0</em>) – Isotropic diffusion coefficient, in m²/s.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>A fat-like ellipse of 8 cm by 6 cm semi-axes:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pulserver_virtual_scanner</span><span class="w"> </span><span class="kn">import</span> <span class="n">Ellipse</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ellipse</span> <span class="o">=</span> <span class="n">Ellipse</span><span class="p">((</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.08</span><span class="p">,</span> <span class="mf">0.06</span><span class="p">),</span> <span class="n">shift_ppm</span><span class="o">=-</span><span class="mf">3.45</span><span class="p">,</span> <span class="n">t1</span><span class="o">=</span><span class="mf">0.35</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ellipse</span><span class="o">.</span><span class="n">semi_axes</span>
+<span class="go">(0.08, 0.06)</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="pulserver_virtual_scanner.Ellipse.spectrum">
+<span class="sig-name descname"><span class="pre">spectrum</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_phantom.html#Ellipse.spectrum"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.Ellipse.spectrum" title="Link to this definition">#</a></dt>
+<dd><p>Return the Fourier transform of the magnetization at <code class="docutils literal notranslate"><span class="pre">(3,</span> <span class="pre">n)</span></code> k-space locations in 1/m.</p>
+<p>The Fourier kernel is <code class="docutils literal notranslate"><span class="pre">exp(-2</span> <span class="pre">pi</span> <span class="pre">i</span> <span class="pre">k.r)</span></code>, with both k and r in
+the phantom’s coordinate frame.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>k</strong> (<em>np.ndarray</em>) – <code class="docutils literal notranslate"><span class="pre">(3,</span> <span class="pre">n)</span></code> k-space locations, in 1/m.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(n,)</span></code> complex spectrum.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>At the k-space origin the spectrum is the ellipse’s area times its
+intensity:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pulserver_virtual_scanner</span><span class="w"> </span><span class="kn">import</span> <span class="n">Ellipse</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ellipse</span> <span class="o">=</span> <span class="n">Ellipse</span><span class="p">((</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.08</span><span class="p">,</span> <span class="mf">0.06</span><span class="p">),</span> <span class="n">intensity</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">ellipse</span><span class="o">.</span><span class="n">spectrum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">)))[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="mf">0.08</span> <span class="o">*</span> <span class="mf">0.06</span><span class="p">))</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pulserver_virtual_scanner.Phantom">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pulserver_virtual_scanner.</span></span><span class="sig-name descname"><span class="pre">Phantom</span></span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_phantom.html#Phantom"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.Phantom" title="Link to this definition">#</a></dt>
+<dd><p>Analytic phantom with superimposed ellipses and one or more receive coils.</p>
+<p>Ellipse positions and coil sensitivities are expressed in the phantom
+frame. The transformation to the physical frame is
+<code class="docutils literal notranslate"><span class="pre">rotation</span> <span class="pre">&#64;</span> <span class="pre">r</span> <span class="pre">+</span> <span class="pre">position</span></code>. Coil placement follows this initial
+transformation; coils remain fixed in the physical frame during motion
+specified by <a class="reference internal" href="effects.html#pulserver_virtual_scanner.RigidMotion" title="pulserver_virtual_scanner.RigidMotion"><code class="xref py py-class docutils literal notranslate"><span class="pre">RigidMotion</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ellipses</strong> (<em>Sequence</em><em>[</em><a class="reference internal" href="#pulserver_virtual_scanner.Ellipse" title="pulserver_virtual_scanner.Ellipse"><em>Ellipse</em></a><em>]</em>) – Ellipses defining the phantom.</p></li>
+<li><p><strong>coils</strong> (<em>int</em><em>, </em><em>default=1</em>) – Receive channels.</p></li>
+<li><p><strong>period</strong> (<em>float</em><em>, </em><em>default=0.5</em>) – Spatial period of the sensitivities, in metres.</p></li>
+<li><p><strong>depth</strong> (<em>float</em><em>, </em><em>default=0.5</em>) – Modulation depth of the coil sensitivities.</p></li>
+<li><p><strong>rotation</strong> (<em>np.ndarray</em><em>, </em><em>default=None</em>) – <code class="docutils literal notranslate"><span class="pre">(3,</span> <span class="pre">3)</span></code> orthonormal matrix from phantom to physical axes, including
+reflections; defaults to the identity.</p></li>
+<li><p><strong>position</strong> (<em>Sequence</em><em>[</em><em>float</em><em>]</em><em>, </em><em>default=</em><em>(</em><em>0.0</em><em>, </em><em>0.0</em><em>, </em><em>0.0</em><em>)</em>) – Physical location of the phantom’s origin, in metres.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pulserver_virtual_scanner.Phantom.ellipses">
+<span class="sig-name descname"><span class="pre">ellipses</span></span><a class="headerlink" href="#pulserver_virtual_scanner.Phantom.ellipses" title="Link to this definition">#</a></dt>
+<dd><p>Ellipses defining the analytic subject.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple of <a class="reference internal" href="#pulserver_virtual_scanner.Ellipse" title="pulserver_virtual_scanner.Ellipse">Ellipse</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pulserver_virtual_scanner.Phantom.coils">
+<span class="sig-name descname"><span class="pre">coils</span></span><a class="headerlink" href="#pulserver_virtual_scanner.Phantom.coils" title="Link to this definition">#</a></dt>
+<dd><p>Number of analytic receive channels.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pulserver_virtual_scanner.Phantom.shifts_ppm">
+<span class="sig-name descname"><span class="pre">shifts_ppm</span></span><a class="headerlink" href="#pulserver_virtual_scanner.Phantom.shifts_ppm" title="Link to this definition">#</a></dt>
+<dd><p>Distinct chemical shifts of the constituent ellipses, in ascending
+order, relative to water.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple of float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">coils</span></code> is below one.</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<ul class="simple">
+<li><p>For multiple receive channels, coil c has sensitivity
+<code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">+</span> <span class="pre">depth</span> <span class="pre">cos(2</span> <span class="pre">pi</span> <span class="pre">q_c.r)</span></code>. The spatial-frequency vector <code class="docutils literal notranslate"><span class="pre">q_c</span></code>
+has magnitude <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">period</span></code> (1/m) and orientation
+<code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">pi</span> <span class="pre">c</span> <span class="pre">/</span> <span class="pre">coils</span></code> from x towards y (rad). Each coil’s k-space signal
+is the sum of the unmodulated object spectrum and weighted copies
+shifted by <code class="docutils literal notranslate"><span class="pre">+q_c</span></code> and <code class="docutils literal notranslate"><span class="pre">-q_c</span></code>.</p></li>
+</ul>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pulserver_virtual_scanner</span><span class="w"> </span><span class="kn">import</span> <span class="n">Ellipse</span><span class="p">,</span> <span class="n">Phantom</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">Phantom</span><span class="p">([</span><span class="n">Ellipse</span><span class="p">((</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.08</span><span class="p">,</span> <span class="mf">0.06</span><span class="p">))],</span> <span class="n">coils</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="o">.</span><span class="n">coils</span><span class="p">,</span> <span class="n">head</span><span class="o">.</span><span class="n">shifts_ppm</span>
+<span class="go">(2, (0.0,))</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="pulserver_virtual_scanner.Phantom.tissue">
+<span class="sig-name descname"><span class="pre">tissue</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_phantom.html#Phantom.tissue"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.Phantom.tissue" title="Link to this definition">#</a></dt>
+<dd><p>Return the phantom sampled for the Fourier engine.</p>
+<p>Each point represents a square of side <code class="docutils literal notranslate"><span class="pre">spacing</span></code> in the
+ellipse’s plane. An optional region mask selects points using
+their <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">3)</span></code> physical positions (m) and frequencies (Hz).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>spacing</strong> (<em>float</em>) – Grid spacing, in m.</p></li>
+<li><p><strong>field_t</strong> (<em>float</em><em>, </em><em>default=None</em>) – Field strength (T) for conversion of chemical shifts to Hz;
+required for nonzero chemical shifts.</p></li>
+<li><p><strong>off_resonance_hz</strong> (<em>float</em><em>, </em><em>default=0.0</em>) – Frequency offset added to every point, in Hz.</p></li>
+<li><p><strong>region</strong> (<em>Callable</em><em>[</em><em>[</em><em>np.ndarray</em><em>, </em><em>np.ndarray</em><em>]</em><em>, </em><em>np.ndarray</em><em>]</em><em>, </em><em>default=None</em>) – <code class="docutils literal notranslate"><span class="pre">region(positions,</span> <span class="pre">frequency_hz)</span></code> returning an <code class="docutils literal notranslate"><span class="pre">(n,)</span></code> boolean
+mask of the points to keep.</p></li>
+<li><p><strong>coil</strong> (<a class="reference internal" href="#pulserver_virtual_scanner.Coil" title="pulserver_virtual_scanner.Coil"><em>Coil</em></a><em>, </em><em>default=None</em>) – RF transmit/receive coil model overriding the phantom’s own
+sensitivities.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>One entry per grid point inside an ellipse.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">Tissue</span></code></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If an ellipse has non-real intensity, a nonzero chemical shift
+    is specified without <code class="docutils literal notranslate"><span class="pre">field_t</span></code>, or a separate <code class="docutils literal notranslate"><span class="pre">coil</span></code> is given
+    for a phantom with multiple receive channels.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pulserver_virtual_scanner</span><span class="w"> </span><span class="kn">import</span> <span class="n">Ellipse</span><span class="p">,</span> <span class="n">Phantom</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">Phantom</span><span class="p">([</span><span class="n">Ellipse</span><span class="p">((</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.08</span><span class="p">,</span> <span class="mf">0.06</span><span class="p">),</span> <span class="n">t1</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">t2</span><span class="o">=</span><span class="mf">0.08</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tissue</span> <span class="o">=</span> <span class="n">head</span><span class="o">.</span><span class="n">tissue</span><span class="p">(</span><span class="mf">8e-3</span><span class="p">,</span> <span class="n">field_t</span><span class="o">=</span><span class="mf">3.0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tissue</span><span class="o">.</span><span class="n">positions</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">tissue</span><span class="o">.</span><span class="n">coils</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">tissue</span><span class="o">.</span><span class="n">t1</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="go">(3, 1, 0.8)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pulserver_virtual_scanner.Phantom.kspace">
+<span class="sig-name descname"><span class="pre">kspace</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_phantom.html#Phantom.kspace"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.Phantom.kspace" title="Link to this definition">#</a></dt>
+<dd><p>Return the <code class="docutils literal notranslate"><span class="pre">(coils,</span> <span class="pre">n)</span></code> signal at <code class="docutils literal notranslate"><span class="pre">(3,</span> <span class="pre">n)</span></code> physical k-space locations in 1/m.</p>
+<p>A specified chemical shift restricts the signal to the corresponding ellipses.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>k</strong> (<em>np.ndarray</em>) – <code class="docutils literal notranslate"><span class="pre">(3,</span> <span class="pre">n)</span></code> k-space locations along the physical axes, in 1/m.</p></li>
+<li><p><strong>shift_ppm</strong> (<em>float</em><em>, </em><em>default=None</em>) – Chemical shift (ppm) of the included ellipses; <code class="docutils literal notranslate"><span class="pre">None</span></code> includes
+all ellipses.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(coils,</span> <span class="pre">n)</span></code> complex signal.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pulserver_virtual_scanner</span><span class="w"> </span><span class="kn">import</span> <span class="n">Ellipse</span><span class="p">,</span> <span class="n">Phantom</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">Phantom</span><span class="p">([</span><span class="n">Ellipse</span><span class="p">((</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.08</span><span class="p">,</span> <span class="mf">0.06</span><span class="p">))],</span> <span class="n">coils</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="o">.</span><span class="n">kspace</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)))</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(2, 4)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pulserver_virtual_scanner.Phantom.proton_density">
+<span class="sig-name descname"><span class="pre">proton_density</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_phantom.html#Phantom.proton_density"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.Phantom.proton_density" title="Link to this definition">#</a></dt>
+<dd><p>Return the slab proton-density magnitude at <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">3)</span></code> physical positions in metres.</p>
+<p>Each ellipse is represented by a disc of width <code class="docutils literal notranslate"><span class="pre">thickness</span></code>
+centred on its plane. Oblique slabs intersect these discs.
+The intensities of overlapping ellipses are summed before the
+magnitude is calculated.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>points</strong> (<em>np.ndarray</em>) – <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">3)</span></code> physical points, in m.</p></li>
+<li><p><strong>normal</strong> (<em>np.ndarray</em>) – Slab normal, unused by this disc model.</p></li>
+<li><p><strong>thickness</strong> (<em>float</em>) – Slab thickness, in m.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(n,)</span></code> density.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pulserver_virtual_scanner</span><span class="w"> </span><span class="kn">import</span> <span class="n">Ellipse</span><span class="p">,</span> <span class="n">Phantom</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">Phantom</span><span class="p">([</span><span class="n">Ellipse</span><span class="p">((</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.08</span><span class="p">,</span> <span class="mf">0.06</span><span class="p">))])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">points</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="o">.</span><span class="n">proton_density</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">normal</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]),</span> <span class="n">thickness</span><span class="o">=</span><span class="mf">5e-3</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="go">[1.0, 0.0]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="anatomical-phantom">
+<h2>Anatomical phantom<a class="headerlink" href="#anatomical-phantom" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="pulserver_virtual_scanner.BrainWeb">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pulserver_virtual_scanner.</span></span><span class="sig-name descname"><span class="pre">BrainWeb</span></span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_brainweb.html#BrainWeb"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.BrainWeb" title="Link to this definition">#</a></dt>
+<dd><p>BrainWeb normal-brain phantom with one or more receive coils.</p>
+<p>The BrainWeb fuzzy model specifies tissue volume fractions in 1 mm
+isotropic voxels. Head-first supine placement aligns the MNI origin
+(anterior commissure) with scanner isocentre, with physical x, y and z
+pointing to the subject’s left, posterior and superior, respectively.
+The receive sensitivities are defined as in
+<a class="reference internal" href="#pulserver_virtual_scanner.Phantom" title="pulserver_virtual_scanner.Phantom"><code class="xref py py-class docutils literal notranslate"><span class="pre">Phantom</span></code></a> and remain fixed in the physical frame
+during <a class="reference internal" href="effects.html#pulserver_virtual_scanner.RigidMotion" title="pulserver_virtual_scanner.RigidMotion"><code class="xref py py-class docutils literal notranslate"><span class="pre">RigidMotion</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>coils</strong> (<em>int</em><em>, </em><em>default=1</em>) – Receive channels.</p></li>
+<li><p><strong>period</strong> (<em>float</em><em>, </em><em>default=0.5</em>) – Spatial period of the sensitivities, in metres.</p></li>
+<li><p><strong>depth</strong> (<em>float</em><em>, </em><em>default=0.5</em>) – Modulation depth of the coil sensitivities.</p></li>
+<li><p><strong>directory</strong> (<em>Path</em><em> | </em><em>str</em><em>, </em><em>default=None</em>) – brainweb-dl cache directory; defaults to <code class="docutils literal notranslate"><span class="pre">BRAINWEB_DIR</span></code> if set,
+otherwise <code class="docutils literal notranslate"><span class="pre">~/.cache/brainweb</span></code>.</p></li>
+<li><p><strong>susceptibility</strong> (<em>bool</em><em>, </em><em>default=True</em>) – Include susceptibility-induced off-resonance.</p></li>
+<li><p><strong>t2_prime</strong> (<em>Mapping</em><em>[</em><em>str</em><em>, </em><em>float</em><em>]</em><em>, </em><em>default=None</em>) – T2’ overrides by tissue class (s), independent of field strength;
+replace values calculated by <a class="reference internal" href="#pulserver_virtual_scanner.BrainWeb.relaxation" title="pulserver_virtual_scanner.BrainWeb.relaxation"><code class="xref py py-meth docutils literal notranslate"><span class="pre">relaxation()</span></code></a>.</p></li>
+<li><p><strong>diffusion</strong> (<em>Mapping</em><em>[</em><em>str</em><em>, </em><em>float</em><em>]</em><em>, </em><em>default=None</em>) – Isotropic diffusion coefficients by tissue class (m²/s); see the preset
+<a class="reference internal" href="#pulserver_virtual_scanner.BrainWeb.DIFFUSION" title="pulserver_virtual_scanner.BrainWeb.DIFFUSION"><code class="xref py py-attr docutils literal notranslate"><span class="pre">DIFFUSION</span></code></a>. Unspecified classes have zero diffusion.</p></li>
+<li><p><strong>fat_peaks</strong> (<em>Sequence</em><em>[</em><em>tuple</em><em>[</em><em>float</em><em>, </em><em>float</em><em>]</em><em>]</em><em>, </em><em>default=None</em>) – Fat spectrum as <code class="docutils literal notranslate"><span class="pre">(shift_ppm,</span> <span class="pre">fraction)</span></code> pairs relative to water;
+see <a class="reference internal" href="#pulserver_virtual_scanner.BrainWeb.FAT_PEAKS" title="pulserver_virtual_scanner.BrainWeb.FAT_PEAKS"><code class="xref py py-attr docutils literal notranslate"><span class="pre">FAT_PEAKS</span></code></a>. None: single pypulseqpp fat resonance.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pulserver_virtual_scanner.BrainWeb.fractions">
+<span class="sig-name descname"><span class="pre">fractions</span></span><a class="headerlink" href="#pulserver_virtual_scanner.BrainWeb.fractions" title="Link to this definition">#</a></dt>
+<dd><p>Tissue volume fractions with shape (z, y, x, tissue); downloaded on
+first access.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pulserver_virtual_scanner.BrainWeb.field_ppm">
+<span class="sig-name descname"><span class="pre">field_ppm</span></span><a class="headerlink" href="#pulserver_virtual_scanner.BrainWeb.field_ppm" title="Link to this definition">#</a></dt>
+<dd><p>Susceptibility-induced B0 field after first-order shimming, with shape
+(z, y, x), in ppm relative to B0.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pulserver_virtual_scanner.BrainWeb.coils">
+<span class="sig-name descname"><span class="pre">coils</span></span><a class="headerlink" href="#pulserver_virtual_scanner.BrainWeb.coils" title="Link to this definition">#</a></dt>
+<dd><p>Number of analytic receive channels.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">t2_prime</span></code> or <code class="docutils literal notranslate"><span class="pre">diffusion</span></code> specifies an unknown tissue class,
+    or the sum of the <code class="docutils literal notranslate"><span class="pre">fat_peaks</span></code> fractions is not positive.</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<ul class="simple">
+<li><p>The tissue model is Collins et al., IEEE Trans Med Imaging 17:463, 1998;
+brainweb-dl downloads it on first use into its cache.</p></li>
+<li><p><a class="reference internal" href="#pulserver_virtual_scanner.BrainWeb.relaxation" title="pulserver_virtual_scanner.BrainWeb.relaxation"><code class="xref py py-meth docutils literal notranslate"><span class="pre">relaxation()</span></code></a> determines T1, T2 and T2’ at the specified field
+strength using in vivo measurements at multiple field strengths where
+available. Other values and proton densities are obtained from
+BrainWeb’s MR simulator at 1.5 T
+(Kwan et al., IEEE Trans Med Imaging 18:1085, 1999).</p></li>
+<li><p>Fat precesses at pypulseqpp’s fat chemical shift or at the spectral
+peaks specified by <code class="docutils literal notranslate"><span class="pre">fat_peaks</span></code>. When susceptibility is enabled,
+<a class="reference internal" href="#pulserver_virtual_scanner.BrainWeb.field_ppm" title="pulserver_virtual_scanner.BrainWeb.field_ppm"><code class="xref py py-attr docutils literal notranslate"><span class="pre">field_ppm</span></code></a> provides additional voxel-dependent off-resonance.
+For a multi-peak spectrum, each peak contributes a separate entry;
+proton density is apportioned by the fractions normalized to sum to one.</p></li>
+</ul>
+<p class="rubric">Examples</p>
+<p>The model is downloaded on first use of <a class="reference internal" href="#pulserver_virtual_scanner.BrainWeb.fractions" title="pulserver_virtual_scanner.BrainWeb.fractions"><code class="xref py py-attr docutils literal notranslate"><span class="pre">fractions</span></code></a>, not on
+construction:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pulserver_virtual_scanner</span><span class="w"> </span><span class="kn">import</span> <span class="n">BrainWeb</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">brain</span> <span class="o">=</span> <span class="n">BrainWeb</span><span class="p">(</span><span class="n">coils</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">brain</span><span class="o">.</span><span class="n">coils</span><span class="p">,</span> <span class="n">brain</span><span class="o">.</span><span class="n">susceptibility</span>
+<span class="go">(2, True)</span>
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pulserver_virtual_scanner.BrainWeb.FAT_PEAKS">
+<span class="sig-name descname"><span class="pre">FAT_PEAKS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">((-3.8,</span> <span class="pre">0.087),</span> <span class="pre">(-3.4,</span> <span class="pre">0.693),</span> <span class="pre">(-2.6,</span> <span class="pre">0.128),</span> <span class="pre">(-1.94,</span> <span class="pre">0.004),</span> <span class="pre">(-0.39,</span> <span class="pre">0.039),</span> <span class="pre">(0.6,</span> <span class="pre">0.048))</span></span><a class="headerlink" href="#pulserver_virtual_scanner.BrainWeb.FAT_PEAKS" title="Link to this definition">#</a></dt>
+<dd><p>The six-peak spectrum of fat, <code class="docutils literal notranslate"><span class="pre">(shift_ppm,</span> <span class="pre">fraction)</span></code> relative to
+water: blochsim’s <code class="docutils literal notranslate"><span class="pre">middleton2009</span></code> entry of
+<code class="docutils literal notranslate"><span class="pre">blochsim.models.gradient_echo.FAT_SPECTRA</span></code>, the methyl,
+methylene, allylic, diallylic, glycerol and olefinic resonances. The
+olefinic peak lies on the water side, out of reach of a fat-saturation
+pulse centred on the methylene peak.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pulserver_virtual_scanner.BrainWeb.DIFFUSION">
+<span class="sig-name descname"><span class="pre">DIFFUSION</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">mappingproxy({'CSF':</span> <span class="pre">3e-09,</span> <span class="pre">'grey</span> <span class="pre">matter':</span> <span class="pre">8.9e-10,</span> <span class="pre">'white</span> <span class="pre">matter':</span> <span class="pre">7e-10,</span> <span class="pre">'glial</span> <span class="pre">matter':</span> <span class="pre">8.9e-10,</span> <span class="pre">'connective</span> <span class="pre">tissue':</span> <span class="pre">7e-10})</span></span><a class="headerlink" href="#pulserver_virtual_scanner.BrainWeb.DIFFUSION" title="Link to this definition">#</a></dt>
+<dd><p>Isotropic diffusion coefficients, in m²/s, of the tissue classes whose
+water diffusion is measured: the apparent diffusion coefficients of
+cortical grey matter and of white matter in adults (Helenius et al.,
+AJNR Am J Neuroradiol 23:194, 2002), which glial matter and connective
+tissue take as BrainWeb gives them those tissues’ relaxation, and that
+of free water at 37 degrees C for CSF (Holz et al., Phys Chem Chem Phys
+2:4740, 2000).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pulserver_virtual_scanner.BrainWeb.relaxation">
+<span class="sig-name descname"><span class="pre">relaxation</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_brainweb.html#BrainWeb.relaxation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.BrainWeb.relaxation" title="Link to this definition">#</a></dt>
+<dd><p>Return the T1, T2 and T2’, in s, of each tissue class at <code class="docutils literal notranslate"><span class="pre">field_t</span></code> T.</p>
+<p>Field-dependent in vivo measurements are used where available;
+other values are derived from BrainWeb’s parameters at 1.5 T.
+<code class="docutils literal notranslate"><span class="pre">t2_prime</span></code> overrides T2’ by tissue class. T2’ is infinite for
+classes without valid T2 and T2* parameters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>field_t</strong> (<em>float</em>) – Field, in T.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(T1,</span> <span class="pre">T2,</span> <span class="pre">T2')</span></code> in s, by tissue class.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[str, tuple[float, …]]</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">field_t</span></code> is not above zero.</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<ul class="simple">
+<li><p>T1 for white matter, grey matter, glial matter and connective
+tissue follows the fit of Rooney et al. (<code class="docutils literal notranslate"><span class="pre">T1_FITS</span></code>).
+CSF and skin use the field-independent value <code class="docutils literal notranslate"><span class="pre">CSF_T1</span></code>.
+For muscle and fat, BrainWeb’s value at 1.5 T is scaled by
+<code class="docutils literal notranslate"><span class="pre">(field_t</span> <span class="pre">/</span> <span class="pre">1.5)**b</span></code> (<code class="docutils literal notranslate"><span class="pre">T1_EXPONENTS</span></code>).</p></li>
+<li><p>T2 for brain tissues follows the measurements of Cox and Gowland
+(<code class="docutils literal notranslate"><span class="pre">T2_MEASURED</span></code>) and for CSF, those of Daoust et al.
+(<code class="docutils literal notranslate"><span class="pre">CSF_T2_MEASURED</span></code>). Values are linearly interpolated in field
+strength and clamped to the nearest measured endpoint outside
+the measured range. Other classes use BrainWeb’s values.</p></li>
+<li><p>For brain tissue classes, T2’ is computed as
+<code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">(1/T2*</span> <span class="pre">-</span> <span class="pre">1/T2)</span></code>, with T2* interpolated and clamped as
+for T2 using Peters et al.’s measurements (<code class="docutils literal notranslate"><span class="pre">T2_STAR_MEASURED</span></code>).
+The CSF model has no mesoscopic field inhomogeneity and uses
+infinite T2’. For other classes, T2’ derived from the BrainWeb
+values at 1.5 T is scaled by <code class="docutils literal notranslate"><span class="pre">1.5</span> <span class="pre">/</span> <span class="pre">field_t</span></code>, corresponding
+to R2’ proportional to field strength in the static-dephasing
+regime (Yablonskiy and Haacke, Magn Reson Med 32:749, 1994).</p></li>
+</ul>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pulserver_virtual_scanner</span><span class="w"> </span><span class="kn">import</span> <span class="n">BrainWeb</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">t1</span><span class="p">,</span> <span class="n">t2</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">BrainWeb</span><span class="p">()</span><span class="o">.</span><span class="n">relaxation</span><span class="p">(</span><span class="mf">3.0</span><span class="p">)[</span><span class="s2">"white matter"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">t1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">t2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="go">(0.89, 0.071)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pulserver_virtual_scanner.BrainWeb.proton_density">
+<span class="sig-name descname"><span class="pre">proton_density</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_brainweb.html#BrainWeb.proton_density"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.BrainWeb.proton_density" title="Link to this definition">#</a></dt>
+<dd><p>Return slab-averaged proton density at <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">3)</span></code> physical positions in metres.</p>
+<p>At each sample, tissue proton densities are weighted by their volume
+fractions in the nearest voxel. Samples at approximately 1 mm
+intervals along the slab normal are averaged across the thickness.
+Samples outside the model contribute zero.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>points</strong> (<em>np.ndarray</em>) – <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">3)</span></code> physical points, in m.</p></li>
+<li><p><strong>normal</strong> (<em>np.ndarray</em>) – <code class="docutils literal notranslate"><span class="pre">(3,)</span></code> slab normal.</p></li>
+<li><p><strong>thickness</strong> (<em>float</em>) – Slab thickness, in m.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(n,)</span></code> density.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>The model is downloaded on first use:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pulserver_virtual_scanner</span><span class="w"> </span><span class="kn">import</span> <span class="n">BrainWeb</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">points</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">BrainWeb</span><span class="p">()</span><span class="o">.</span><span class="n">proton_density</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">normal</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]),</span> <span class="n">thickness</span><span class="o">=</span><span class="mf">5e-3</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pulserver_virtual_scanner.BrainWeb.tissue">
+<span class="sig-name descname"><span class="pre">tissue</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_brainweb.html#BrainWeb.tissue"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.BrainWeb.tissue" title="Link to this definition">#</a></dt>
+<dd><p>Return brain tissue sampled on cubes of width <code class="docutils literal notranslate"><span class="pre">spacing</span></code> for the Fourier engine.</p>
+<p>Integer-millimetre spacing averages the original 1 mm voxels in cubes.
+A spacing of 1 mm divided by an integer (0.5 mm, 1/3 mm, …)
+subdivides each original voxel into cubes with unchanged tissue
+fractions. When susceptibility is enabled, <a class="reference internal" href="#pulserver_virtual_scanner.BrainWeb.field_ppm" title="pulserver_virtual_scanner.BrainWeb.field_ppm"><code class="xref py py-attr docutils literal notranslate"><span class="pre">field_ppm</span></code></a> is
+linearly interpolated at the cube centres (<code class="xref py py-func docutils literal notranslate"><span class="pre">bartorch.interpolate()</span></code>).
+This avoids periodic intensity modulation along the phase-encoding
+axis of distorted EPI due to artificial millimetre-scale field steps.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">spacing</span></code> is not an integer multiple or reciprocal-integer
+    fraction of 1 mm, <code class="docutils literal notranslate"><span class="pre">field_t</span></code> is unspecified, or a separate
+    <code class="docutils literal notranslate"><span class="pre">coil</span></code> is supplied for a phantom with multiple receive channels.</p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>spacing</strong> (<em>float</em><em>, </em><em>default=1e-3</em>) – Cube width, in m.</p></li>
+<li><p><strong>field_t</strong> (<em>float</em><em>, </em><em>default=None</em>) – Field, in T; required.</p></li>
+<li><p><strong>off_resonance_hz</strong> (<em>float</em><em>, </em><em>default=0.0</em>) – Frequency offset added to every entry, in Hz.</p></li>
+<li><p><strong>region</strong> (<em>Callable</em><em>[</em><em>[</em><em>np.ndarray</em><em>, </em><em>np.ndarray</em><em>]</em><em>, </em><em>np.ndarray</em><em>]</em><em>, </em><em>default=None</em>) – <code class="docutils literal notranslate"><span class="pre">region(positions,</span> <span class="pre">frequency_hz)</span></code> returning an <code class="docutils literal notranslate"><span class="pre">(n,)</span></code> boolean
+mask of the entries to keep.</p></li>
+<li><p><strong>coil</strong> (<a class="reference internal" href="#pulserver_virtual_scanner.Coil" title="pulserver_virtual_scanner.Coil"><em>Coil</em></a><em>, </em><em>default=None</em>) – RF transmit/receive coil model.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>One entry per tissue with nonzero proton density and volume fraction
+in each cube (one per spectral peak for multi-peak fat).</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">Tissue</span></code></p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>The model is downloaded on first use:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pulserver_virtual_scanner</span><span class="w"> </span><span class="kn">import</span> <span class="n">BrainWeb</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tissue</span> <span class="o">=</span> <span class="n">BrainWeb</span><span class="p">()</span><span class="o">.</span><span class="n">tissue</span><span class="p">(</span><span class="mf">4e-3</span><span class="p">,</span> <span class="n">field_t</span><span class="o">=</span><span class="mf">3.0</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pulserver_virtual_scanner.localizer">
+<span class="sig-prename descclassname"><span class="pre">pulserver_virtual_scanner.</span></span><span class="sig-name descname"><span class="pre">localizer</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_localizer.html#localizer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.localizer" title="Link to this definition">#</a></dt>
+<dd><p>Return the axial, coronal and sagittal images of a phantom’s proton density, as DICOM.</p>
+<p>Each image samples phantom proton density across a slab of width <code class="docutils literal notranslate"><span class="pre">thickness</span></code> through
+<code class="docutils literal notranslate"><span class="pre">centre</span></code>, on a <code class="docutils literal notranslate"><span class="pre">matrix</span></code> by <code class="docutils literal notranslate"><span class="pre">matrix</span></code> grid spanning <code class="docutils literal notranslate"><span class="pre">fov</span></code>. Pixel <code class="docutils literal notranslate"><span class="pre">matrix</span> <span class="pre">//</span> <span class="pre">2</span></code>
+is at <code class="docutils literal notranslate"><span class="pre">centre</span></code>, following the reconstruction FFT convention. No pulse sequence is
+simulated: the phantom’s <code class="docutils literal notranslate"><span class="pre">proton_density</span></code> provides the ground truth. The DICOM
+geometry is compatible with that of a reconstructed localizer for console
+prescription.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>phantom</strong> (<a class="reference internal" href="#pulserver_virtual_scanner.Phantom" title="pulserver_virtual_scanner.Phantom"><em>Phantom</em></a><em> or </em><a class="reference internal" href="#pulserver_virtual_scanner.BrainWeb" title="pulserver_virtual_scanner.BrainWeb"><em>BrainWeb</em></a>) – A <a class="reference internal" href="#pulserver_virtual_scanner.Phantom" title="pulserver_virtual_scanner.Phantom"><code class="xref py py-class docutils literal notranslate"><span class="pre">Phantom</span></code></a> or <a class="reference internal" href="#pulserver_virtual_scanner.BrainWeb" title="pulserver_virtual_scanner.BrainWeb"><code class="xref py py-class docutils literal notranslate"><span class="pre">BrainWeb</span></code></a>.</p></li>
+<li><p><strong>field_t</strong> (<em>float</em>) – The magnet’s field, in T, recorded as the imaging frequency.</p></li>
+<li><p><strong>subject</strong> (<em>str</em><em>, </em><em>default=''</em>) – Patient name of the series.</p></li>
+<li><p><strong>fov</strong> (<em>float</em><em>, </em><em>default=0.256</em>) – Field of view of each image, in metres.</p></li>
+<li><p><strong>matrix</strong> (<em>int</em><em>, </em><em>default=128</em>) – Pixels along each side.</p></li>
+<li><p><strong>thickness</strong> (<em>float</em><em>, </em><em>default=0.005</em>) – Slab thickness, in metres.</p></li>
+<li><p><strong>centre</strong> (<em>Sequence</em><em>[</em><em>float</em><em>]</em><em>, </em><em>default=</em><em>(</em><em>0.0</em><em>, </em><em>0.0</em><em>, </em><em>0.0</em><em>)</em>) – Physical point the three planes cross at, in metres.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The axial, coronal and sagittal images, in that order.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list of pydicom.Dataset</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<ul class="simple">
+<li><p>The read and phase directions along the physical axes, which are the
+patient’s LPS axes for a subject lying head first and supine, are (1, 0, 0)
+and (0, 1, 0) for the axial plane, (1, 0, 0) and (0, 0, -1) for the coronal
+one, and (0, 1, 0) and (0, 0, -1) for the sagittal one: the radiological
+views.</p></li>
+</ul>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pulserver_virtual_scanner</span><span class="w"> </span><span class="kn">import</span> <span class="n">Ellipse</span><span class="p">,</span> <span class="n">Phantom</span><span class="p">,</span> <span class="n">localizer</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">Phantom</span><span class="p">([</span><span class="n">Ellipse</span><span class="p">((</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.08</span><span class="p">,</span> <span class="mf">0.06</span><span class="p">))])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">images</span> <span class="o">=</span> <span class="n">localizer</span><span class="p">(</span><span class="n">head</span><span class="p">,</span> <span class="n">field_t</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">matrix</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">images</span><span class="p">),</span> <span class="n">images</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">Rows</span><span class="p">,</span> <span class="n">images</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">Columns</span>
+<span class="go">(3, 16, 16)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+<section id="coil-configurations">
+<h2>Coil configurations<a class="headerlink" href="#coil-configurations" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="pulserver_virtual_scanner.Coil">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pulserver_virtual_scanner.</span></span><span class="sig-name descname"><span class="pre">Coil</span></span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_coils.html#Coil"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.Coil" title="Link to this definition">#</a></dt>
+<dd><p>Transmit and receive RF coil models fixed in the physical frame.</p>
+<p>The name is <code class="docutils literal notranslate"><span class="pre">transmit/receive</span></code> or a single name for a transceiver coil. Each model
+specifies a coil type and channel count or a field-map file. An unspecified model
+represents one spatially uniform channel of unit sensitivity (body coil). Receive
+sensitivities are normalized to unit root-sum-of-squares at isocentre; transmit
+sensitivities are normalized so that <a class="reference internal" href="#pulserver_virtual_scanner.Coil.default_shim" title="pulserver_virtual_scanner.Coil.default_shim"><code class="xref py py-attr docutils literal notranslate"><span class="pre">default_shim</span></code></a> produces the nominal RF
+amplitude at isocentre.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – <code class="docutils literal notranslate"><span class="pre">transmit/receive</span></code>, or one coil’s name.</p></li>
+<li><p><strong>transmit_model</strong> (<em>tuple</em><em>[</em><em>str</em><em>, </em><em>int</em><em>] </em><em>| </em><em>Path</em><em>, </em><em>default=None</em>) – Model name and channel count, or the field-map file, of the transmit
+side.</p></li>
+<li><p><strong>receive_model</strong> (<em>tuple</em><em>[</em><em>str</em><em>, </em><em>int</em><em>] </em><em>| </em><em>Path</em><em>, </em><em>default=None</em>) – Model name and channel count, or the receive field-map file.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pulserver_virtual_scanner.Coil.transmit_channels">
+<span class="sig-name descname"><span class="pre">transmit_channels</span></span><a class="headerlink" href="#pulserver_virtual_scanner.Coil.transmit_channels" title="Link to this definition">#</a></dt>
+<dd><p>Number of transmit channels.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pulserver_virtual_scanner.Coil.receive_channels">
+<span class="sig-name descname"><span class="pre">receive_channels</span></span><a class="headerlink" href="#pulserver_virtual_scanner.Coil.receive_channels" title="Link to this definition">#</a></dt>
+<dd><p>Number of receive channels.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pulserver_virtual_scanner.Coil.default_shim">
+<span class="sig-name descname"><span class="pre">default_shim</span></span><a class="headerlink" href="#pulserver_virtual_scanner.Coil.default_shim" title="Link to this definition">#</a></dt>
+<dd><p>Complex unit-norm channel weights that align transmit phases at the
+isocentre; None for a single uniform channel.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray or None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p class="rubric">Notes</p>
+<ul class="simple">
+<li><p>A model is BART’s <code class="docutils literal notranslate"><span class="pre">HEAD_2D_8CH</span></code> or <code class="docutils literal notranslate"><span class="pre">HEAD_3D_64CH</span></code>, of which the coil
+takes the first channels, as <code class="docutils literal notranslate"><span class="pre">phantom</span> <span class="pre">-S</span></code> selects them, or <code class="docutils literal notranslate"><span class="pre">HELMET</span></code>, an
+array of that many loops close about the head. A model is sampled on first
+use over <code class="docutils literal notranslate"><span class="pre">MODEL_FOV</span></code> along the physical axes and interpolated linearly;
+<code class="docutils literal notranslate"><span class="pre">HEAD_2D_8CH</span></code> is constant along z.</p></li>
+<li><p>The default shim channel weights have unit root-sum-of-squares norm; the total power
+equals the power of one channel driven at the nominal amplitude.</p></li>
+<li><p>A model’s transmit sensitivities are the complex conjugates of its receive
+sensitivities, the quasi-static limit of reciprocity.</p></li>
+</ul>
+<p class="rubric">Examples</p>
+<p>The body coil, and a 4-channel receive array under the body coil:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pulserver_virtual_scanner</span><span class="w"> </span><span class="kn">import</span> <span class="n">COILS</span><span class="p">,</span> <span class="n">Coil</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">COILS</span><span class="p">[</span><span class="s2">"body"</span><span class="p">]</span><span class="o">.</span><span class="n">receive_channels</span>
+<span class="go">1</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">array</span> <span class="o">=</span> <span class="n">Coil</span><span class="p">(</span><span class="s2">"body/array"</span><span class="p">,</span> <span class="n">receive_model</span><span class="o">=</span><span class="p">(</span><span class="s2">"HEAD_2D_8CH"</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">array</span><span class="o">.</span><span class="n">transmit_channels</span><span class="p">,</span> <span class="n">array</span><span class="o">.</span><span class="n">receive_channels</span>
+<span class="go">(1, 4)</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="pulserver_virtual_scanner.Coil.transmit">
+<span class="sig-name descname"><span class="pre">transmit</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_coils.html#Coil.transmit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.Coil.transmit" title="Link to this definition">#</a></dt>
+<dd><p>Return each channel’s transmit sensitivity at <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">3)</span></code> physical points, in m.</p>
+<p>Returns None for a single spatially uniform channel.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>points</strong> (<em>np.ndarray</em>) – <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">3)</span></code> physical points, in m.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Complex sensitivities, scaled so that <a class="reference internal" href="#pulserver_virtual_scanner.Coil.default_shim" title="pulserver_virtual_scanner.Coil.default_shim"><code class="xref py py-attr docutils literal notranslate"><span class="pre">default_shim</span></code></a> plays a
+pulse at its nominal amplitude at the isocentre.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray or None</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pulserver_virtual_scanner</span><span class="w"> </span><span class="kn">import</span> <span class="n">COILS</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">COILS</span><span class="p">[</span><span class="s2">"body"</span><span class="p">]</span><span class="o">.</span><span class="n">transmit</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)))</span> <span class="ow">is</span> <span class="kc">None</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">COILS</span><span class="p">[</span><span class="s2">"head8/head32"</span><span class="p">]</span><span class="o">.</span><span class="n">transmit</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)))</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(2, 8)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pulserver_virtual_scanner.Coil.receive">
+<span class="sig-name descname"><span class="pre">receive</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_coils.html#Coil.receive"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.Coil.receive" title="Link to this definition">#</a></dt>
+<dd><p>Return each coil’s receive sensitivity at <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">3)</span></code> physical points, in m.</p>
+<p>Returns None for a single spatially uniform receive channel.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>points</strong> (<em>np.ndarray</em>) – <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">3)</span></code> physical points, in m.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Complex sensitivities, scaled to a root sum of squares of 1 at the
+isocentre.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray or None</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pulserver_virtual_scanner</span><span class="w"> </span><span class="kn">import</span> <span class="n">Coil</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">array</span> <span class="o">=</span> <span class="n">Coil</span><span class="p">(</span><span class="s2">"array"</span><span class="p">,</span> <span class="n">receive_model</span><span class="o">=</span><span class="p">(</span><span class="s2">"HEAD_2D_8CH"</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">array</span><span class="o">.</span><span class="n">receive</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)))</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(2, 4)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pulserver_virtual_scanner.Coil.limits">
+<span class="sig-name descname"><span class="pre">limits</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pulserver_virtual_scanner/_coils.html#Coil.limits"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pulserver_virtual_scanner.Coil.limits" title="Link to this definition">#</a></dt>
+<dd><p>Return the coil-specific VOP parameters for the design checks.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Entries listed in Notes; empty unless the transmit maps
+<code class="docutils literal notranslate"><span class="pre">&lt;coil&gt;.npz</span></code> have <code class="docutils literal notranslate"><span class="pre">&lt;coil&gt;_vops.npz</span></code> beside them.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict[str, str]</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">vop_file</span></code></dt><dd><p>The VOP file.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">vop_drive_per_hz</span></code></dt><dd><p>Channel drive per Hz of nominal RF amplitude, in the units of the maps and
+VOPs. With <a class="reference internal" href="#pulserver_virtual_scanner.Coil.default_shim" title="pulserver_virtual_scanner.Coil.default_shim"><code class="xref py py-attr docutils literal notranslate"><span class="pre">default_shim</span></code></a>, the rotating fields (half their <code class="docutils literal notranslate"><span class="pre">minus</span></code>
+component) sum to the nominal amplitude at isocentre.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">vop_default_shim</span></code></dt><dd><p>That shim, a magnitude and a phase per channel.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">vop_head_limit</span></code>, <code class="docutils literal notranslate"><span class="pre">vop_local_limit</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">HEAD_SAR_LIMIT</span></code> and <code class="docutils literal notranslate"><span class="pre">LOCAL_SAR_LIMIT</span></code>.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pulserver_virtual_scanner</span><span class="w"> </span><span class="kn">import</span> <span class="n">COILS</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">COILS</span><span class="p">[</span><span class="s2">"body"</span><span class="p">]</span><span class="o">.</span><span class="n">limits</span><span class="p">()</span>
+<span class="go">{}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="pulserver_virtual_scanner.COILS">
+<span class="sig-prename descclassname"><span class="pre">pulserver_virtual_scanner.</span></span><span class="sig-name descname"><span class="pre">COILS</span></span><a class="headerlink" href="#pulserver_virtual_scanner.COILS" title="Link to this definition">#</a></dt>
+<dd><p>the body coil
+both ways, the body coil transmitting to a 48-channel receive head array,
+and an 8-channel head coil for parallel transmission with a 32-channel
+receive head array.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The virtual scanner’s coils, by name, <code class="docutils literal notranslate"><span class="pre">transmit/receive</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="acquisition.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Acquisition and raw data</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="effects.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Physical effects</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analytic-phantoms">Analytic phantoms</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.Ellipse"><code class="docutils literal notranslate"><span class="pre">Ellipse</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.Ellipse.spectrum"><code class="docutils literal notranslate"><span class="pre">Ellipse.spectrum()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.Phantom"><code class="docutils literal notranslate"><span class="pre">Phantom</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.Phantom.ellipses"><code class="docutils literal notranslate"><span class="pre">Phantom.ellipses</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.Phantom.coils"><code class="docutils literal notranslate"><span class="pre">Phantom.coils</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.Phantom.shifts_ppm"><code class="docutils literal notranslate"><span class="pre">Phantom.shifts_ppm</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.Phantom.tissue"><code class="docutils literal notranslate"><span class="pre">Phantom.tissue()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.Phantom.kspace"><code class="docutils literal notranslate"><span class="pre">Phantom.kspace()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.Phantom.proton_density"><code class="docutils literal notranslate"><span class="pre">Phantom.proton_density()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#anatomical-phantom">Anatomical phantom</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.BrainWeb"><code class="docutils literal notranslate"><span class="pre">BrainWeb</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.BrainWeb.fractions"><code class="docutils literal notranslate"><span class="pre">BrainWeb.fractions</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.BrainWeb.field_ppm"><code class="docutils literal notranslate"><span class="pre">BrainWeb.field_ppm</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.BrainWeb.coils"><code class="docutils literal notranslate"><span class="pre">BrainWeb.coils</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.BrainWeb.FAT_PEAKS"><code class="docutils literal notranslate"><span class="pre">BrainWeb.FAT_PEAKS</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.BrainWeb.DIFFUSION"><code class="docutils literal notranslate"><span class="pre">BrainWeb.DIFFUSION</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.BrainWeb.relaxation"><code class="docutils literal notranslate"><span class="pre">BrainWeb.relaxation()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.BrainWeb.proton_density"><code class="docutils literal notranslate"><span class="pre">BrainWeb.proton_density()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.BrainWeb.tissue"><code class="docutils literal notranslate"><span class="pre">BrainWeb.tissue()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.localizer"><code class="docutils literal notranslate"><span class="pre">localizer()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#coil-configurations">Coil configurations</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.Coil"><code class="docutils literal notranslate"><span class="pre">Coil</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.Coil.transmit_channels"><code class="docutils literal notranslate"><span class="pre">Coil.transmit_channels</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.Coil.receive_channels"><code class="docutils literal notranslate"><span class="pre">Coil.receive_channels</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.Coil.default_shim"><code class="docutils literal notranslate"><span class="pre">Coil.default_shim</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.Coil.transmit"><code class="docutils literal notranslate"><span class="pre">Coil.transmit()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.Coil.receive"><code class="docutils literal notranslate"><span class="pre">Coil.receive()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.Coil.limits"><code class="docutils literal notranslate"><span class="pre">Coil.limits()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pulserver_virtual_scanner.COILS"><code class="docutils literal notranslate"><span class="pre">COILS</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Pulserver contributors
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2024–2026, Pulserver contributors.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
