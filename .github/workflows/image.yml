@@ -57,7 +57,8 @@ jobs:
           trap cleanup EXIT
           "${compose[@]}" config --quiet
           "${compose[@]}" pull gadgetron
-          docker image inspect ghcr.io/gadgetron/gadgetron/gadgetron_ubuntu_rt_nocuda:latest --format '{{json .RepoDigests}}'
+          gadgetron_image=$("${compose[@]}" config --format json | python -c 'import json, sys; print(json.load(sys.stdin)["services"]["gadgetron"]["image"])')
+          docker image inspect "$gadgetron_image" --format '{{json .RepoDigests}}'
           "${compose[@]}" up -d --no-build --pull never
           # Compose start order alone does not establish server readiness.
           "${compose[@]}" exec -T proxy python - <<'PY'

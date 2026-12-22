@@ -6,7 +6,7 @@
 # limits are mounted from PULSERVER_PLUGINS and PULSERVER_LIMITS.
 services:
   gadgetron:
-    image: ghcr.io/gadgetron/gadgetron/gadgetron_ubuntu_rt_nocuda:latest
+    image: ghcr.io/gadgetron/gadgetron/gadgetron_ubuntu_rt_nocuda@sha256:6631f7ca6d1739efe6592fb5d5d297968c562ce1010ff9a4767996e5ecfbdc78
 
   proxy:
     build:

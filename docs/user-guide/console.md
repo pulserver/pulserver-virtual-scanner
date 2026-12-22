@@ -59,7 +59,7 @@ python docker/smoke.py ws://127.0.0.1:8765
 docker compose -f docker/compose.yaml down
 ```
 
-The named design volume persists when the services stop. This example uses the upstream Gadgetron image's `latest` tag; pin its digest for repeatable experiments. It is an alternative reconstruction workflow, not a claim that Gadgetron supports every shipped sequence or reconstruction plugin.
+The named design volume persists when the services stop. The example pins the upstream CPU Gadgetron image by digest for repeatable experiments. It is an alternative reconstruction workflow, not a claim that Gadgetron supports every shipped sequence or reconstruction plugin.
 
 ## Connect MaRGE
 
