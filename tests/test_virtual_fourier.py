@@ -594,6 +594,29 @@ def test_a_3d_image_sampled_only_on_its_kz_zero_plane_transforms_as_in_3d(device
     )
 
 
+def test_a_direction_holding_a_fraction_of_a_percent_of_many_equal_rows_is_kept(device):
+    # Exercise the scanner's two Subspace fits on both devices, preserving the
+    # rare-direction fixture of the former scanner-local basis implementation.
+    generator = torch.Generator().manual_seed(0)
+    common, rare = torch.linalg.qr(
+        torch.randn(1344, 2, dtype=torch.complex64, generator=generator)
+    ).Q.T
+    rows = 16384
+    values = torch.cat([common.expand(rows, -1), rare[None] * (0.003 * rows) ** 0.5])
+    values = values.to(device)
+    carried = torch.ones(values.shape[0], dtype=values.real.dtype, device=device)
+    player = SimpleNamespace(_tolerance=1e-2)
+
+    kept = _fourier.FourierPlayer._spanning(
+        player, values[None], carried, values.shape[-1]
+    )
+
+    assert kept.shape[0] == 2
+    torch.testing.assert_close(
+        (rare.to(device) @ kept.mH) @ kept, rare.to(device), rtol=1e-3, atol=1e-5
+    )
+
+
 def test_the_temporal_basis_spans_a_class_holding_most_magnetization_among_many_small_ones(
     device,
 ):
