@@ -2,7 +2,7 @@
 
 The Fourier engine builds a scan model from the IR and generates specified ranges of readouts. This is an implementation reference; the public interface is {func}`~pulserver_virtual_scanner.simulate` or {class}`~pulserver_virtual_scanner.Scan`. Internal class names and constants are not public API.
 
-The implementation is in `_fourier.py`, with the timeline in `_timeline.py` and native gradient integration and echo search in `src/cpp/fourier/`. During the extraction, this code retains parts of the original engine while BlochSim and BARTorch interfaces are consolidated.
+The implementation is in `_fourier.py`, with the timeline in `_timeline.py` and native gradient integration and echo search in `src/cpp/fourier/`. The engine uses BlochSim to evolve the EPG event streams and BARTorch for Fourier encoding of coil-weighted images.
 
 ## Timeline and pulse profiles
 

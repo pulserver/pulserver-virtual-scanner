@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../_static/documentation_options.js?v=113287e0"></script>
+    <script src="../_static/documentation_options.js?v=06460786"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.20.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://pulserver.github.io/pulserver-virtual-scanner/versions.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'v0.0.5';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'v0.0.6';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
     <link rel="prev" title="Explanations" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="v0.0.5" />
+  <meta name="docsearch:version" content="v0.0.6" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -441,7 +441,7 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-simulator-replaces">What the simulator replaces</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#virtual-measurement">Virtual measurement</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#development-workflows">Development workflows</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#package-responsibilities">Package responsibilities</a></li>
 </ul>
@@ -462,11 +462,11 @@
 <ul class="simple">
 <li><p>Pulserver prepares and stores the sequence; the virtual scanner uses the executed IR to simulate complex raw data from a phantom.</p></li>
 <li><p>The raw data follow the same MRD interface as physical measurements. Pulserver retrieves the stored design to enrich the data and run reconstruction.</p></li>
-<li><p>The standalone package coordinates the virtual acquisition; it is not another sequence design or reconstruction framework.</p></li>
+<li><p>The virtual scanner connects a digital subject and simulated receiver to the existing sequence design and reconstruction interfaces.</p></li>
 </ul>
 </div>
-<section id="what-the-simulator-replaces">
-<h2>What the simulator replaces<a class="headerlink" href="#what-the-simulator-replaces" title="Link to this heading">#</a></h2>
+<section id="virtual-measurement">
+<h2>Virtual measurement<a class="headerlink" href="#virtual-measurement" title="Link to this heading">#</a></h2>
 <p>On a physical scanner, the interpreter executes a prepared sequence and the receiver digitizes the MR signal. The virtual scanner replaces those stages with a signal simulation. It consumes the same Pulserver intermediate representation (IR), which encodes the played RF, gradient and acquisition events.</p>
 <figure class="align-default" id="id1">
 <a class="reference internal image-reference" href="../_images/workflow.png"><img alt="Sequence design and preparation, virtual acquisition, and MRD enrichment and reconstruction." src="../_images/workflow.png" style="width: 100%;" />
@@ -484,7 +484,7 @@
 </section>
 <section id="package-responsibilities">
 <h2>Package responsibilities<a class="headerlink" href="#package-responsibilities" title="Link to this heading">#</a></h2>
-<p>Pulserver owns sequence preparation, IR playout and reconstruction orchestration. BlochSim implements magnetization algorithms, and BARTorch implements spatial encoding and reconstruction operators. The virtual scanner owns the digital subject, coil configuration, virtual measurement and its console. The current Fourier engine retains some magnetization and encoding logic from the original Pulserver implementation; these parts are being consolidated into the appropriate numerical libraries without changing the user workflow.</p>
+<p>Pulserver owns sequence preparation, IR playout and reconstruction orchestration. BlochSim implements magnetization algorithms, and BARTorch implements spatial encoding and reconstruction operators. The virtual scanner owns the digital subject, coil configuration, virtual measurement and its console. The Fourier engine assembles the IR-derived timeline and tissue-specific readout model, evaluates magnetization with BlochSim and transforms coil-weighted images using BARTorch Fourier operators.</p>
 <p>For details of the physical assumptions, see <a class="reference internal" href="virtual-scanner.html"><span class="doc">Fourier signal model</span></a>. For file and wire interfaces, see <a class="reference external" href="https://pulserver.github.io/pulserver/latest/technical-reference/index.html">Pulserver’s technical reference</a>.</p>
 </section>
 </section>
@@ -536,7 +536,7 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-simulator-replaces">What the simulator replaces</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#virtual-measurement">Virtual measurement</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#development-workflows">Development workflows</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#package-responsibilities">Package responsibilities</a></li>
 </ul>
