@@ -18,7 +18,7 @@ classifiers = [
 # Exact versions protect the release-tested engine and shared-core interfaces.
 # Packed station simulation still uses BlochSim internals.
 dependencies = [
-  "pulserver==0.4.83",
+  "pulserver==0.4.84",
   "blochsim==0.0.37",
   "bartorch==0.0.63",
   "pypulseqpp==0.0.111",
