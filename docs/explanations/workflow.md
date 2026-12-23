@@ -5,10 +5,10 @@
 
 - Pulserver prepares and stores the sequence; the virtual scanner uses the executed IR to simulate complex raw data from a phantom.
 - The raw data follow the same MRD interface as physical measurements. Pulserver retrieves the stored design to enrich the data and run reconstruction.
-- The standalone package coordinates the virtual acquisition; it is not another sequence design or reconstruction framework.
+- The virtual scanner connects a digital subject and simulated receiver to the existing sequence design and reconstruction interfaces.
 ```
 
-## What the simulator replaces
+## Virtual measurement
 
 On a physical scanner, the interpreter executes a prepared sequence and the receiver digitizes the MR signal. The virtual scanner replaces those stages with a signal simulation. It consumes the same Pulserver intermediate representation (IR), which encodes the played RF, gradient and acquisition events.
 
@@ -29,6 +29,6 @@ Regression tests can run entirely without scanner hardware, using the same prepa
 
 ## Package responsibilities
 
-Pulserver owns sequence preparation, IR playout and reconstruction orchestration. BlochSim implements magnetization algorithms, and BARTorch implements spatial encoding and reconstruction operators. The virtual scanner owns the digital subject, coil configuration, virtual measurement and its console. The current Fourier engine retains some magnetization and encoding logic from the original Pulserver implementation; these parts are being consolidated into the appropriate numerical libraries without changing the user workflow.
+Pulserver owns sequence preparation, IR playout and reconstruction orchestration. BlochSim implements magnetization algorithms, and BARTorch implements spatial encoding and reconstruction operators. The virtual scanner owns the digital subject, coil configuration, virtual measurement and its console. The Fourier engine assembles the IR-derived timeline and tissue-specific readout model, evaluates magnetization with BlochSim and transforms coil-weighted images using BARTorch Fourier operators.
 
 For details of the physical assumptions, see {doc}`virtual-scanner`. For file and wire interfaces, see [Pulserver's technical reference](https://pulserver.github.io/pulserver/latest/technical-reference/index.html).
